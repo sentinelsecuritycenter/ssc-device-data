@@ -1,7 +1,9 @@
-//! `mirror`: fetches the vendors' advisories, keeps their facts in `data/`, and builds the signed device data set.
+//! `mirror`: fetches the vendors' advisories and Ubuntu's statuses, keeps their facts in `data/`, and builds the signed
+//! device data set.
 //!
 //! ```text
-//! mirror fetch   [--full] [--saved <synology dir> <qnap dir>]    data/, reports/, out/sources.json
+//! mirror fetch   [--full] [--saved <synology dir> <qnap dir>] [--ubuntu-archive <vex-all.tar.xz>]
+//!                                                                data/, reports/, out/sources.json
 //! mirror build   [--first]                                       out/manifest.json, out/v1/shards/…
 //! mirror comment                                                 the trusted comment for minisign -t
 //! mirror seal    [--first]                                       out/site/v1/… (after CI has signed)
@@ -20,6 +22,7 @@ mod qnap;
 mod store;
 mod synology;
 mod text;
+mod ubuntu;
 
 use ssc_device_data::model::{Manifest, SourceInfo};
 use std::path::{Path, PathBuf};
@@ -29,6 +32,7 @@ struct Args {
     full: bool,
     first: bool,
     saved: Option<(PathBuf, PathBuf)>,
+    ubuntu_archive: Option<PathBuf>,
     previous: PathBuf,
     keys: PathBuf,
     min_seq: u64,
@@ -42,6 +46,7 @@ fn args() -> Result<Args, String> {
         full: false,
         first: false,
         saved: None,
+        ubuntu_archive: None,
         previous: "out/previous.json".into(),
         keys: "keys".into(),
         min_seq: 0,
@@ -55,6 +60,7 @@ fn args() -> Result<Args, String> {
             "--full" => a.full = true,
             "--first" => a.first = true,
             "--saved" => a.saved = Some((value("--saved")?.into(), value("--saved")?.into())),
+            "--ubuntu-archive" => a.ubuntu_archive = Some(value("--ubuntu-archive")?.into()),
             "--previous" => a.previous = value("--previous")?.into(),
             "--keys" => a.keys = value("--keys")?.into(),
             "--min-seq" => a.min_seq = value("--min-seq")?.parse().map_err(|_| "--min-seq: a number")?,
@@ -108,6 +114,12 @@ fn run() -> Result<(), String> {
             let b = publish::build(Path::new(DATA), sources, previous()?.as_ref(), now(), Path::new(OUT))?;
             println!("seq={}", b.manifest.seq);
             println!("advisories={}", b.manifest.shards[0].advisories);
+            for s in &b.manifest.shards[1..] {
+                println!("{} rows={}", s.name, s.advisories);
+            }
+            if let Some(why) = &b.ubuntu_left_out {
+                println!("ubuntu tables left out: {why}");
+            }
             Ok(())
         }
         ["comment"] => {
@@ -144,7 +156,8 @@ fn assess(a: &Args, product: &str, version: &str) -> Result<(), String> {
         .map_err(|e| format!("{}: {e}", path.display()))?;
     let device =
         ssc_device_data::matching::Device { product, version, model: a.model.as_deref(), host: a.host.as_ref().map(|(p, v)| (p.as_str(), v.as_str())) };
-    for info in &m.shards {
+    // the NAS advisories; the Ubuntu tables speak of packages, not of a device's product
+    for info in m.shards.iter().filter(|s| !s.name.starts_with(ssc_device_data::model::STATUS_PREFIX)) {
         let z = std::fs::read(Path::new(OUT).join(&info.path)).map_err(|e| format!("{}: {e}", info.path))?;
         let shard = ssc_device_data::verify::open_shard(&z, info)?;
         let r = ssc_device_data::matching::assess(&shard, &device);
@@ -210,7 +223,48 @@ fn fetch_all(a: &Args, previous: Option<&Manifest>) -> Result<(), String> {
         };
         sources.push(info);
     }
+    sources.push(fetch_ubuntu(a, data, previous, t)?);
     std::fs::create_dir_all(OUT).map_err(|e| format!("{OUT}: {e}"))?;
     let json = serde_json::to_vec_pretty(&sources).map_err(|e| format!("sources: {e}"))?;
     std::fs::write(Path::new(OUT).join("sources.json"), json).map_err(|e| format!("out/sources.json: {e}"))
+}
+
+/// Ubuntu's archive into `data/ubuntu-status/`: from the web, or the saved copy `--ubuntu-archive`; a rebuild from saved
+/// pages (`--saved`) without it asks nobody and keeps the tables.
+fn fetch_ubuntu(a: &Args, data: &Path, previous: Option<&Manifest>, t: i64) -> Result<SourceInfo, String> {
+    let last = previous.and_then(|m| m.sources.iter().find(|s| s.id == "ubuntu")).map_or(0, |s| s.fetched_at);
+    let run = match (&a.ubuntu_archive, &a.saved) {
+        (Some(p), _) => Some(ubuntu::fetch(&mut ubuntu::Saved(p.clone()), data, a.full, t)),
+        (None, Some(_)) => None,
+        (None, None) => Some(http::Client::new().and_then(|mut c| ubuntu::fetch(&mut c, data, a.full, t))),
+    };
+    let kept = || ubuntu::load_source(data).map(|s| s.docs);
+    Ok(match run {
+        Some(Ok(r)) => {
+            let rows: Vec<String> = r.rows.iter().map(|(k, v)| format!("{k}={v}")).collect();
+            println!(
+                "ubuntu: ok=true documents={} unchanged={} {} dropped_by_fix={} conflicts={} left_out={}",
+                r.docs,
+                r.unchanged,
+                rows.join(" "),
+                r.dropped_by_fix,
+                r.conflicts.len(),
+                r.problems.len()
+            );
+            // the report of the last read: an unchanged archive leaves it as it is
+            if !r.unchanged {
+                std::fs::create_dir_all(REPORTS).map_err(|e| format!("{REPORTS}: {e}"))?;
+                std::fs::write(Path::new(REPORTS).join("ubuntu.md"), ubuntu::report(&r)).map_err(|e| format!("{REPORTS}: {e}"))?;
+            }
+            SourceInfo { id: "ubuntu".into(), fetched_at: t, ok: true, advisories: r.docs }
+        }
+        Some(Err(e)) => {
+            println!("ubuntu: ok=false – {e} (last tables kept)");
+            SourceInfo { id: "ubuntu".into(), fetched_at: last, ok: false, advisories: kept()? }
+        }
+        None => {
+            println!("ubuntu: not asked (--saved without --ubuntu-archive), last tables kept");
+            SourceInfo { id: "ubuntu".into(), fetched_at: last, ok: false, advisories: kept()? }
+        }
+    })
 }

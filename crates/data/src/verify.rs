@@ -1,7 +1,7 @@
 //! Opening the data set: the envelope's signature with a pinned key, the manifest's sequence and time, then each
 //! shard's size and hash. Everything fails closed: a reader keeps its last good data and says how old it is.
 
-use crate::model::{Advisory, Envelope, Manifest, Row, Shard, ShardInfo, Status, Versions, SCHEMA};
+use crate::model::{Advisory, Envelope, Manifest, Row, Shard, ShardInfo, Status, StatusShard, Versions, SCHEMA, STATUS_PREFIX};
 use crate::version::{line_parts, Scheme};
 use sha2::{Digest, Sha256};
 use std::io::Read;
@@ -11,6 +11,8 @@ pub const ENVELOPE_MAX: usize = 1 << 20;
 /// The largest shard, compressed and decompressed.
 pub const SHARD_MAX: u64 = 64 << 20;
 pub const SHARD_RAW_MAX: u64 = 256 << 20;
+/// The most rows a status shard holds (the largest release has about a million).
+pub const STATUS_ROWS_MAX: usize = 3_000_000;
 /// How far ahead a manifest's `not_after` may lie: the publisher writes 72 h; a day's slack for a clock that is off.
 pub const NOT_AFTER_MAX_S: i64 = 8 * 24 * 3600;
 /// The trusted comment's word.
@@ -95,8 +97,18 @@ pub fn check_manifest(m: &Manifest, highest_seen: u64, now: i64) -> Result<(), S
     Ok(())
 }
 
+/// An Ubuntu release's codename: `noble`.
+pub fn codename(s: &str) -> bool {
+    (2..=16).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_lowercase())
+}
+
+/// A shard's name: a word (`nas`), or a status shard's `ubuntu-status-<codename>`.
+fn shard_name(s: &str) -> bool {
+    ((1..=16).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_lowercase())) || s.strip_prefix(STATUS_PREFIX).is_some_and(codename)
+}
+
 fn check_shard_info(s: &ShardInfo) -> Result<(), String> {
-    let name_ok = (1..=16).contains(&s.name.len()) && s.name.bytes().all(|b| b.is_ascii_lowercase());
+    let name_ok = shard_name(&s.name);
     let path_ok = s
         .path
         .strip_prefix("v1/shards/")
@@ -111,20 +123,27 @@ fn check_shard_info(s: &ShardInfo) -> Result<(), String> {
     Ok(())
 }
 
-/// The shard in `bytes` (the file the manifest's `info` names), if it is exactly that file.
-pub fn open_shard(bytes: &[u8], info: &ShardInfo) -> Result<Shard, String> {
+/// The decompressed bytes of the shard file `bytes`, if it is exactly the one `info` names: its size and hash checked
+/// before anything is decompressed, and no more than `raw_size` read.
+fn decompress(bytes: &[u8], info: &ShardInfo) -> Result<Vec<u8>, String> {
     if bytes.len() as u64 != info.size || sha256_hex(bytes) != info.sha256 {
         return Err(format!("the device data shard “{}” is not the one the manifest names", info.name));
     }
     let mut raw = Vec::new();
     zstd::stream::read::Decoder::new(bytes)
         .map_err(|e| format!("the device data shard “{}” is unreadable: {e}", info.name))?
-        .take(info.raw_size + 1)
+        .take(info.raw_size.min(SHARD_RAW_MAX) + 1)
         .read_to_end(&mut raw)
         .map_err(|e| format!("the device data shard “{}” is unreadable: {e}", info.name))?;
     if raw.len() as u64 != info.raw_size {
         return Err(format!("the device data shard “{}” is not the size the manifest names", info.name));
     }
+    Ok(raw)
+}
+
+/// The shard in `bytes` (the file the manifest's `info` names), if it is exactly that file.
+pub fn open_shard(bytes: &[u8], info: &ShardInfo) -> Result<Shard, String> {
+    let raw = decompress(bytes, info)?;
     let shard: Shard = serde_json::from_slice(&raw).map_err(|e| format!("the device data shard “{}” is unreadable: {e}", info.name))?;
     if shard.schema != SCHEMA || shard.advisories.len() as u64 != info.advisories {
         return Err(format!("the device data shard “{}” does not match its manifest", info.name));
@@ -133,6 +152,71 @@ pub fn open_shard(bytes: &[u8], info: &ShardInfo) -> Result<Shard, String> {
         check_advisory(a)?;
     }
     Ok(shard)
+}
+
+/// The status shard in `bytes` (the file the manifest's `info` names, `ubuntu-status-<codename>`), if it is exactly that
+/// file and holds what a status shard may: its release's rows, sorted and each once, with valid CVE ids and source
+/// package names.
+pub fn open_status_shard(bytes: &[u8], info: &ShardInfo) -> Result<StatusShard, String> {
+    let bad = |what: &str| Err(format!("the device data shard “{}” {what}", info.name));
+    let Some(release) = info.name.strip_prefix(STATUS_PREFIX).filter(|r| codename(r)) else {
+        return bad("is no status shard");
+    };
+    let raw = decompress(bytes, info)?;
+    let shard: StatusShard = serde_json::from_slice(&raw).map_err(|e| format!("the device data shard “{}” is unreadable: {e}", info.name))?;
+    check_status_shard(&shard, release, info.advisories, STATUS_ROWS_MAX).map_err(|e| format!("the device data shard “{}” {e}", info.name))?;
+    Ok(shard)
+}
+
+/// A status shard's own rules: what the publisher writes and every reader checks (`rows`: the count the manifest
+/// names, `max_rows`: [`STATUS_ROWS_MAX`]).
+fn check_status_shard(shard: &StatusShard, release: &str, rows: u64, max_rows: usize) -> Result<(), String> {
+    if shard.schema != SCHEMA || shard.distro != "ubuntu" || shard.release != release || shard.rows.len() as u64 != rows {
+        return Err("does not match its manifest".into());
+    }
+    if !timestamp(&shard.source_modified) {
+        return Err("has an invalid source date".into());
+    }
+    if shard.rows.len() > max_rows {
+        return Err("has too many rows".into());
+    }
+    if !shard.rows.windows(2).all(|w| (&w[0].cve, &w[0].package) < (&w[1].cve, &w[1].package)) {
+        return Err("is not sorted, or names a package twice".into());
+    }
+    if let Some(r) = shard.rows.iter().find(|r| !cve(&r.cve) || !source_package(&r.package)) {
+        return Err(format!("has an invalid row “{} {}”", r.cve.chars().take(20).collect::<String>(), r.package.chars().take(60).collect::<String>()));
+    }
+    Ok(())
+}
+
+/// The shard file `bytes` as its kind's reader opens it: what the publisher checks before it signs.
+pub fn check_shard_file(bytes: &[u8], info: &ShardInfo) -> Result<(), String> {
+    if info.name.starts_with(STATUS_PREFIX) {
+        open_status_shard(bytes, info).map(|_| ())
+    } else {
+        open_shard(bytes, info).map(|_| ())
+    }
+}
+
+/// A Debian source package name: lowercase letters, digits, `+`, `-` and `.`, starting with a letter or digit, at least
+/// two characters (Debian Policy 5.6.1).
+pub fn source_package(s: &str) -> bool {
+    (2..=100).contains(&s.len())
+        && s.as_bytes()[0].is_ascii_alphanumeric()
+        && s.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b"+-.".contains(&b))
+}
+
+/// `YYYY-MM-DDTHH:MM:SSZ`
+fn timestamp(s: &str) -> bool {
+    let b = s.as_bytes();
+    s.len() == 20
+        && s.is_ascii()
+        && date(&s[..10])
+        && b[10] == b'T'
+        && b[13] == b':'
+        && b[16] == b':'
+        && b[19] == b'Z'
+        && [11, 12, 14, 15, 17, 18].iter().all(|&i| b[i].is_ascii_digit())
 }
 
 fn printable(s: &str, max: usize) -> bool {
@@ -212,7 +296,7 @@ fn versions_ok(scheme: Scheme, v: &Versions) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::model::{Severity, SourceInfo};
+    use crate::model::{Severity, SourceInfo, StatusRow, UbuntuStatus};
 
     pub fn sample_manifest(seq: u64, now: i64) -> Manifest {
         Manifest {
@@ -331,6 +415,103 @@ mod tests {
         let mut count = info;
         count.advisories = 2;
         assert!(open_shard(&z, &count).is_err());
+    }
+
+    fn status(rows: &[(&str, &str, UbuntuStatus)]) -> StatusShard {
+        StatusShard {
+            schema: 1,
+            distro: "ubuntu".into(),
+            release: "noble".into(),
+            source_modified: "2026-11-26T18:26:39Z".into(),
+            rows: rows.iter().map(|&(c, p, s)| StatusRow { cve: c.into(), package: p.into(), status: s }).collect(),
+        }
+    }
+
+    fn pack_status(shard: &StatusShard, name: &str) -> (Vec<u8>, ShardInfo) {
+        let raw = serde_json::to_vec(shard).unwrap();
+        let z = zstd::encode_all(&raw[..], 19).unwrap();
+        let info = ShardInfo {
+            name: name.into(),
+            path: format!("v1/shards/{name}-1.json.zst"),
+            size: z.len() as u64,
+            sha256: sha256_hex(&z),
+            raw_size: raw.len() as u64,
+            advisories: shard.rows.len() as u64,
+        };
+        (z, info)
+    }
+
+    #[test]
+    fn opens_a_status_shard_only_as_named() {
+        use UbuntuStatus::*;
+        let shard = status(&[("CVE-2026-1000", "libsigc++-2.0", Ignored), ("CVE-2026-1000", "openssl", Needed), ("CVE-2026-3909", "webkit2gtk", Pending)]);
+        let (z, info) = pack_status(&shard, "ubuntu-status-noble");
+        assert!(check_shard_info(&info).is_ok());
+        assert_eq!(open_status_shard(&z, &info).unwrap(), shard);
+        assert!(check_shard_file(&z, &info).is_ok());
+        // a row is an array of three
+        let raw = serde_json::to_value(&shard).unwrap();
+        assert_eq!(raw["rows"][2], serde_json::json!(["CVE-2026-3909", "webkit2gtk", "pending"]));
+        // not the file the manifest names, not as large, another count, another release
+        let mut wrong = info.clone();
+        wrong.sha256 = "a".repeat(64);
+        assert!(open_status_shard(&z, &wrong).is_err());
+        let mut short = info.clone();
+        short.raw_size -= 1;
+        assert!(open_status_shard(&z, &short).is_err());
+        let mut count = info.clone();
+        count.advisories = 2;
+        assert!(open_status_shard(&z, &count).unwrap_err().contains("does not match"));
+        let (z2, info2) = pack_status(&shard, "ubuntu-status-jammy");
+        assert!(open_status_shard(&z2, &info2).unwrap_err().contains("does not match"), "a noble table under jammy's name");
+        // a NAS shard is not opened as a status shard, nor the other way round
+        let (zn, infon) = pack(&Shard { schema: 1, advisories: vec![advisory()] });
+        assert!(open_status_shard(&zn, &infon).unwrap_err().contains("no status shard"));
+        assert!(open_shard(&z, &info).is_err());
+        assert!(check_shard_file(&zn, &infon).is_ok());
+    }
+
+    #[test]
+    fn status_shard_rules() {
+        use UbuntuStatus::*;
+        let ok = status(&[("CVE-2026-1000", "openssl", Needed), ("CVE-2026-1000", "zlib", NotAffected)]);
+        assert!(check_status_shard(&ok, "noble", 2, 10).is_ok());
+        let unsorted = status(&[("CVE-2026-1000", "zlib", Needed), ("CVE-2026-1000", "openssl", Needed)]);
+        assert!(check_status_shard(&unsorted, "noble", 2, 10).unwrap_err().contains("sorted"));
+        let twice = status(&[("CVE-2026-1000", "openssl", Needed), ("CVE-2026-1000", "openssl", Pending)]);
+        assert!(check_status_shard(&twice, "noble", 2, 10).unwrap_err().contains("twice"));
+        for (c, p) in
+            [("CVE-26-1000", "openssl"), ("CVE-2026-1000", "OpenSSL"), ("CVE-2026-1000", "-openssl"), ("CVE-2026-1000", "o"), ("CVE-2026-1000", "open ssl")]
+        {
+            assert!(check_status_shard(&status(&[(c, p, Needed)]), "noble", 1, 10).unwrap_err().contains("invalid row"), "{c} {p}");
+        }
+        assert!(check_status_shard(&ok, "noble", 2, 1).unwrap_err().contains("too many"));
+        let mut other = ok.clone();
+        other.distro = "debian".into();
+        assert!(check_status_shard(&other, "noble", 2, 10).is_err());
+        let mut schema = ok.clone();
+        schema.schema = 2;
+        assert!(check_status_shard(&schema, "noble", 2, 10).is_err());
+        for d in ["2026-11-26", "2026-11-26 18:26:39Z", "2026-11-26T18:26:39+00:00", "2026-11-26T18:2é:39Z", "2026-11-26T18:26:39Zx"] {
+            let mut t = ok.clone();
+            t.source_modified = d.into();
+            assert!(check_status_shard(&t, "noble", 2, 10).unwrap_err().contains("source date"), "{d}");
+        }
+    }
+
+    #[test]
+    fn shard_names() {
+        for good in ["nas", "firmware", "ubuntu-status-noble", "ubuntu-status-resolute"] {
+            assert!(shard_name(good), "{good}");
+        }
+        for bad in ["", "Nas", "ubuntu-status-", "ubuntu-status-Noble", "ubuntu-status-noble-2", "ubuntu-status-esm/noble", "ubuntu-noble", "a-b"] {
+            assert!(!shard_name(bad), "{bad}");
+        }
+        let mut m = sample_manifest(100, NOW);
+        m.shards.push(ShardInfo { name: "ubuntu-status-noble".into(), path: "v1/shards/ubuntu-status-noble-100.json.zst".into(), ..m.shards[0].clone() });
+        assert!(check_manifest(&m, 0, NOW).is_ok());
+        m.shards[1].path = "v1/shards/ubuntu-status-jammy-100.json.zst".into();
+        assert!(check_manifest(&m, 0, NOW).is_err(), "the path names another shard");
     }
 
     #[test]

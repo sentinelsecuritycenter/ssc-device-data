@@ -1,12 +1,15 @@
 //! Building the data set from `data/`, and sealing it once signed:
 //!
-//! 1. [`build`]: the shard (zstd) and the manifest, checked by the same rules every reader applies.
+//! 1. [`build`]: the shards (zstd) and the manifest, checked by the same rules every reader applies.
 //! 2. CI signs `manifest.json` with minisign; its trusted comment is [`ssc_device_data::verify::trusted_comment`].
 //! 3. [`seal`]: the signature checked with the pinned keys, then the site tree that is uploaded:
-//!    `v1/current.json`, `v1/manifests/<seq>.json` with its `.minisig`, and `v1/shards/nas-<seq>.json.zst`.
+//!    `v1/current.json`, `v1/manifests/<seq>.json` with its `.minisig`, and `v1/shards/<name>-<seq>.json.zst`.
+//!
+//! The Ubuntu status tables go in only with their licence notice, `data/ubuntu-status/NOTICE` ([`UBUNTU_NOTICE`]): the
+//! manifest's notice carries it.
 
-use crate::store;
-use ssc_device_data::model::{Advisory, Envelope, Manifest, Shard, ShardInfo, SourceInfo, CURRENT, SCHEMA};
+use crate::{store, ubuntu};
+use ssc_device_data::model::{Advisory, Envelope, Manifest, Shard, ShardInfo, SourceInfo, CURRENT, SCHEMA, STATUS_PREFIX};
 use ssc_device_data::verify;
 use std::path::Path;
 
@@ -17,6 +20,10 @@ pub const VALID_S: i64 = 72 * 3600;
 pub const SHRINK_MAX: f64 = 0.10;
 
 pub const NOTICE: &str = "Facts from Synology's and QNAP's public security advisories. Not endorsed by Synology or QNAP.";
+/// The Ubuntu tables' licence notice, in `data/`: without it they are not published.
+pub const UBUNTU_NOTICE: &str = "ubuntu-status/NOTICE";
+/// That notice at most.
+const UBUNTU_NOTICE_MAX: usize = 1000;
 
 /// Every advisory in `data/`, sorted by vendor and id.
 pub fn advisories(data: &Path) -> Result<Vec<Advisory>, String> {
@@ -39,6 +46,43 @@ pub fn previous(envelope: Option<&[u8]>, keys: &[&str]) -> Result<Option<Manifes
 #[derive(Debug)]
 pub struct Built {
     pub manifest: Manifest,
+    /// why the Ubuntu tables were left out, if they were
+    pub ubuntu_left_out: Option<String>,
+}
+
+/// The Ubuntu tables' licence notice, one paragraph; None where there is none.
+fn ubuntu_notice(data: &Path) -> Result<Option<String>, String> {
+    let p = data.join(UBUNTU_NOTICE);
+    let Ok(text) = std::fs::read_to_string(&p) else { return Ok(None) };
+    let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+    if text.is_empty() || text.len() > UBUNTU_NOTICE_MAX || text.chars().any(char::is_control) {
+        return Err(format!("{}: one paragraph of at most {UBUNTU_NOTICE_MAX} bytes", p.display()));
+    }
+    Ok(Some(text))
+}
+
+/// A shard may lose at most SHRINK_MAX of what the last data set's shard of that name held.
+fn shrink_guard(name: &str, count: usize, previous: Option<&Manifest>) -> Result<(), String> {
+    let Some(before) = previous.and_then(|p| p.shards.iter().find(|s| s.name == name)).map(|s| s.advisories as f64) else { return Ok(()) };
+    if (count as f64) < before * (1.0 - SHRINK_MAX) {
+        return Err(format!("the shard “{name}” would shrink from {before} to {count} – stopped for a person to look"));
+    }
+    Ok(())
+}
+
+/// A shard file: compressed, named and checked as its readers check it.
+fn shard_file(name: &str, seq: u64, raw: &[u8], count: usize) -> Result<(ShardInfo, Vec<u8>), String> {
+    let z = zstd::encode_all(raw, 19).map_err(|e| format!("{name}: {e}"))?;
+    let info = ShardInfo {
+        name: name.into(),
+        path: format!("v1/shards/{name}-{seq}.json.zst"),
+        size: z.len() as u64,
+        sha256: verify::sha256_hex(&z),
+        raw_size: raw.len() as u64,
+        advisories: count as u64,
+    };
+    verify::check_shard_file(&z, &info)?;
+    Ok((info, z))
 }
 
 /// The shard and the unsigned manifest in `out/`: `out/manifest.json`, `out/v1/shards/nas-<seq>.json.zst`.
@@ -52,35 +96,44 @@ pub fn build(data: &Path, sources: Vec<SourceInfo>, previous: Option<&Manifest>,
     if ids.len() != advisories.len() {
         return Err("an advisory is in data/ twice".into());
     }
-    if let Some(p) = previous {
-        let before = p.shards.iter().find(|s| s.name == "nas").map_or(0, |s| s.advisories) as f64;
-        if (advisories.len() as f64) < before * (1.0 - SHRINK_MAX) {
-            return Err(format!("the data set would shrink from {before} to {} advisories – stopped for a person to look", advisories.len()));
-        }
-    }
+    shrink_guard("nas", advisories.len(), previous)?;
     let seq = match previous {
         Some(p) if p.seq >= now as u64 => p.seq + 1,
         _ => now as u64,
     };
-    let shard = Shard { schema: SCHEMA, advisories };
-    let raw = serde_json::to_vec(&shard).map_err(|e| format!("shard: {e}"))?;
-    let z = zstd::encode_all(&raw[..], 19).map_err(|e| format!("shard: {e}"))?;
-    let info = ShardInfo {
-        name: "nas".into(),
-        path: format!("v1/shards/nas-{seq}.json.zst"),
-        size: z.len() as u64,
-        sha256: verify::sha256_hex(&z),
-        raw_size: raw.len() as u64,
-        advisories: shard.advisories.len() as u64,
+    let count = advisories.len();
+    let raw = serde_json::to_vec(&Shard { schema: SCHEMA, advisories }).map_err(|e| format!("shard: {e}"))?;
+    // the readers' own checks, before anything is signed
+    let mut files = vec![shard_file("nas", seq, &raw, count)?];
+    let mut notice = NOTICE.to_string();
+    let mut sources = sources;
+    let ubuntu_left_out = match ubuntu_notice(data)? {
+        None => {
+            sources.retain(|s| s.id != "ubuntu");
+            Some(format!("data/{UBUNTU_NOTICE} (their licence notice) is missing"))
+        }
+        Some(text) => {
+            for release in ubuntu::RELEASES {
+                let Some(table) = ubuntu::load(data, release)? else { continue };
+                let shard = table.shard()?;
+                let name = format!("{STATUS_PREFIX}{release}");
+                shrink_guard(&name, shard.rows.len(), previous)?;
+                let raw = serde_json::to_vec(&shard).map_err(|e| format!("{name}: {e}"))?;
+                files.push(shard_file(&name, seq, &raw, shard.rows.len())?);
+            }
+            notice = format!("{notice} {text}");
+            None
+        }
     };
-    // the reader's own checks, before anything is signed
-    verify::open_shard(&z, &info)?;
-    let manifest = Manifest { schema: SCHEMA, seq, generated_at: now, not_after: now + VALID_S, shards: vec![info.clone()], sources, notice: NOTICE.into() };
+    let shards = files.iter().map(|(info, _)| info.clone()).collect();
+    let manifest = Manifest { schema: SCHEMA, seq, generated_at: now, not_after: now + VALID_S, shards, sources, notice };
     verify::check_manifest(&manifest, previous.map_or(0, |p| p.seq + 1), now)?;
     let text = serde_json::to_string(&manifest).map_err(|e| format!("manifest: {e}"))?;
-    write(&out.join(&info.path), &z)?;
+    for (info, z) in &files {
+        write(&out.join(&info.path), z)?;
+    }
     write(&out.join("manifest.json"), text.as_bytes())?;
-    Ok(Built { manifest })
+    Ok(Built { manifest, ubuntu_left_out })
 }
 
 fn write(p: &Path, b: &[u8]) -> Result<(), String> {
@@ -102,7 +155,7 @@ pub fn seal(out: &Path, keys: &[&str], previous: Option<&Manifest>, now: i64) ->
     let site = out.join("site");
     for s in &m.shards {
         let z = read(&out.join(&s.path))?;
-        verify::open_shard(&z, s)?;
+        verify::check_shard_file(&z, s)?;
         write(&site.join(&s.path), &z)?;
     }
     write(&site.join(format!("v1/manifests/{}.json", m.seq)), text.as_bytes())?;
@@ -187,6 +240,61 @@ mod tests {
             std::fs::remove_file(data.join(format!("qnap/QSA-99-{n:02}.json"))).unwrap();
         }
         assert!(build(&data, sources, Some(&m), NOW + 1, &out).unwrap_err().contains("shrink"));
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+
+    fn noble_table(cves: usize) -> ubuntu::TableFile {
+        use ssc_device_data::model::UbuntuStatus;
+        let mut by_status = std::collections::BTreeMap::new();
+        by_status.insert(UbuntuStatus::Needed, (0..cves).map(|n| format!("CVE-2099-{:04}", 1000 + n)).collect());
+        ubuntu::TableFile {
+            schema: 1,
+            distro: "ubuntu".into(),
+            release: "noble".into(),
+            source_modified: "2099-01-24T00:00:00Z".into(),
+            packages: [("openssl".to_string(), by_status)].into(),
+        }
+    }
+
+    #[test]
+    fn the_ubuntu_tables_go_in_only_with_their_licence_notice() {
+        let d = std::env::temp_dir().join(format!("ssc-device-data-publish-ubuntu-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        let (data, out) = (d.join("data"), d.join("out"));
+        store::save(&data, &stored(1)).unwrap();
+        std::fs::create_dir_all(ubuntu::dir(&data)).unwrap();
+        std::fs::write(ubuntu::dir(&data).join("noble.json"), serde_json::to_vec(&noble_table(10)).unwrap()).unwrap();
+        let sources = vec![
+            SourceInfo { id: "qnap".into(), fetched_at: NOW, ok: true, advisories: 1 },
+            SourceInfo { id: "ubuntu".into(), fetched_at: NOW, ok: true, advisories: 10 },
+        ];
+        // no notice: the NAS shard alone, and the source is not named
+        let b = build(&data, sources.clone(), None, NOW, &out).unwrap();
+        assert_eq!(b.manifest.shards.len(), 1);
+        assert!(b.ubuntu_left_out.is_some());
+        assert!(b.manifest.sources.iter().all(|s| s.id != "ubuntu"));
+        assert_eq!(b.manifest.notice, NOTICE);
+        // with it: one shard per release that has a table, and the notice in the manifest's
+        std::fs::write(data.join(UBUNTU_NOTICE), "Adapted from a test source.\n").unwrap();
+        let b = build(&data, sources.clone(), None, NOW, &out).unwrap();
+        assert_eq!(b.ubuntu_left_out, None);
+        let s = &b.manifest.shards[1];
+        assert_eq!(
+            (s.name.as_str(), s.path.as_str(), s.advisories),
+            ("ubuntu-status-noble", format!("v1/shards/ubuntu-status-noble-{NOW}.json.zst").as_str(), 10)
+        );
+        assert_eq!(b.manifest.notice, format!("{NOTICE} Adapted from a test source."));
+        let kp = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
+        sign(&out, &kp);
+        let m = seal(&out, &[&kp.pk.to_base64()], None, NOW).unwrap();
+        let z = std::fs::read(out.join("site").join(&m.shards[1].path)).unwrap();
+        let shard = verify::open_status_shard(&z, &m.shards[1]).unwrap();
+        assert_eq!((shard.release.as_str(), shard.rows.len(), shard.rows[0].cve.as_str()), ("noble", 10, "CVE-2099-1000"));
+        // a release's table may not shrink unseen
+        std::fs::write(ubuntu::dir(&data).join("noble.json"), serde_json::to_vec(&noble_table(5)).unwrap()).unwrap();
+        assert!(build(&data, sources, Some(&m), NOW + 1, &out).unwrap_err().contains("ubuntu-status-noble"));
+        std::fs::write(data.join(UBUNTU_NOTICE), "two\u{7}lines").unwrap();
+        assert!(build(&data, vec![], None, NOW, &out).unwrap_err().contains("one paragraph"));
         std::fs::remove_dir_all(&d).unwrap();
     }
 }

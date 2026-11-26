@@ -1,7 +1,8 @@
-//! The data set: a signed manifest naming its shards, and the shards' advisories.
+//! The data set: a signed manifest naming its shards – the NAS advisories, and one status table per Ubuntu release.
 //!
 //! Only facts are kept from a vendor's advisory: its id, dates, CVE ids, severities, the product versions it names
-//! with their fixes, and a link to the vendor's page. No text of the advisory is copied.
+//! with their fixes, and a link to the vendor's page. No text of the advisory is copied. From Ubuntu's security data
+//! only the status of a CVE in a release's source package is kept, where it is not fixed.
 
 use crate::version::Scheme;
 use serde::{Deserialize, Serialize};
@@ -37,9 +38,9 @@ pub struct Manifest {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ShardInfo {
-    /// `nas`, later `firmware`
+    /// `nas`, or `ubuntu-status-<codename>` ([`STATUS_PREFIX`])
     pub name: String,
-    /// relative to the host's root: `v1/shards/nas-<seq>.json.zst`
+    /// relative to the host's root: `v1/shards/<name>-<seq>.json.zst`
     pub path: String,
     /// bytes of the compressed file
     pub size: u64,
@@ -47,18 +48,20 @@ pub struct ShardInfo {
     pub sha256: String,
     /// bytes once decompressed
     pub raw_size: u64,
+    /// the advisories of a `nas` shard; the rows of a status shard
     pub advisories: u64,
 }
 
 /// One source's state at publishing: a source that failed keeps its last good data, and says how old it is.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SourceInfo {
-    /// `synology`, `qnap`
+    /// `synology`, `qnap`, `ubuntu`
     pub id: String,
     /// unix seconds of its last complete fetch
     pub fetched_at: i64,
     /// whether this run's fetch was complete
     pub ok: bool,
+    /// the advisories kept; for `ubuntu` the CVE documents read
     pub advisories: u64,
 }
 
@@ -156,6 +159,65 @@ pub enum Severity {
     Moderate,
     Important,
     Critical,
+}
+
+/// The name of a status shard before its release's codename: `ubuntu-status-noble`.
+pub const STATUS_PREFIX: &str = "ubuntu-status-";
+
+/// A status shard, decompressed: Ubuntu's status of every CVE in every source package of one release, where it is not
+/// fixed (the fixed versions come from OSV). Sorted by CVE id, then package (byte order), each pair once.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StatusShard {
+    pub schema: u32,
+    /// `ubuntu`
+    pub distro: String,
+    /// the release's codename: `noble`
+    pub release: String,
+    /// the source archive's Last-Modified, RFC 3339 (`2026-11-26T18:26:39Z`)
+    pub source_modified: String,
+    pub rows: Vec<StatusRow>,
+}
+
+/// One CVE in one source package: written as `["CVE-2026-3909", "webkit2gtk", "pending"]`.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(from = "(String, String, UbuntuStatus)", into = "(String, String, UbuntuStatus)")]
+pub struct StatusRow {
+    pub cve: String,
+    /// the Ubuntu source package
+    pub package: String,
+    pub status: UbuntuStatus,
+}
+
+impl From<(String, String, UbuntuStatus)> for StatusRow {
+    fn from((cve, package, status): (String, String, UbuntuStatus)) -> Self {
+        StatusRow { cve, package, status }
+    }
+}
+
+impl From<StatusRow> for (String, String, UbuntuStatus) {
+    fn from(r: StatusRow) -> Self {
+        (r.cve, r.package, r.status)
+    }
+}
+
+/// Ubuntu's status of a CVE in a release's package, where it is not fixed – the most open first (a pair with two of them
+/// keeps the first).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum UbuntuStatus {
+    /// affected, and a fix is being worked on
+    Pending,
+    /// affected, and it needs a fix
+    Needed,
+    /// affected and understood, and its fix is put off
+    Deferred,
+    /// not yet triaged
+    UnderInvestigation,
+    /// affected, and the release no longer gets fixes for the package: upgrade the release
+    EndOfLife,
+    /// affected, and Ubuntu decided not to fix it
+    Ignored,
+    NotAffected,
 }
 
 /// The host and the object the app reads first.
