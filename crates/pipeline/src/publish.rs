@@ -5,8 +5,8 @@
 //! 3. [`seal`]: the signature checked with the pinned keys, then the site tree that is uploaded:
 //!    `v1/current.json`, `v1/manifests/<seq>.json` with its `.minisig`, and `v1/shards/<name>-<seq>.json.zst`.
 //!
-//! The Ubuntu status tables go in only with their licence notice, `data/ubuntu-status/NOTICE` ([`UBUNTU_NOTICE`]): the
-//! manifest's notice carries it.
+//! The Ubuntu status tables go in only with their licence notices: `data/ubuntu-status/NOTICE` beside the tables, and
+//! `data/ubuntu-status/MANIFEST_NOTICE`, which is then the manifest's whole notice, as written.
 
 use crate::{store, ubuntu};
 use ssc_device_data::model::{Advisory, Envelope, Manifest, Shard, ShardInfo, SourceInfo, CURRENT, SCHEMA, STATUS_PREFIX};
@@ -20,9 +20,10 @@ pub const VALID_S: i64 = 72 * 3600;
 pub const SHRINK_MAX: f64 = 0.10;
 
 pub const NOTICE: &str = "Facts from Synology's and QNAP's public security advisories. Not endorsed by Synology or QNAP.";
-/// The Ubuntu tables' licence notice, in `data/`: without it they are not published.
+/// The Ubuntu tables' licence notices, in `data/`: without them the tables are not published.
 pub const UBUNTU_NOTICE: &str = "ubuntu-status/NOTICE";
-/// That notice at most.
+pub const UBUNTU_MANIFEST_NOTICE: &str = "ubuntu-status/MANIFEST_NOTICE";
+/// A notice at most.
 const UBUNTU_NOTICE_MAX: usize = 1000;
 
 /// Every advisory in `data/`, sorted by vendor and id.
@@ -50,15 +51,23 @@ pub struct Built {
     pub ubuntu_left_out: Option<String>,
 }
 
-/// The Ubuntu tables' licence notice, one paragraph; None where there is none.
-fn ubuntu_notice(data: &Path) -> Result<Option<String>, String> {
-    let p = data.join(UBUNTU_NOTICE);
-    let Ok(text) = std::fs::read_to_string(&p) else { return Ok(None) };
+/// A notice file's one paragraph; None where there is no file.
+fn paragraph(p: &Path) -> Result<Option<String>, String> {
+    let Ok(text) = std::fs::read_to_string(p) else { return Ok(None) };
     let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
     if text.is_empty() || text.len() > UBUNTU_NOTICE_MAX || text.chars().any(char::is_control) {
         return Err(format!("{}: one paragraph of at most {UBUNTU_NOTICE_MAX} bytes", p.display()));
     }
     Ok(Some(text))
+}
+
+/// The manifest's notice with the Ubuntu tables in, if both their notices are there; one without the other is an error.
+fn ubuntu_notice(data: &Path) -> Result<Option<String>, String> {
+    match (paragraph(&data.join(UBUNTU_NOTICE))?, paragraph(&data.join(UBUNTU_MANIFEST_NOTICE))?) {
+        (Some(_), Some(manifest)) => Ok(Some(manifest)),
+        (None, None) => Ok(None),
+        _ => Err(format!("data/{UBUNTU_NOTICE} and data/{UBUNTU_MANIFEST_NOTICE}: both or neither")),
+    }
 }
 
 /// A shard may lose at most SHRINK_MAX of what the last data set's shard of that name held.
@@ -110,7 +119,7 @@ pub fn build(data: &Path, sources: Vec<SourceInfo>, previous: Option<&Manifest>,
     let ubuntu_left_out = match ubuntu_notice(data)? {
         None => {
             sources.retain(|s| s.id != "ubuntu");
-            Some(format!("data/{UBUNTU_NOTICE} (their licence notice) is missing"))
+            Some(format!("data/{UBUNTU_NOTICE} and data/{UBUNTU_MANIFEST_NOTICE} (their licence notices) are missing"))
         }
         Some(text) => {
             for release in ubuntu::RELEASES {
@@ -121,7 +130,7 @@ pub fn build(data: &Path, sources: Vec<SourceInfo>, previous: Option<&Manifest>,
                 let raw = serde_json::to_vec(&shard).map_err(|e| format!("{name}: {e}"))?;
                 files.push(shard_file(&name, seq, &raw, shard.rows.len())?);
             }
-            notice = format!("{notice} {text}");
+            notice = text;
             None
         }
     };
@@ -274,8 +283,11 @@ mod tests {
         assert!(b.ubuntu_left_out.is_some());
         assert!(b.manifest.sources.iter().all(|s| s.id != "ubuntu"));
         assert_eq!(b.manifest.notice, NOTICE);
-        // with it: one shard per release that has a table, and the notice in the manifest's
+        // one notice without the other stops the build
         std::fs::write(data.join(UBUNTU_NOTICE), "Adapted from a test source.\n").unwrap();
+        assert!(build(&data, sources.clone(), None, NOW, &out).unwrap_err().contains("both or neither"));
+        // with both: one shard per release that has a table, and the manifest's notice as written
+        std::fs::write(data.join(UBUNTU_MANIFEST_NOTICE), "Facts from a test source,\n  and a test adaptation.\n").unwrap();
         let b = build(&data, sources.clone(), None, NOW, &out).unwrap();
         assert_eq!(b.ubuntu_left_out, None);
         let s = &b.manifest.shards[1];
@@ -283,7 +295,7 @@ mod tests {
             (s.name.as_str(), s.path.as_str(), s.advisories),
             ("ubuntu-status-noble", format!("v1/shards/ubuntu-status-noble-{NOW}.json.zst").as_str(), 10)
         );
-        assert_eq!(b.manifest.notice, format!("{NOTICE} Adapted from a test source."));
+        assert_eq!(b.manifest.notice, "Facts from a test source, and a test adaptation.");
         let kp = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
         sign(&out, &kp);
         let m = seal(&out, &[&kp.pk.to_base64()], None, NOW).unwrap();
