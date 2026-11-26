@@ -16,10 +16,7 @@ pub const VALID_S: i64 = 72 * 3600;
 /// less): anything more stops the run for a person to look.
 pub const SHRINK_MAX: f64 = 0.10;
 
-pub const NOTICE: &str = "Facts taken from the vendors' public security advisories (Synology, QNAP): advisory ids, dates, \
-CVE ids, severities, the product versions named and their fixes, and a link to each advisory. No advisory text is \
-copied. Not endorsed by the vendors. Built by Server Security Center's device data pipeline \
-(https://github.com/smaramwbc/ssc-device-data).";
+pub const NOTICE: &str = "Facts from Synology's and QNAP's public security advisories. Not endorsed by Synology or QNAP.";
 
 /// Every advisory in `data/`, sorted by vendor and id.
 pub fn advisories(data: &Path) -> Result<Vec<Advisory>, String> {
