@@ -1,0 +1,61 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-26",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-26",
+    "published": "2021-06-16",
+    "updated": "2021-06-16",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-28815"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/myqnapcloud-link",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.2.21"
+        },
+        "status": "fixed",
+        "fixed": "2.2.21",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.5.3"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/myqnapcloud-link",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.2.21"
+        },
+        "status": "fixed",
+        "fixed": "2.2.21",
+        "host": {
+          "product": "qnap/quts-hero",
+          "versions": {
+            "line": "4.5.2"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/myqnapcloud-link",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.2.21"
+        },
+        "status": "fixed",
+        "fixed": "2.2.21",
+        "host": {
+          "product": "qnap/qutscloud",
+          "versions": {
+            "line": "4.5.4"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:11",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_11",
+    "published": "2024-09-26",
+    "updated": "2024-09-26",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2023-52947",
+      "CVE-2023-52948",
+      "CVE-2023-52949",
+      "CVE-2023-52950"
+    ],
+    "rows": [
+      {
+        "product": "synology/client/synology-active-backup-for-business-agent",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.7.0-3221"
+      }
+    ]
+  }
+}

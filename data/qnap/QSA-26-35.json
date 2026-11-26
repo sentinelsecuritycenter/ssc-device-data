@@ -1,0 +1,45 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-26-35",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-26-35",
+    "published": "2026-06-17",
+    "updated": "2026-10-08",
+    "severity": "critical",
+    "cves": [
+      "CVE-2026-26236",
+      "CVE-2026-26237",
+      "CVE-2026-44083"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qumagie",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.8.2"
+        },
+        "status": "fixed",
+        "fixed": "2.9.1"
+      },
+      {
+        "product": "qnap/qpkg/qumagie",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.9.0"
+        },
+        "status": "fixed",
+        "fixed": "2.10.0"
+      },
+      {
+        "product": "qnap/qpkg/license-center",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.8.56"
+        },
+        "status": "fixed",
+        "fixed": "1.9.56"
+      }
+    ]
+  }
+}

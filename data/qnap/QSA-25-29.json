@@ -1,0 +1,26 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-29",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-29",
+    "published": "2025-08-29",
+    "updated": "2025-08-29",
+    "severity": "important",
+    "cves": [
+      "CVE-2025-52856",
+      "CVE-2025-52861"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qvr",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "5.1.6 build 20250621"
+      }
+    ]
+  }
+}

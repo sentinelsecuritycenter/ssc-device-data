@@ -1,0 +1,44 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-19:28",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_28",
+    "published": "2019-06-21",
+    "updated": "2022-09-06",
+    "severity": "important",
+    "cves": [
+      "CVE-2019-11477",
+      "CVE-2019-11478",
+      "CVE-2019-11479"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "7.1.1-42962"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.2.3-8017"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.3"
+        },
+        "status": "no_fix"
+      }
+    ]
+  }
+}

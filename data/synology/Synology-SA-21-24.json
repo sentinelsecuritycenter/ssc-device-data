@@ -1,0 +1,105 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-21:24",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_24",
+    "published": "2021-08-26",
+    "updated": "2022-08-29",
+    "severity": "important",
+    "cves": [
+      "CVE-2021-3711",
+      "CVE-2021-3712"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.0"
+        },
+        "status": "fixed",
+        "fixed": "7.0.1-42218"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "7.0.1-42218",
+        "severity": "moderate"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.3.1-9346",
+        "severity": "moderate"
+      },
+      {
+        "product": "synology/dsm-uc",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.1"
+        },
+        "status": "no_fix",
+        "severity": "moderate"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.3"
+        },
+        "status": "no_fix",
+        "severity": "moderate"
+      },
+      {
+        "product": "synology/pkg/vpn-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.7-2901",
+        "severity": "moderate",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.0"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/vpn-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.7-2901",
+        "severity": "moderate",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/vpn-plus-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.2-0533",
+        "host": {
+          "product": "synology/srm",
+          "versions": {
+            "line": "1.2"
+          }
+        }
+      }
+    ]
+  }
+}

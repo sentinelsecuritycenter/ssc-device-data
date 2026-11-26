@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-23-39",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-23-39",
+    "published": "2023-10-07",
+    "updated": "2023-10-07",
+    "severity": "low",
+    "cves": [
+      "CVE-2023-23371"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qvpn-windows",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.2"
+        },
+        "status": "fixed",
+        "fixed": "2.2.0.0823"
+      }
+    ]
+  }
+}

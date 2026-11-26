@@ -1,0 +1,26 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:13",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_13",
+    "published": "2024-10-16",
+    "updated": "2024-10-24",
+    "severity": "moderate",
+    "rows": [
+      {
+        "product": "synology/pkg/beephotos",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.1.0-10052",
+        "host": {
+          "product": "synology/beestation-os",
+          "versions": {
+            "line": "1.1"
+          }
+        }
+      }
+    ]
+  }
+}

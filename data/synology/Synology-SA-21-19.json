@@ -1,0 +1,22 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:19",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_19",
+    "published": "2021-05-11",
+    "updated": "2021-05-11",
+    "severity": "important",
+    "rows": [
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.2.5-08223"
+      }
+    ]
+  }
+}

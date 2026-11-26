@@ -1,0 +1,27 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-26-08",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-26-08",
+    "published": "2026-02-12",
+    "updated": "2026-02-12",
+    "severity": "low",
+    "cves": [
+      "CVE-2025-48725",
+      "CVE-2025-59386",
+      "CVE-2025-66274"
+    ],
+    "rows": [
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.3"
+        },
+        "status": "fixed",
+        "fixed": "h5.3.2.3354 build 20251225"
+      }
+    ]
+  }
+}

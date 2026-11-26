@@ -1,0 +1,22 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:29",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_29",
+    "published": "2020-12-29",
+    "updated": "2020-12-29",
+    "severity": "moderate",
+    "rows": [
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.2.4-8081-2"
+      }
+    ]
+  }
+}

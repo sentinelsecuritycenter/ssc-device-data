@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:12",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_12",
+    "published": "2018-03-26",
+    "updated": "2018-06-05",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2018-8924"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/office",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.0.3-2143"
+      }
+    ]
+  }
+}

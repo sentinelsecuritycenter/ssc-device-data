@@ -1,0 +1,24 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:05",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_05",
+    "published": "2026-04-10",
+    "updated": "2026-04-10",
+    "severity": "important",
+    "cves": [
+      "CVE-2021-47960",
+      "CVE-2021-47961"
+    ],
+    "rows": [
+      {
+        "product": "synology/client/synology-ssl-vpn-client",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.5-0684"
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-22:26",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_22_26",
+    "published": "2022-12-30",
+    "updated": "2023-01-03",
+    "severity": "critical",
+    "cves": [
+      "CVE-2022-43931"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/vpn-plus-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.4-0635",
+        "host": {
+          "product": "synology/srm",
+          "versions": {
+            "line": "1.3"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/vpn-plus-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.3-0534",
+        "host": {
+          "product": "synology/srm",
+          "versions": {
+            "line": "1.2"
+          }
+        }
+      }
+    ]
+  }
+}

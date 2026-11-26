@@ -1,0 +1,37 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-26-11",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-26-11",
+    "published": "2026-03-21",
+    "updated": "2026-03-21",
+    "severity": "critical",
+    "cves": [
+      "CVE-2026-22897",
+      "CVE-2026-22900",
+      "CVE-2026-22901",
+      "CVE-2026-22902"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qunetswitch",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.0"
+        },
+        "status": "fixed",
+        "fixed": "2.0.4.0415"
+      },
+      {
+        "product": "qnap/qunetswitch",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.0"
+        },
+        "status": "fixed",
+        "fixed": "2.0.5.0906"
+      }
+    ]
+  }
+}

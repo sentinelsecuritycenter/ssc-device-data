@@ -1,0 +1,98 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-22:04",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_22_04",
+    "published": "2022-03-18",
+    "updated": "2022-11-09",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2022-0778"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.0"
+        },
+        "status": "fixed",
+        "fixed": "7.1-42661"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "7.1-42661"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.3.1-9346"
+      },
+      {
+        "product": "synology/dsm-uc",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.1"
+        },
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.3"
+        },
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/pkg/vpn-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.7-2901",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.0"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/vpn-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "7.1-42661",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/vpn-plus-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "1.3.1-9346",
+        "host": {
+          "product": "synology/srm",
+          "versions": {
+            "line": "1.2"
+          }
+        }
+      }
+    ]
+  }
+}

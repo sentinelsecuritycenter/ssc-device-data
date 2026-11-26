@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:30",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_30",
+    "published": "2018-06-01",
+    "updated": "2019-03-31",
+    "severity": "important",
+    "cves": [
+      "CVE-2018-13283"
+    ],
+    "rows": [
+      {
+        "product": "synology/client/ssl-vpn-client",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.2.5-0226"
+      }
+    ]
+  }
+}

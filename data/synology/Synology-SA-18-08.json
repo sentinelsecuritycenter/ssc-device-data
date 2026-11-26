@@ -1,0 +1,27 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:08",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_08",
+    "published": "2018-03-14",
+    "updated": "2018-03-27",
+    "severity": "important",
+    "cves": [
+      "CVE-2018-1057"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/active-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "6.1.6-15266",
+        "host": {
+          "product": "synology/dsm",
+          "versions": "all"
+        }
+      }
+    ]
+  }
+}

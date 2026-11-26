@@ -1,0 +1,27 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:19",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_19",
+    "published": "2020-08-24",
+    "updated": "2022-03-14",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2020-8622",
+      "CVE-2020-8620",
+      "CVE-2020-8621",
+      "CVE-2020-8623",
+      "CVE-2020-8624"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/dns-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.2.2-5027"
+      }
+    ]
+  }
+}

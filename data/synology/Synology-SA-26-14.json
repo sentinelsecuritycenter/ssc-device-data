@@ -1,0 +1,212 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:14",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_14",
+    "published": "2026-10-22",
+    "updated": "2026-10-31",
+    "severity": "critical",
+    "cves": [
+      "CVE-2026-109618",
+      "CVE-2026-109619"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-calendar",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.0.4-21435",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "from": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-calendar",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.4.8-10948",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "between": [
+              "7.0",
+              "7.1"
+            ]
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-calendar",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.4.8-0948",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/hyper-backup",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/mail-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "30000002.3.19-20333",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "from": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/mail-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "30000002.3.19-10333",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "between": [
+              "7.0",
+              "7.1"
+            ]
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/mail-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "30000002.3.19-0333",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/php-7-3",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/pkg/php-7-4",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "7.4.33-0131",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "from": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/php-7-4",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "7.4.33-0122",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "between": [
+              "7.0",
+              "7.1"
+            ]
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/php-7-4",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "7.4.33-0010",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/php-8-0",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.0.30-0122",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "from": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/php-8-0",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.0.30-0104",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "between": [
+              "7.0",
+              "7.1"
+            ]
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/php-8-1",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.1.34-0120"
+      },
+      {
+        "product": "synology/pkg/php-8-2",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.2.35-0171"
+      },
+      {
+        "product": "synology/pkg/php-8-3",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.3.36-0051"
+      },
+      {
+        "product": "synology/pkg/php-8-4",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.4.27-0051"
+      }
+    ]
+  }
+}

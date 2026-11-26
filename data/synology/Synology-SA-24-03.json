@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:03",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_03",
+    "published": "2024-03-12",
+    "updated": "2024-12-04",
+    "severity": "important",
+    "cves": [
+      "CVE-2024-11398"
+    ],
+    "rows": [
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.3"
+        },
+        "status": "fixed",
+        "fixed": "1.3.1-9346-9"
+      }
+    ]
+  }
+}

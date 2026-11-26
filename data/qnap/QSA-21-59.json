@@ -1,0 +1,47 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-59",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-59",
+    "published": "2022-01-13",
+    "updated": "2022-01-13",
+    "severity": "important",
+    "cves": [
+      "CVE-2021-38682",
+      "CVE-2021-38689",
+      "CVE-2021-38690",
+      "CVE-2021-38691",
+      "CVE-2021-38692"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qvr-elite",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.1"
+        },
+        "status": "fixed",
+        "fixed": "2.1.4.0"
+      },
+      {
+        "product": "qnap/qpkg/qvr-pro",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.1"
+        },
+        "status": "fixed",
+        "fixed": "2.1.3.0"
+      },
+      {
+        "product": "qnap/qpkg/qvr-guard",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.1"
+        },
+        "status": "fixed",
+        "fixed": "2.1.3.0"
+      }
+    ]
+  }
+}

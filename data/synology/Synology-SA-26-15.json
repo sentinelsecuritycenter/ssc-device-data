@@ -1,0 +1,97 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:15",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_15",
+    "published": "2026-10-29",
+    "updated": "2026-11-18",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2026-111497"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-application-service",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/synology-calendar",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/synology-chat-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/synology-contacts",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/synology-drive-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/synology-mailplus",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/synology-meet",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/synology-office",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/synology-photos",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/vpn-plus-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/client/note-station-client",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/client/synology-chat-client",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.2.5-0240"
+      },
+      {
+        "product": "synology/pkg/node-js-v22",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "22.23.4-1011",
+        "severity": "critical"
+      }
+    ]
+  }
+}

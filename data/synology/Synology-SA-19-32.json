@@ -1,0 +1,27 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:32",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_32",
+    "published": "2019-08-08",
+    "updated": "2021-05-20",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2019-1125",
+      "CVE-2019-1071",
+      "CVE-2019-1073"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "6.2.2-24922-5"
+      }
+    ]
+  }
+}

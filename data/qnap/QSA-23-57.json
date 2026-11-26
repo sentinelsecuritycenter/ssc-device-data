@@ -1,0 +1,188 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-23-57",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-23-57",
+    "published": "2024-02-13",
+    "updated": "2024-02-13",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2023-47218",
+      "CVE-2023-50358"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qts-5-1-x-medium-qts-5-1-0-2444-build-20230629-and-later-qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "5.1.5.2645 build 20240116"
+      },
+      {
+        "product": "qnap/qpkg/qts-5-0-1-medium-qts-5-0-1-2145-build-20220903-and-later-qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "5.1.5.2645 build 20240116"
+      },
+      {
+        "product": "qnap/qpkg/qts-5-0-0-high-qts-5-0-0-1986-build-20220324-and-later-qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "5.1.5.2645 build 20240116"
+      },
+      {
+        "product": "qnap/qpkg/qts-4-3-4-high-qts-4-3-4-2675-build-20240131-and-later-qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3"
+        },
+        "status": "fixed",
+        "fixed": "4.3.4.2675 build 20240131"
+      },
+      {
+        "product": "qnap/qpkg/qts-4-3-x-high-qts-4-3-3-2644-build-20240131-and-later-qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3"
+        },
+        "status": "fixed",
+        "fixed": "4.3.3.2644 build 20240131"
+      },
+      {
+        "product": "qnap/qpkg/qts-4-2-x-high-qts-4-2-6-build-20240131-and-later-qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.2"
+        },
+        "status": "fixed",
+        "fixed": "4.2.6 build 20240131"
+      },
+      {
+        "product": "qnap/qpkg/qutscloud-c5-x-high-qutscloud-c5-1-5-2651-and-later-qutscloud",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "c5.1.5.2651"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "5.1.0.2444 build 20230629"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.0.1"
+        },
+        "status": "fixed",
+        "fixed": "5.0.1.2145 build 20220903"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.0.0"
+        },
+        "status": "fixed",
+        "fixed": "5.0.0.1986 build 20220324"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.5"
+        },
+        "status": "fixed",
+        "fixed": "4.5.4.2012 build 20220419"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.6"
+        },
+        "status": "fixed",
+        "fixed": "4.3.6.2665 build 20240131"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.4"
+        },
+        "status": "fixed",
+        "fixed": "4.3.4.2675 build 20240131"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.3"
+        },
+        "status": "fixed",
+        "fixed": "4.3.3.2644 build 20240131"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.2"
+        },
+        "status": "fixed",
+        "fixed": "4.2.6 build 20240131"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "h5.1.0.2466 build 20230721"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.0.1"
+        },
+        "status": "fixed",
+        "fixed": "h5.0.1.2192 build 20221020"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.0.0"
+        },
+        "status": "fixed",
+        "fixed": "h5.0.0.1986 build 20220324"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.5"
+        },
+        "status": "fixed",
+        "fixed": "h4.5.4.1991 build 20220330"
+      }
+    ]
+  }
+}

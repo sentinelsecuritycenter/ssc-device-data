@@ -1,0 +1,42 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-25:05",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_25_05",
+    "published": "2025-03-27",
+    "updated": "2025-12-04",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2025-2848"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-mail-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.7.6-20676",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-mail-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.7.6-10676",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      }
+    ]
+  }
+}

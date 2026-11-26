@@ -1,0 +1,55 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-22:14",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_22_14",
+    "published": "2022-08-03",
+    "updated": "2022-08-03",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2022-27621"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/usb-copy",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.2.0-1086",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/usb-copy",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.2.0-1086",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.0"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/usb-copy",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.1.1-0081",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

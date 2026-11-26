@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:15",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_15",
+    "published": "2021-04-28",
+    "updated": "2021-04-28",
+    "severity": "important",
+    "cves": [
+      "CVE-2021-27648"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/antivirus-essential",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.8-2801"
+      }
+    ]
+  }
+}

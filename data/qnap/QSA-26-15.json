@@ -1,0 +1,43 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-26-15",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-26-15",
+    "published": "2026-03-21",
+    "updated": "2026-03-21",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2026-22895"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/quftp-service",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.4"
+        },
+        "status": "fixed",
+        "fixed": "1.4.3"
+      },
+      {
+        "product": "qnap/qpkg/quftp-service",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.5"
+        },
+        "status": "fixed",
+        "fixed": "1.5.2"
+      },
+      {
+        "product": "qnap/qpkg/quftp-service",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.6"
+        },
+        "status": "fixed",
+        "fixed": "1.6.2"
+      }
+    ]
+  }
+}

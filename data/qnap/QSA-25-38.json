@@ -1,0 +1,33 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-38",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-38",
+    "published": "2025-11-08",
+    "updated": "2025-11-08",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2025-47207",
+      "CVE-2025-53408",
+      "CVE-2025-53409",
+      "CVE-2025-53410",
+      "CVE-2025-53411",
+      "CVE-2025-53412",
+      "CVE-2025-53413",
+      "CVE-2025-52865",
+      "CVE-2025-57706"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/file-station-5",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.5"
+        },
+        "status": "fixed",
+        "fixed": "5.5.6.5018"
+      }
+    ]
+  }
+}

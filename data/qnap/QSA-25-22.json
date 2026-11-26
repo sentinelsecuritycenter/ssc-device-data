@@ -1,0 +1,35 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-22",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-22",
+    "published": "2025-08-29",
+    "updated": "2025-08-29",
+    "severity": "important",
+    "cves": [
+      "CVE-2025-29893",
+      "CVE-2025-29894",
+      "CVE-2025-29898",
+      "CVE-2025-30260",
+      "CVE-2025-30275",
+      "CVE-2025-30277",
+      "CVE-2025-30278",
+      "CVE-2025-33033",
+      "CVE-2025-33036",
+      "CVE-2025-33037",
+      "CVE-2025-33038"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qsync-central",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.5"
+        },
+        "status": "fixed",
+        "fixed": "4.5.0.7"
+      }
+    ]
+  }
+}

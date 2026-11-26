@@ -1,0 +1,38 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-19:37",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_37",
+    "published": "2019-11-05",
+    "updated": "2020-10-15",
+    "severity": "important",
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "6.2.2-24922-4"
+      },
+      {
+        "product": "synology/skynas",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "6.2.3-25426",
+        "severity": "moderate"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "severity": "moderate",
+        "model": "vs960hd"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-23-43",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-23-43",
+    "published": "2023-10-21",
+    "updated": "2023-10-21",
+    "severity": "important",
+    "cves": [
+      "CVE-2023-23373"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qusbcam2",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.0"
+        },
+        "status": "fixed",
+        "fixed": "2.0.3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-18:61",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_61",
+    "published": "2018-12-18",
+    "updated": "2021-09-01",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2018-20346"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "6.2.2-24922"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.1"
+        },
+        "status": "fixed",
+        "fixed": "6.2.2-24922"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "5.2"
+        },
+        "status": "fixed",
+        "fixed": "6.2.2-24922"
+      },
+      {
+        "product": "synology/skynas",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "model": "vs960hd"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.2.1-7779"
+      },
+      {
+        "product": "synology/pkg/active-backup",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "6.2.2-24922",
+        "host": {
+          "product": "synology/dsm",
+          "versions": "all"
+        }
+      },
+      {
+        "product": "synology/pkg/download-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "6.2.2-24922",
+        "host": {
+          "product": "synology/dsm",
+          "versions": "all"
+        }
+      },
+      {
+        "product": "synology/pkg/log-center",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "6.2.2-24922",
+        "host": {
+          "product": "synology/dsm",
+          "versions": "all"
+        }
+      },
+      {
+        "product": "synology/pkg/mail-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "6.2.2-24922",
+        "host": {
+          "product": "synology/dsm",
+          "versions": "all"
+        }
+      },
+      {
+        "product": "synology/pkg/mailplus",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "6.2.2-24922",
+        "host": {
+          "product": "synology/dsm",
+          "versions": "all"
+        }
+      },
+      {
+        "product": "synology/pkg/mailplus-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "6.2.2-24922",
+        "host": {
+          "product": "synology/dsm",
+          "versions": "all"
+        }
+      },
+      {
+        "product": "synology/pkg/python-3",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/pkg/surveillance-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.2.9-7296"
+      },
+      {
+        "product": "synology/pkg/synology-application-service",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "6.2.2-24922",
+        "host": {
+          "product": "synology/dsm",
+          "versions": "all"
+        }
+      },
+      {
+        "product": "synology/pkg/universal-search",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "6.2.2-24922",
+        "host": {
+          "product": "synology/dsm",
+          "versions": "all"
+        }
+      }
+    ]
+  }
+}

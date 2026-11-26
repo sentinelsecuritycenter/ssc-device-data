@@ -1,0 +1,24 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:07",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_07",
+    "published": "2019-02-15",
+    "updated": "2019-02-15",
+    "severity": "none",
+    "cves": [
+      "CVE-2019-6496"
+    ],
+    "rows": [
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "not_affected"
+      }
+    ]
+  }
+}

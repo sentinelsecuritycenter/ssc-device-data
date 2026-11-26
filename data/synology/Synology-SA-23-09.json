@@ -1,0 +1,65 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-23:09",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_23_09",
+    "published": "2023-06-27",
+    "updated": "2023-06-27",
+    "severity": "critical",
+    "rows": [
+      {
+        "product": "synology/pkg/mail-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "20230626-20322",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/mail-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "20230626-10322",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/mail-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "20230626-10322",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.0"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/mail-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "20230626-0322",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

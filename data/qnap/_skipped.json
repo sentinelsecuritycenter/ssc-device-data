@@ -1,0 +1,436 @@
+{
+  "ids": {
+    "NAS-201306-01": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201401-01": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201407-01": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201408-22": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201409-29": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201410-05": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201410-17": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201410-29": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201411-06": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201411-12": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201411-20": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201412-04": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201412-05": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201412-12": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201412-24": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201501-29": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201502-26": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201508-07": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201509-15": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201509-22": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201604-19": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201606-17": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201608-26": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201611-10": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201701-06": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201701-18": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201702-15": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201703-21": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201705-04": {
+      "revised": "2025-11-11",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201705-12": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201705-17": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201705-27": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201707-12": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201709-11": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201709-15": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201709-29": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201710-05": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201710-20": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201711-10": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201711-21": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201711-29": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201712-08": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201712-15": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201801-08": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201802-01": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201803-15": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201803-23": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201804-27": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201805-10": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201805-24": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201806-19": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201807-10": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201807-20": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201808-13": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201809-06": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201809-20": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201809-27": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201810-11": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201811-08": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201811-22": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201812-26": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201901-22": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201902-13": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201905-17": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201907-11": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201907-31": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201908-01": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201908-05": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201908-06": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201908-16": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201908-21": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201910-02": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201911-01": {
+      "revised": "2023-08-25",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201911-22": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201911-26": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201912-02": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "NAS-201912-19": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-20-04": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-20-06": {
+      "revised": "2021-01-06",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-07": {
+      "revised": "2021-04-14",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-10": {
+      "revised": "2021-05-13",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-12": {
+      "revised": "2021-05-21",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-13": {
+      "revised": "2021-05-01",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-15": {
+      "revised": "2021-12-30",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-17": {
+      "revised": "2021-06-11",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-18": {
+      "revised": "2021-12-30",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-19": {
+      "revised": "2021-11-18",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-20": {
+      "revised": "2021-06-03",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-31": {
+      "revised": "2021-07-01",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-48": {
+      "revised": "2021-11-19",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-55": {
+      "revised": "2022-03-22",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-56": {
+      "revised": "2021-12-30",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-58": {
+      "revised": "2021-12-30",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-21-62": {
+      "revised": "2021-12-30",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-22-09": {
+      "revised": "2022-04-25",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-22-10": {
+      "revised": "2022-04-19",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-22-17": {
+      "revised": "2022-05-23",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-22-21": {
+      "revised": "2022-07-21",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-22-25": {
+      "revised": "2022-11-09",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-22-26": {
+      "revised": "2022-12-28",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-24-19": {
+      "revised": "2024-04-01",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-24-38": {
+      "revised": "2024-10-01",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-25-04": {
+      "revised": "2025-01-28",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-25-08": {
+      "revised": "2025-03-22",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-25-44": {
+      "revised": "2025-11-18",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-26-16": {
+      "revised": "2026-05-25",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-26-17": {
+      "revised": "2026-05-25",
+      "reason": "no product table or list of fixes"
+    },
+    "QSA-26-19": {
+      "revised": "2026-11-02",
+      "reason": "no product row understood (QSA-26-19: the fix “QNE (ADRA) 1.0.7.q327”)"
+    }
+  }
+}

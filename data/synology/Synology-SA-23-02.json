@@ -1,0 +1,73 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-23:02",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_23_02",
+    "published": "2023-03-30",
+    "updated": "2023-10-04",
+    "severity": "low",
+    "cves": [
+      "CVE-2023-22809"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.1"
+        },
+        "status": "fixed",
+        "fixed": "7.2.1-69057"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.0"
+        },
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/dsm-uc",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.1"
+        },
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.3"
+        },
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.0"
+        },
+        "status": "no_fix"
+      }
+    ]
+  }
+}

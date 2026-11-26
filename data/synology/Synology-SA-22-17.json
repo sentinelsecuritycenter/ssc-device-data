@@ -1,0 +1,43 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-22:17",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_22_17",
+    "published": "2022-10-20",
+    "updated": "2022-10-20",
+    "severity": "critical",
+    "cves": [
+      "CVE-2022-27624",
+      "CVE-2022-27625",
+      "CVE-2022-27626",
+      "CVE-2022-3576"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "7.1.1-42962-2",
+        "model": "ds3622xs+"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "7.1.1-42962-2",
+        "model": "fs3410"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "7.1.1-42962-2",
+        "model": "hd6500"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:63",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_63",
+    "published": "2018-12-25",
+    "updated": "2018-12-25",
+    "severity": "moderate",
+    "rows": [
+      {
+        "product": "synology/pkg/android-ds-file",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "4.11.2-312"
+      }
+    ]
+  }
+}

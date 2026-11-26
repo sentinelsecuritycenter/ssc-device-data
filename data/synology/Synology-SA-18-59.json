@@ -1,0 +1,21 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:59",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_59",
+    "published": "2018-11-08",
+    "updated": "2018-11-08",
+    "severity": "critical",
+    "rows": [
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.3.2-1645",
+        "model": "vs960hd"
+      }
+    ]
+  }
+}

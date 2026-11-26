@@ -1,0 +1,34 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-01",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-01",
+    "published": "2021-01-11",
+    "updated": "2021-01-11",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2020-2508"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.5"
+        },
+        "status": "fixed",
+        "fixed": "4.5.1.1456 build 20201015"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.5"
+        },
+        "status": "fixed",
+        "fixed": "h4.5.1.1472 build 20201031"
+      }
+    ]
+  }
+}

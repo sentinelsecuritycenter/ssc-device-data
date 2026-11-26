@@ -1,0 +1,55 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-25:13",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_25_13",
+    "published": "2025-11-14",
+    "updated": "2026-05-27",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2025-13167"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-contacts",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.0.10-20659",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.3"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-contacts",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.0.10-20659",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-contacts",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.0.10-20659",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.1"
+          }
+        }
+      }
+    ]
+  }
+}

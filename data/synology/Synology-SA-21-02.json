@@ -1,0 +1,53 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-21:02",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_02",
+    "published": "2021-02-22",
+    "updated": "2021-09-01",
+    "severity": "low",
+    "cves": [
+      "CVE-2021-3156"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "6.2.4-25554"
+      },
+      {
+        "product": "synology/dsm-uc",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.1-23033"
+      },
+      {
+        "product": "synology/skynas",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "model": "vs960hd"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "not_affected"
+      }
+    ]
+  }
+}

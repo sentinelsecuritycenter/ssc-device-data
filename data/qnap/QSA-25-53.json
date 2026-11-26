@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-53",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-53",
+    "published": "2026-01-03",
+    "updated": "2026-01-03",
+    "severity": "important",
+    "cves": [
+      "CVE-2025-59387"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/mars-multi-application-recovery-service",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.2.1.1686"
+      }
+    ]
+  }
+}

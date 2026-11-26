@@ -1,0 +1,77 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:08",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_08",
+    "published": "2024-07-02",
+    "updated": "2024-07-02",
+    "severity": "none",
+    "cves": [
+      "CVE-2024-6387"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.1"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm-uc",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.1"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.3"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/camera",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "model": "bc500"
+      },
+      {
+        "product": "synology/camera",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "model": "tc500"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "model": "vs600hd"
+      }
+    ]
+  }
+}

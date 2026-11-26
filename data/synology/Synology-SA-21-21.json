@@ -1,0 +1,30 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:21",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_21",
+    "published": "2021-06-16",
+    "updated": "2022-07-28",
+    "severity": "important",
+    "cves": [
+      "CVE-2022-27612",
+      "CVE-2022-27611"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/audio-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "6.5.4-3367",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

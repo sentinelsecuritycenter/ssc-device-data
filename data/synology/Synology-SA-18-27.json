@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:27",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_27",
+    "published": "2018-05-31",
+    "updated": "2018-07-05",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2017-16773"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/universal-search",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.0.5-0135"
+      }
+    ]
+  }
+}

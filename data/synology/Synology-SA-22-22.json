@@ -1,0 +1,124 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-22:22",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_22_22",
+    "published": "2022-11-17",
+    "updated": "2022-12-26",
+    "severity": "none",
+    "cves": [
+      "CVE-2022-42898"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.3"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm-uc",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.1"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.0"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.3"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/smb-service",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/smb-service",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.0"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.0"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

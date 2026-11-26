@@ -1,0 +1,97 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-23-35",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-23-35",
+    "published": "2023-11-04",
+    "updated": "2023-11-04",
+    "severity": "critical",
+    "cves": [
+      "CVE-2023-23369"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "5.1.0.2399 build 20230515"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.6"
+        },
+        "status": "fixed",
+        "fixed": "4.3.6.2441 build 20230621"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.4"
+        },
+        "status": "fixed",
+        "fixed": "4.3.4.2451 build 20230621"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.3"
+        },
+        "status": "fixed",
+        "fixed": "4.3.3.2420 build 20230621"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.2"
+        },
+        "status": "fixed",
+        "fixed": "4.2.6 build 20230621"
+      },
+      {
+        "product": "qnap/qpkg/multimedia-console",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.1"
+        },
+        "status": "fixed",
+        "fixed": "2.1.2"
+      },
+      {
+        "product": "qnap/qpkg/multimedia-console",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.4"
+        },
+        "status": "fixed",
+        "fixed": "1.4.8"
+      },
+      {
+        "product": "qnap/qpkg/media-streaming-add-on",
+        "scheme": "qnap",
+        "versions": {
+          "line": "500.1"
+        },
+        "status": "fixed",
+        "fixed": "500.1.1.2"
+      },
+      {
+        "product": "qnap/qpkg/media-streaming-add-on",
+        "scheme": "qnap",
+        "versions": {
+          "line": "500.0"
+        },
+        "status": "fixed",
+        "fixed": "500.0.0.11"
+      }
+    ]
+  }
+}

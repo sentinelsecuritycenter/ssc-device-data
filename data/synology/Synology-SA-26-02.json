@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:02",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_02",
+    "published": "2026-02-24",
+    "updated": "2026-02-24",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2026-3091"
+    ],
+    "rows": [
+      {
+        "product": "synology/client/synology-presto-client",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.1.3-0672"
+      }
+    ]
+  }
+}

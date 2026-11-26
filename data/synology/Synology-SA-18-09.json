@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:09",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_09",
+    "published": "2018-03-20",
+    "updated": "2018-06-05",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2018-8923"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/file-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.1.4-0122"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-25:07",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_25_07",
+    "published": "2025-05-29",
+    "updated": "2025-05-29",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2025-5293"
+    ],
+    "rows": [
+      {
+        "product": "synology/apm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.0"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/beestation-os",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.3"
+        },
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.3"
+        },
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/pkg/smb-service",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "4.15.13-2502",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/smb-service",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "4.15.9-0644",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      }
+    ]
+  }
+}

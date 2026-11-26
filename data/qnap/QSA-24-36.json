@@ -1,0 +1,28 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-24-36",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-24-36",
+    "published": "2024-11-23",
+    "updated": "2024-11-23",
+    "severity": "important",
+    "cves": [
+      "CVE-2024-38643",
+      "CVE-2024-38644",
+      "CVE-2024-38645",
+      "CVE-2024-38646"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/notes-station-3",
+        "scheme": "qnap",
+        "versions": {
+          "line": "3.9"
+        },
+        "status": "fixed",
+        "fixed": "3.9.7"
+      }
+    ]
+  }
+}

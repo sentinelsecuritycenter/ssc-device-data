@@ -1,0 +1,22 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-61",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-61",
+    "published": "2022-01-07",
+    "updated": "2022-01-07",
+    "severity": "important",
+    "rows": [
+      {
+        "product": "qnap/qpkg/qvpn-service",
+        "scheme": "qnap",
+        "versions": {
+          "line": "3.0"
+        },
+        "status": "fixed",
+        "fixed": "3.0.760"
+      }
+    ]
+  }
+}

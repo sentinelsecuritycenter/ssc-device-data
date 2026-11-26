@@ -1,0 +1,28 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:15",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_15",
+    "published": "2020-06-18",
+    "updated": "2020-06-18",
+    "severity": "none",
+    "cves": [
+      "CVE-2020-0594",
+      "CVE-2020-0595",
+      "CVE-2020-0596",
+      "CVE-2020-0597",
+      "CVE-2020-8674"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "not_affected"
+      }
+    ]
+  }
+}

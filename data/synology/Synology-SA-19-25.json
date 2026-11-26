@@ -1,0 +1,31 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:25",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_25",
+    "published": "2019-05-23",
+    "updated": "2019-05-23",
+    "severity": "critical",
+    "rows": [
+      {
+        "product": "synology/pkg/virtual-machine-manager",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.4"
+        },
+        "status": "fixed",
+        "fixed": "2.4.1-9259"
+      },
+      {
+        "product": "synology/pkg/virtual-machine-manager",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.3"
+        },
+        "status": "fixed",
+        "fixed": "2.3.5-9030"
+      }
+    ]
+  }
+}

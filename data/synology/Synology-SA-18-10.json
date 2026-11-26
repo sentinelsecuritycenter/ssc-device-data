@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:10",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_10",
+    "published": "2018-03-20",
+    "updated": "2018-07-05",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2018-8928"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/carddav-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "6.0.8-0086"
+      }
+    ]
+  }
+}

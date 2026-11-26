@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:10",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_10",
+    "published": "2021-03-09",
+    "updated": "2021-06-19",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-34808"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/media-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.8.3-2881"
+      }
+    ]
+  }
+}

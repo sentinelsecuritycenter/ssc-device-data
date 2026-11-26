@@ -1,0 +1,64 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-11",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-11",
+    "published": "2021-04-16",
+    "updated": "2021-04-29",
+    "severity": "critical",
+    "cves": [
+      "CVE-2020-36195"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/media-streaming-add-on",
+        "scheme": "qnap",
+        "versions": {
+          "line": "430.1.8"
+        },
+        "status": "fixed",
+        "fixed": "430.1.8.10",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.3.3"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/media-streaming-add-on",
+        "scheme": "qnap",
+        "versions": {
+          "line": "430.1.8"
+        },
+        "status": "fixed",
+        "fixed": "430.1.8.8",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.3.6"
+          }
+        }
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.3"
+        },
+        "status": "fixed",
+        "fixed": "4.3.3.1624 build 20210416"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.6"
+        },
+        "status": "fixed",
+        "fixed": "4.3.6.1620 build 20210322"
+      }
+    ]
+  }
+}

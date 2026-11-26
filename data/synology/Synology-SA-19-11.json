@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:11",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_11",
+    "published": "2019-03-05",
+    "updated": "2019-06-30",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2019-11828"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/office",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.1.4-2771"
+      }
+    ]
+  }
+}

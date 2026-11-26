@@ -1,0 +1,29 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:14",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_14",
+    "published": "2019-04-03",
+    "updated": "2019-05-15",
+    "severity": "important",
+    "cves": [
+      "CVE-2019-0211"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/apache-http-server-2-2",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/apache-http-server-2-4",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.4.39-0014"
+      }
+    ]
+  }
+}

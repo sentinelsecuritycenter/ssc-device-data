@@ -1,0 +1,22 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:42",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_42",
+    "published": "2018-08-10",
+    "updated": "2019-12-24",
+    "severity": "none",
+    "cves": [
+      "CVE-2018-5740"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/dns-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      }
+    ]
+  }
+}

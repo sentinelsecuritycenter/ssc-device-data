@@ -1,0 +1,37 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-23:15",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_23_15",
+    "published": "2023-11-20",
+    "updated": "2024-06-28",
+    "severity": "critical",
+    "cves": [
+      "CVE-2024-39349",
+      "CVE-2023-47802",
+      "CVE-2024-39350",
+      "CVE-2024-39351",
+      "CVE-2023-47803",
+      "CVE-2024-39352"
+    ],
+    "rows": [
+      {
+        "product": "synology/camera",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.0.7-0298",
+        "model": "bc500"
+      },
+      {
+        "product": "synology/camera",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.0.7-0298",
+        "model": "tc500"
+      }
+    ]
+  }
+}

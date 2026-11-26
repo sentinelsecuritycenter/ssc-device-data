@@ -1,0 +1,20 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:38",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_38",
+    "published": "2019-11-12",
+    "updated": "2019-11-12",
+    "severity": "moderate",
+    "rows": [
+      {
+        "product": "synology/client/synology-assistant",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "6.2.2-24922"
+      }
+    ]
+  }
+}

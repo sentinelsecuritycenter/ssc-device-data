@@ -1,0 +1,27 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-23-50",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-23-50",
+    "published": "2023-11-11",
+    "updated": "2023-11-11",
+    "severity": "important",
+    "cves": [
+      "CVE-2023-39295",
+      "CVE-2023-41284",
+      "CVE-2023-41285"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qumagie",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.1"
+        },
+        "status": "fixed",
+        "fixed": "2.1.4"
+      }
+    ]
+  }
+}

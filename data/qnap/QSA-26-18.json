@@ -1,0 +1,101 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-26-18",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-26-18",
+    "published": "2026-10-22",
+    "updated": "2026-10-30",
+    "severity": "critical",
+    "cves": [
+      "CVE-2026-109618",
+      "CVE-2026-109619"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "6.1.0"
+        },
+        "status": "fixed",
+        "fixed": "6.1.0.3656 build 20261023"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "upto": "5.2.11"
+        },
+        "status": "fixed",
+        "fixed": "5.2.11.3661 build 20261023"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "6.1.0"
+        },
+        "status": "fixed",
+        "fixed": "h6.1.0.3656 build 20261023"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "6.0"
+        },
+        "status": "fixed",
+        "fixed": "h6.0.2.3656 build 20261023"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.3"
+        },
+        "status": "fixed",
+        "fixed": "h6.0.2.3656 build 20261023"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "upto": "5.2.11"
+        },
+        "status": "fixed",
+        "fixed": "h5.2.11.3661 build 20261023"
+      },
+      {
+        "product": "qnap/qutscloud",
+        "scheme": "qnap",
+        "versions": {
+          "upto": "5.2.9"
+        },
+        "status": "fixed",
+        "fixed": "c5.2.9.3661 build 20261023"
+      },
+      {
+        "product": "qnap/qpkg/notes-station-3",
+        "scheme": "qnap",
+        "versions": {
+          "upto": "3.9.14"
+        },
+        "status": "fixed",
+        "fixed": "3.9.15"
+      },
+      {
+        "product": "qnap/tvr-os",
+        "scheme": "qnap",
+        "versions": {
+          "upto": "1.0.4"
+        },
+        "status": "fixed",
+        "fixed": "1.0.5"
+      }
+    ]
+  },
+  "problems": [
+    "QSA-26-18: the product “QVR Surveillance 3.0.3 and earlier (ARM32 models)”"
+  ]
+}

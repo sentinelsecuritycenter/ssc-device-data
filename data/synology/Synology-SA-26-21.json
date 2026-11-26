@@ -1,0 +1,110 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-26:21",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_21",
+    "published": "2026-11-19",
+    "updated": "2026-11-26",
+    "severity": "critical",
+    "cves": [
+      "CVE-2026-120382"
+    ],
+    "rows": [
+      {
+        "product": "synology/apm",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.0"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/apm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/beestation-os",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.5"
+        },
+        "status": "fixed",
+        "fixed": "1.5.6-68000"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.4"
+        },
+        "status": "fixed",
+        "fixed": "7.4.1-90080-2"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.3"
+        },
+        "status": "fixed",
+        "fixed": "7.3.2-86009-6"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.2.2"
+        },
+        "status": "fixed",
+        "fixed": "7.2.2-72806-11"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.2.1"
+        },
+        "status": "fixed",
+        "fixed": "7.2.1-69057-14"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.1"
+        },
+        "status": "fixed",
+        "fixed": "7.1.1-42962-10"
+      },
+      {
+        "product": "synology/dsm-enterprise",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.0"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.3"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "not_affected"
+      }
+    ]
+  }
+}

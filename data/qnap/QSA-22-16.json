@@ -1,0 +1,100 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-22-16",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-22-16",
+    "published": "2022-05-06",
+    "updated": "2022-05-21",
+    "severity": "important",
+    "cves": [
+      "CVE-2021-44051",
+      "CVE-2021-44052",
+      "CVE-2021-44053",
+      "CVE-2021-44054"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.0"
+        },
+        "status": "fixed",
+        "fixed": "5.0.0.1986 build 20220324"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.5"
+        },
+        "status": "fixed",
+        "fixed": "4.5.4.1991 build 20220329"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.6"
+        },
+        "status": "fixed",
+        "fixed": "4.3.6.1965 build 20220302"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.4"
+        },
+        "status": "fixed",
+        "fixed": "4.3.4.1976 build 20220303"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.3"
+        },
+        "status": "fixed",
+        "fixed": "4.3.3.1945 build 20220303"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.2"
+        },
+        "status": "fixed",
+        "fixed": "4.2.6 build 20220304"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.0"
+        },
+        "status": "fixed",
+        "fixed": "h5.0.0.1986 build 20220324"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.5"
+        },
+        "status": "fixed",
+        "fixed": "h4.5.4.1971 build 20220310"
+      },
+      {
+        "product": "qnap/qutscloud",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.0"
+        },
+        "status": "fixed",
+        "fixed": "c5.0.1.1998"
+      }
+    ]
+  }
+}

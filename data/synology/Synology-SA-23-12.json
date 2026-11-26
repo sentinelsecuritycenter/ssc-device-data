@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-23:12",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_23_12",
+    "published": "2023-08-24",
+    "updated": "2023-10-25",
+    "severity": "low",
+    "cves": [
+      "CVE-2023-5748"
+    ],
+    "rows": [
+      {
+        "product": "synology/client/synology-ssl-vpn-client",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.7-0687"
+      }
+    ]
+  }
+}

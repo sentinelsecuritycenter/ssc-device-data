@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-20-22",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-20-22",
+    "published": "2020-12-30",
+    "updated": "2021-01-06",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2018-19944"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.4"
+        },
+        "status": "fixed",
+        "fixed": "4.4.3.1354 build 20200702"
+      }
+    ]
+  }
+}

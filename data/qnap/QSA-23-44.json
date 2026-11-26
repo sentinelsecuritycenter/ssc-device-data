@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-23-44",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-23-44",
+    "published": "2023-10-14",
+    "updated": "2023-10-14",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2023-32976"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/container-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.6"
+        },
+        "status": "fixed",
+        "fixed": "2.6.7.44"
+      }
+    ]
+  }
+}

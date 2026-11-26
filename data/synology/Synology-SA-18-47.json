@@ -1,0 +1,86 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:47",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_47",
+    "published": "2018-08-16",
+    "updated": "2019-12-24",
+    "severity": "important",
+    "cves": [
+      "CVE-2018-10858",
+      "CVE-2018-10919",
+      "CVE-2018-1139",
+      "CVE-2018-1140",
+      "CVE-2018-10918"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.1"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "5.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/skynas",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.1"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "model": "vs960hd"
+      },
+      {
+        "product": "synology/pkg/directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/active-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "6.2.2-24922",
+        "severity": "moderate"
+      },
+      {
+        "product": "synology/pkg/active-backup-for-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "6.2.2-24922"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:58",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_58",
+    "published": "2018-11-08",
+    "updated": "2018-11-08",
+    "severity": "critical",
+    "rows": [
+      {
+        "product": "synology/pkg/surveillance-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.2.2-5766"
+      }
+    ]
+  }
+}

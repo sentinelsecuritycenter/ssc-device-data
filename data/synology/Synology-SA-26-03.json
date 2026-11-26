@@ -1,0 +1,76 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:03",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_03",
+    "published": "2026-03-19",
+    "updated": "2026-03-31",
+    "severity": "critical",
+    "cves": [
+      "CVE-2026-32746"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.3"
+        },
+        "status": "fixed",
+        "fixed": "7.3.2-86009-3"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.2.2"
+        },
+        "status": "fixed",
+        "fixed": "7.2.2-72806-8"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.2.1"
+        },
+        "status": "fixed",
+        "fixed": "7.2.1-69057-11"
+      },
+      {
+        "product": "synology/dsm-uc",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.1"
+        },
+        "status": "fixed",
+        "fixed": "3.1.5-23082"
+      },
+      {
+        "product": "synology/beestation-os",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.4"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.3"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/vs600hd",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "not_affected"
+      }
+    ]
+  }
+}

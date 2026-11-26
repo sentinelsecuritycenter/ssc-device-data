@@ -1,0 +1,69 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:21",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_21",
+    "published": "2024-11-05",
+    "updated": "2025-03-19",
+    "severity": "important",
+    "cves": [
+      "CVE-2024-50630",
+      "CVE-2024-50631"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-drive-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.5.1-26102",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-drive-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.5.0-26085",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-drive-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.2.1-23280",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-drive-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.0.4-12699",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

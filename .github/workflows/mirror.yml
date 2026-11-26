@@ -1,0 +1,139 @@
+# The device data mirror (README.md): every 6 hours the vendors' advisories are fetched, their facts kept in data/,
+# and the signed data set published to https://data.serversecuritycenter.com/v1/.
+#
+# Two jobs, so that the job that reads the vendors' pages holds no secret:
+# - fetch: reads the pages (polite: one request per 1.5 s per host), with no secret and read-only repository access;
+#   hands on data/, reports/ and out/sources.json.
+# - publish (environment mirror-sign, main only): parses no page. It takes only those JSON and Markdown files,
+#   rebuilds the data set from them with the same checks every reader applies, signs it, uploads it, reads it back as
+#   a reader would, and commits data/ and reports/.
+# Sundays' first run reads every page again (full). A failed run opens an issue, or adds to the open one.
+name: Mirror
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+    - cron: "41 2 * * 0"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Read every advisory page again
+        type: boolean
+        default: false
+      first:
+        description: The very first publication (nothing is published yet)
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: never
+  HOST: https://data.serversecuritycenter.com
+  FIRST: ${{ inputs.first && '--first' || '' }}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc  # master
+        with:
+          toolchain: 1.89.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2
+      - run: cargo test --workspace --locked -q
+      - run: cargo build --release --locked -q
+      - name: The data set published last
+        run: bash scripts/ci/previous.sh out/previous.json
+      - name: Fetch
+        env:
+          FULL: ${{ (inputs.full || github.event.schedule == '41 2 * * 0') && '--full' || '' }}
+        run: target/release/mirror fetch $FULL | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: facts
+          path: |
+            data/
+            reports/
+            out/sources.json
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    needs: fetch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: mirror-sign
+    permissions:
+      contents: write
+    env:
+      BUCKET: ssc-device-data
+      R2_ENDPOINT: https://97bd5f99ee2db10d67267667de86dac7.r2.cloudflarestorage.com
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc  # master
+        with:
+          toolchain: 1.89.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2
+      - run: cargo build --release --locked -q
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v4
+        with:
+          name: facts
+          path: facts
+      - name: Take the facts (data files only)
+        run: bash scripts/ci/take-facts.sh facts
+      - name: The data set published last
+        run: bash scripts/ci/previous.sh out/previous.json
+      - name: Build
+        id: build
+        run: target/release/mirror build $FIRST | tee -a "$GITHUB_OUTPUT"
+      - name: Sign
+        env:
+          KEY: ${{ secrets.MIRROR_SIGNING_KEY }}
+          PASSWORD: ${{ secrets.MIRROR_SIGNING_PASSWORD }}
+        run: bash scripts/ci/sign.sh
+      - name: Seal
+        run: target/release/mirror seal $FIRST
+      - name: Upload
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          SEQ: ${{ steps.build.outputs.seq }}
+        run: bash scripts/ci/upload.sh
+      - name: Commit the facts
+        env:
+          SEQ: ${{ steps.build.outputs.seq }}
+        run: |
+          git add data reports
+          if git diff --cached --quiet; then echo "no change in the facts"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Data $SEQ"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+
+  alarm:
+    needs: [fetch, publish]
+    if: failure()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          n="$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search 'in:title "Mirror run failed"' --json number -q '.[0].number')"
+          if [ -n "$n" ]; then
+            gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "Failed again: $RUN"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "Mirror run failed" --body "The run $RUN failed. The published data set stays valid until its not_after (72 h after it was made)."
+          fi

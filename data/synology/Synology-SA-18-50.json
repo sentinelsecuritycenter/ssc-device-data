@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:50",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_50",
+    "published": "2018-08-27",
+    "updated": "2019-04-01",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2018-13297"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/drive",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.1.2-10562"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-23-61",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-23-61",
+    "published": "2023-11-04",
+    "updated": "2023-11-04",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2023-39299"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.3"
+        },
+        "status": "fixed",
+        "fixed": "5.3.23"
+      },
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "5.1.16"
+      },
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.8"
+        },
+        "status": "fixed",
+        "fixed": "4.8.11"
+      }
+    ]
+  }
+}

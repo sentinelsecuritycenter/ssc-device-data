@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:28",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_28",
+    "published": "2021-11-16",
+    "updated": "2022-04-12",
+    "severity": "important",
+    "cves": [
+      "CVE-2021-43928"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/mail-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "20211105"
+      }
+    ]
+  }
+}

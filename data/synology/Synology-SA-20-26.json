@@ -1,0 +1,62 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-20:26",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_26",
+    "published": "2020-11-26",
+    "updated": "2022-05-18",
+    "severity": "critical",
+    "cves": [
+      "CVE-2021-26560",
+      "CVE-2021-26561",
+      "CVE-2021-26562",
+      "CVE-2021-26569",
+      "CVE-2021-27646",
+      "CVE-2021-27647",
+      "CVE-2021-27649",
+      "CVE-2021-31439",
+      "CVE-2022-22687",
+      "CVE-2021-26564",
+      "CVE-2021-26565",
+      "CVE-2021-26566",
+      "CVE-2021-26567",
+      "CVE-2021-29083",
+      "CVE-2021-29084",
+      "CVE-2021-29085",
+      "CVE-2021-29087",
+      "CVE-2021-29086"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "6.2.3-25426-3",
+        "severity": "important"
+      },
+      {
+        "product": "synology/dsm-uc",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.0"
+        },
+        "status": "fixed",
+        "fixed": "3.1-23033",
+        "severity": "low"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.3"
+        },
+        "status": "no_fix",
+        "severity": "moderate"
+      }
+    ]
+  }
+}

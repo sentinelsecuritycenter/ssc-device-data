@@ -1,0 +1,24 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-37",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-37",
+    "published": "2021-09-10",
+    "updated": "2021-09-10",
+    "severity": "important",
+    "cves": [
+      "CVE-2021-28813"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qss",
+        "scheme": "qnap",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.0.6 build 20210713",
+        "model": "qsw-m2116p-2t2s"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-22:13",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_22_13",
+    "published": "2022-08-03",
+    "updated": "2023-03-16",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2022-27620"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/sso-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.2.3-0331",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/sso-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.2.3-0331",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.0"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/sso-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

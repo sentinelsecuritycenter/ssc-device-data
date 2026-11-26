@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:12",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_12",
+    "published": "2021-03-23",
+    "updated": "2021-06-19",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-34812"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-calendar",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.4.0-0761"
+      }
+    ]
+  }
+}

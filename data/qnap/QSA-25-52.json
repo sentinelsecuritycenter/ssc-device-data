@@ -1,0 +1,26 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-52",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-52",
+    "published": "2026-01-03",
+    "updated": "2026-01-03",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2025-52871",
+      "CVE-2025-53597"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/license-center",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.0"
+        },
+        "status": "fixed",
+        "fixed": "2.0.36"
+      }
+    ]
+  }
+}

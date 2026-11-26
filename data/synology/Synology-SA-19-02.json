@@ -1,0 +1,21 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:02",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_02",
+    "published": "2019-01-15",
+    "updated": "2019-01-15",
+    "severity": "critical",
+    "rows": [
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.3.4-1700",
+        "model": "vs960hd"
+      }
+    ]
+  }
+}

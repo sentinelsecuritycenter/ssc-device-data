@@ -1,0 +1,39 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:15",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_15",
+    "published": "2024-10-17",
+    "updated": "2024-11-26",
+    "severity": "critical",
+    "rows": [
+      {
+        "product": "synology/pkg/beefiles",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.1.0-10555",
+        "host": {
+          "product": "synology/beestation-os",
+          "versions": {
+            "line": "1.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/beefiles",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.0.2-10429",
+        "host": {
+          "product": "synology/beestation-os",
+          "versions": {
+            "line": "1.0"
+          }
+        }
+      }
+    ]
+  }
+}

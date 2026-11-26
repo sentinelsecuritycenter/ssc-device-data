@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:54",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_54",
+    "published": "2018-10-08",
+    "updated": "2019-04-01",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2018-13299"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/calendar",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.2.2-0532"
+      }
+    ]
+  }
+}

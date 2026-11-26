@@ -1,0 +1,51 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-26-04",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-26-04",
+    "published": "2026-02-12",
+    "updated": "2026-02-12",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2024-42516",
+      "CVE-2024-43204",
+      "CVE-2024-43394",
+      "CVE-2024-47252",
+      "CVE-2025-23048",
+      "CVE-2025-49630",
+      "CVE-2025-49812",
+      "CVE-2025-53020",
+      "CVE-2025-54090"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.2"
+        },
+        "status": "fixed",
+        "fixed": "5.2.8.3332 build 20251128"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.2"
+        },
+        "status": "fixed",
+        "fixed": "h5.2.8.3321 build 20251117"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.3"
+        },
+        "status": "fixed",
+        "fixed": "h5.3.2.3354 build 20251225"
+      }
+    ]
+  }
+}

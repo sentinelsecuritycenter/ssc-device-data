@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-17:81",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_17_81",
+    "published": "2017-12-27",
+    "updated": "2017-12-27",
+    "severity": "low",
+    "cves": [
+      "CVE-2017-16768"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/mailplus-sever",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.0-0415"
+      }
+    ]
+  }
+}

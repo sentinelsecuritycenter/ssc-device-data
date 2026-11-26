@@ -1,0 +1,20 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:34",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_34",
+    "published": "2019-10-18",
+    "updated": "2019-12-17",
+    "severity": "important",
+    "rows": [
+      {
+        "product": "synology/pkg/wordpress",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "5.2.4-0153"
+      }
+    ]
+  }
+}

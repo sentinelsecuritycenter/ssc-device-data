@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-13",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-13",
+    "published": "2025-06-07",
+    "updated": "2025-06-07",
+    "severity": "important",
+    "cves": [
+      "CVE-2024-6387"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qes",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.2.0"
+        },
+        "status": "fixed",
+        "fixed": "2.2.1 build 20250304"
+      }
+    ]
+  }
+}

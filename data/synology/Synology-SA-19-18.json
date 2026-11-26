@@ -1,0 +1,27 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-19:18",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_18",
+    "published": "2019-04-18",
+    "updated": "2021-04-14",
+    "severity": "low",
+    "cves": [
+      "CVE-2019-9501",
+      "CVE-2019-9502",
+      "CVE-2019-9500",
+      "CVE-2019-9503"
+    ],
+    "rows": [
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "no_fix"
+      }
+    ]
+  }
+}

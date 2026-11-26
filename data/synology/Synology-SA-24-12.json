@@ -1,0 +1,29 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:12",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_12",
+    "published": "2024-10-09",
+    "updated": "2024-10-09",
+    "severity": "critical",
+    "cves": [
+      "CVE-2024-45409"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/gtilab",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "13.12.2-0074",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

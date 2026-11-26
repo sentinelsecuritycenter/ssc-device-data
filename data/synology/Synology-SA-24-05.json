@@ -1,0 +1,20 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:05",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_05",
+    "published": "2024-03-28",
+    "updated": "2024-03-28",
+    "severity": "important",
+    "rows": [
+      {
+        "product": "synology/client/synology-surveillance-station-client",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.2.0-2507"
+      }
+    ]
+  }
+}

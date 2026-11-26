@@ -1,0 +1,29 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:26",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_26",
+    "published": "2021-09-07",
+    "updated": "2022-07-06",
+    "severity": "important",
+    "cves": [
+      "CVE-2022-22681"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/photo-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "6.8.16-3506",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

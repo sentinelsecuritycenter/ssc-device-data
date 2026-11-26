@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-49",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-49",
+    "published": "2021-11-19",
+    "updated": "2021-11-19",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-34358"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qmailagent",
+        "scheme": "qnap",
+        "versions": {
+          "line": "3.0"
+        },
+        "status": "fixed",
+        "fixed": "3.0.2"
+      }
+    ]
+  }
+}

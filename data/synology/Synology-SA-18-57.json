@@ -1,0 +1,61 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:57",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_57",
+    "published": "2018-11-02",
+    "updated": "2019-12-24",
+    "severity": "none",
+    "cves": [
+      "CVE-2018-16986"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.1"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "5.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/skynas",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "model": "vs960hd"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "not_affected"
+      }
+    ]
+  }
+}

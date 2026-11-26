@@ -1,0 +1,61 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-20-13",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-20-13",
+    "published": "2020-12-07",
+    "updated": "2021-01-06",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2020-2494"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.3.13"
+        },
+        "status": "fixed",
+        "fixed": "5.3.13",
+        "host": {
+          "product": "qnap/quts-hero",
+          "versions": {
+            "line": "4.5.1"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.3.12"
+        },
+        "status": "fixed",
+        "fixed": "5.3.12",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.5.1"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.3.12"
+        },
+        "status": "fixed",
+        "fixed": "5.3.12",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.4.3"
+          }
+        }
+      }
+    ]
+  }
+}

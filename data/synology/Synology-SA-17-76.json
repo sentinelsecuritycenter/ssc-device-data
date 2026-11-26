@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-17:76",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_17_76",
+    "published": "2017-12-07",
+    "updated": "2018-02-24",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2017-16769"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/photo-station",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.8"
+        },
+        "status": "fixed",
+        "fixed": "6.8.2-3461"
+      }
+    ]
+  }
+}

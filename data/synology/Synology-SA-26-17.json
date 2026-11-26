@@ -1,0 +1,71 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:17",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_17",
+    "published": "2026-11-08",
+    "updated": "2026-11-08",
+    "severity": "important",
+    "cves": [
+      "CVE-2026-96656",
+      "CVE-2026-96654",
+      "CVE-2026-96652",
+      "CVE-2026-96655"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/plex-media-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.43.5.11079-720011079",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.4"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/plex-media-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.43.5.11079-720011079",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.3"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/plex-media-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.43.5.11079-700011079",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/plex-media-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.43.5.11079-700011079",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.1"
+          }
+        }
+      }
+    ]
+  }
+}

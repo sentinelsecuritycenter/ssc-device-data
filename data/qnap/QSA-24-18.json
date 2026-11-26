@@ -1,0 +1,28 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-24-18",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-24-18",
+    "published": "2024-04-25",
+    "updated": "2024-04-26",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2023-5824",
+      "CVE-2023-46724",
+      "CVE-2023-46846",
+      "CVE-2023-46847"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/proxy-server",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.4"
+        },
+        "status": "fixed",
+        "fixed": "1.4.6"
+      }
+    ]
+  }
+}

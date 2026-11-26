@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-22:12",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_22_12",
+    "published": "2022-08-03",
+    "updated": "2022-08-03",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2022-27619"
+    ],
+    "rows": [
+      {
+        "product": "synology/client/synology-note-station-client",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.2.2-609"
+      }
+    ]
+  }
+}

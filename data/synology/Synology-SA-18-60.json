@@ -1,0 +1,28 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:60",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_60",
+    "published": "2018-11-28",
+    "updated": "2019-12-17",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2018-16841",
+      "CVE-2018-16851",
+      "CVE-2018-14629",
+      "CVE-2018-16852",
+      "CVE-2018-16853",
+      "CVE-2018-16857"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/active-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "6.2.2-24922"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:10",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_10",
+    "published": "2026-05-26",
+    "updated": "2026-08-28",
+    "severity": "important",
+    "cves": [
+      "CVE-2026-40541",
+      "CVE-2026-9491",
+      "CVE-2026-9548"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-chat-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.4.5-22148",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.3"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-chat-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.4.5-22148",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-chat-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.4.5-22148",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.1"
+          }
+        }
+      }
+    ]
+  }
+}

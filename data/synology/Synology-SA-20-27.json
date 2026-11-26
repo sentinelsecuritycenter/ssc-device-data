@@ -1,0 +1,29 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:27",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_27",
+    "published": "2020-12-08",
+    "updated": "2022-07-28",
+    "severity": "important",
+    "cves": [
+      "CVE-2022-27615"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/dns-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.2.2-5027",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

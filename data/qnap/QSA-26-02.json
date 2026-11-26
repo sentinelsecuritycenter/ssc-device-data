@@ -1,0 +1,52 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-26-02",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-26-02",
+    "published": "2026-02-12",
+    "updated": "2026-02-12",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2025-30269",
+      "CVE-2025-30276",
+      "CVE-2025-47209",
+      "CVE-2025-48722",
+      "CVE-2025-48723",
+      "CVE-2025-48724",
+      "CVE-2025-52868",
+      "CVE-2025-52869",
+      "CVE-2025-52870",
+      "CVE-2025-53598",
+      "CVE-2025-54146",
+      "CVE-2025-54147",
+      "CVE-2025-54148",
+      "CVE-2025-54149",
+      "CVE-2025-54150",
+      "CVE-2025-54170",
+      "CVE-2025-58472",
+      "CVE-2025-30266",
+      "CVE-2025-57709",
+      "CVE-2025-54151",
+      "CVE-2025-54152",
+      "CVE-2025-57708",
+      "CVE-2025-57710",
+      "CVE-2025-57711",
+      "CVE-2025-58471",
+      "CVE-2025-58467",
+      "CVE-2025-58470",
+      "CVE-2025-68406"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qsync-central",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.0"
+        },
+        "status": "fixed",
+        "fixed": "5.0.0.4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:20",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_20",
+    "published": "2018-05-02",
+    "updated": "2019-12-24",
+    "severity": "important",
+    "cves": [
+      "CVE-2018-10549"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/php-5-6",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "5.6.36-0056"
+      },
+      {
+        "product": "synology/pkg/php-7-0",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "7.0.30-0026"
+      }
+    ]
+  },
+  "problems": [
+    "Synology-SA-18:20: the fix “Upgrade to DSM 6.0 or above and install PHP5.6.” of “DSM 5.2”"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-24-48",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-24-48",
+    "published": "2024-12-07",
+    "updated": "2024-12-07",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2024-50404"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qsync-central",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.4"
+        },
+        "status": "fixed",
+        "fixed": "4.4.0.16"
+      }
+    ]
+  }
+}

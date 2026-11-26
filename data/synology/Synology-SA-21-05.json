@@ -1,0 +1,20 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:05",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_05",
+    "published": "2021-02-23",
+    "updated": "2021-02-23",
+    "severity": "important",
+    "rows": [
+      {
+        "product": "synology/pkg/audio-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "6.5.6-3377"
+      }
+    ]
+  }
+}

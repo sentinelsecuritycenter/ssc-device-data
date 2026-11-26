@@ -1,0 +1,68 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-22:24",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_22_24",
+    "published": "2022-12-19",
+    "updated": "2023-05-22",
+    "severity": "important",
+    "cves": [
+      "CVE-2022-37966",
+      "CVE-2022-37967",
+      "CVE-2022-38023",
+      "CVE-2022-45141"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "4.15.13-0615",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.0"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

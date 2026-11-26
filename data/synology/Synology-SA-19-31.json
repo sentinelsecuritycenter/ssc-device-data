@@ -1,0 +1,22 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:31",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_31",
+    "published": "2019-07-24",
+    "updated": "2019-07-24",
+    "severity": "moderate",
+    "rows": [
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.2.3-8017"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:08",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_08",
+    "published": "2021-02-23",
+    "updated": "2021-06-13",
+    "severity": "low",
+    "cves": [
+      "CVE-2021-33183"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/docker",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "18.09.0-0515"
+      }
+    ]
+  }
+}

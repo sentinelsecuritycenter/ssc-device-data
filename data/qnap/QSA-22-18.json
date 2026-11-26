@@ -1,0 +1,31 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-22-18",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-22-18",
+    "published": "2022-05-26",
+    "updated": "2022-05-26",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-34360"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/proxy-server",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.4"
+        },
+        "status": "fixed",
+        "fixed": "1.4.3",
+        "host": {
+          "product": "qnap/quts-hero",
+          "versions": {
+            "line": "5.0"
+          }
+        }
+      }
+    ]
+  }
+}

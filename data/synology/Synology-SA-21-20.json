@@ -1,0 +1,50 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-21:20",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_20",
+    "published": "2021-05-12",
+    "updated": "2021-05-12",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2020-24586",
+      "CVE-2020-24587",
+      "CVE-2020-24588",
+      "CVE-2020-26140",
+      "CVE-2020-26141",
+      "CVE-2020-26142",
+      "CVE-2020-26143",
+      "CVE-2020-26144",
+      "CVE-2020-26145",
+      "CVE-2020-26146",
+      "CVE-2020-26147",
+      "CVE-2020-26139"
+    ],
+    "rows": [
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.2.5-8225",
+        "model": "rt2600ac"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.2.5-8225",
+        "model": "mr2200ac"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "model": "rt1900ac"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-54",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-54",
+    "published": "2021-12-10",
+    "updated": "2021-12-10",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-38680"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/kazoo-server",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.11"
+        },
+        "status": "fixed",
+        "fixed": "4.11.20"
+      }
+    ]
+  }
+}

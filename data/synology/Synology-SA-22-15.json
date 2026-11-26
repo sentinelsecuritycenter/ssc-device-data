@@ -1,0 +1,35 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-22:15",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_22_15",
+    "published": "2022-09-16",
+    "updated": "2023-03-08",
+    "severity": "critical",
+    "cves": [
+      "CVE-2022-35947",
+      "CVE-2022-35914",
+      "CVE-2022-31143",
+      "CVE-2022-31187",
+      "CVE-2022-35945",
+      "CVE-2022-35946",
+      "CVE-2022-36112"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/glpi",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "10.0.3-0146",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

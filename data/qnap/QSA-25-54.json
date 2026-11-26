@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-54",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-54",
+    "published": "2026-01-03",
+    "updated": "2026-01-03",
+    "severity": "important",
+    "cves": [
+      "CVE-2025-59384"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qfiling",
+        "scheme": "qnap",
+        "versions": {
+          "line": "3.13"
+        },
+        "status": "fixed",
+        "fixed": "3.13.1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-24-45",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-24-45",
+    "published": "2024-11-04",
+    "updated": "2024-12-06",
+    "severity": "critical",
+    "cves": [
+      "CVE-2024-50389"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qurouter",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.4"
+        },
+        "status": "fixed",
+        "fixed": "2.4.5.032"
+      }
+    ]
+  }
+}

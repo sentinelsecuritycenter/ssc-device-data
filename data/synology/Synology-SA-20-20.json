@@ -1,0 +1,28 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:20",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_20",
+    "published": "2020-09-15",
+    "updated": "2021-07-01",
+    "severity": "critical",
+    "cves": [
+      "CVE-2021-29089",
+      "CVE-2021-29090",
+      "CVE-2021-29091",
+      "CVE-2021-29092"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/photo-station",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.8"
+        },
+        "status": "fixed",
+        "fixed": "6.8.14-3500"
+      }
+    ]
+  }
+}

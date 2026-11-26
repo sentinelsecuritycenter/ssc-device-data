@@ -1,0 +1,30 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:36",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_36",
+    "published": "2019-11-01",
+    "updated": "2020-10-16",
+    "severity": "important",
+    "cves": [
+      "CVE-2019-11043"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/php-7-2",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "7.2.24-0006"
+      },
+      {
+        "product": "synology/pkg/php-7-3",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "7.3.11-0004"
+      }
+    ]
+  }
+}

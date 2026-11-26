@@ -1,0 +1,56 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-24",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-24",
+    "published": "2021-06-11",
+    "updated": "2021-06-11",
+    "severity": "important",
+    "cves": [
+      "CVE-2021-28805"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qss",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.0.3"
+        },
+        "status": "fixed",
+        "fixed": "1.0.3 build 20210505",
+        "model": "qsw-m2108-2c"
+      },
+      {
+        "product": "qnap/qss",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.0.3"
+        },
+        "status": "fixed",
+        "fixed": "1.0.3 build 20210505",
+        "model": "qsw-m2108-2s"
+      },
+      {
+        "product": "qnap/qss",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.0.3"
+        },
+        "status": "fixed",
+        "fixed": "1.0.3 build 20210505",
+        "model": "qsw-m2108r-2c"
+      },
+      {
+        "product": "qnap/qss",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.0.12"
+        },
+        "status": "fixed",
+        "fixed": "1.0.12 build 20210506",
+        "model": "qsw-m408"
+      }
+    ]
+  }
+}

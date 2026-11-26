@@ -1,0 +1,102 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "NAS-201911-20",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/nas-201911-20",
+    "published": "2019-11-20",
+    "updated": "2021-01-06",
+    "severity": "important",
+    "cves": [
+      "CVE-2018-0728",
+      "CVE-2018-0729",
+      "CVE-2018-0730"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/helpdesk",
+        "scheme": "qnap",
+        "versions": {
+          "line": "3.0"
+        },
+        "status": "fixed",
+        "fixed": "3.0.0"
+      },
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.3"
+        },
+        "status": "fixed",
+        "fixed": "5.3.5",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.4.1"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.2"
+        },
+        "status": "fixed",
+        "fixed": "5.2.7",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.3.6"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1.11"
+        },
+        "status": "fixed",
+        "fixed": "5.1.11",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.3.4"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1.11"
+        },
+        "status": "fixed",
+        "fixed": "5.1.11",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.3.3"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.8"
+        },
+        "status": "fixed",
+        "fixed": "4.8.8",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.2.6"
+          }
+        }
+      }
+    ]
+  }
+}

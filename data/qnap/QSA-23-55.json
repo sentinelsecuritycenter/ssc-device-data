@@ -1,0 +1,26 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-23-55",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-23-55",
+    "published": "2024-01-06",
+    "updated": "2024-01-06",
+    "severity": "important",
+    "cves": [
+      "CVE-2023-41287",
+      "CVE-2023-41288"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/video-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.7"
+        },
+        "status": "fixed",
+        "fixed": "5.7.2"
+      }
+    ]
+  }
+}

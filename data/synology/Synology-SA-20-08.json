@@ -1,0 +1,20 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:08",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_08",
+    "published": "2020-04-29",
+    "updated": "2020-04-29",
+    "severity": "moderate",
+    "rows": [
+      {
+        "product": "synology/pkg/cloud-station-backup",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "4.3.3-4468"
+      }
+    ]
+  }
+}

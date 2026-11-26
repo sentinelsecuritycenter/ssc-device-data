@@ -1,0 +1,54 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-21:17",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_17",
+    "published": "2021-05-03",
+    "updated": "2025-12-04",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-20254"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.3.1-9346"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.3"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/smb-service",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "4.10.18-0417",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.0"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-17:82",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_17_82",
+    "published": "2017-12-29",
+    "updated": "2018-01-02",
+    "severity": "important",
+    "rows": [
+      {
+        "product": "synology/pkg/mailplus",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.1-0742"
+      },
+      {
+        "product": "synology/pkg/android-mailplus",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.6.1"
+      },
+      {
+        "product": "synology/pkg/ios-mailplus",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.6.1"
+      }
+    ]
+  }
+}

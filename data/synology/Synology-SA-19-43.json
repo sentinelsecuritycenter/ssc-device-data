@@ -1,0 +1,28 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:43",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_43",
+    "published": "2019-12-23",
+    "updated": "2021-12-27",
+    "severity": "moderate",
+    "rows": [
+      {
+        "product": "synology/pkg/drupal",
+        "scheme": "synology",
+        "versions": {
+          "line": "8"
+        },
+        "status": "fixed",
+        "fixed": "8.8.4-0019"
+      },
+      {
+        "product": "synology/pkg/drupal",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix"
+      }
+    ]
+  }
+}

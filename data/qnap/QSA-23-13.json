@@ -1,0 +1,76 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-23-13",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-23-13",
+    "published": "2023-09-08",
+    "updated": "2023-09-08",
+    "severity": "important",
+    "cves": [
+      "CVE-2023-23354"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qulog-center",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.5.0"
+        },
+        "status": "fixed",
+        "fixed": "1.5.0.738",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "5.0.1"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/qulog-center",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.3.1"
+        },
+        "status": "fixed",
+        "fixed": "1.3.1.645",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.5.4"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/qulog-center",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.5.0"
+        },
+        "status": "fixed",
+        "fixed": "1.5.0.738",
+        "host": {
+          "product": "qnap/quts-hero",
+          "versions": {
+            "line": "5.0.1"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/qulog-center",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.3.1"
+        },
+        "status": "fixed",
+        "fixed": "1.3.1.645",
+        "host": {
+          "product": "qnap/quts-hero",
+          "versions": {
+            "line": "4.5.4"
+          }
+        }
+      }
+    ]
+  }
+}

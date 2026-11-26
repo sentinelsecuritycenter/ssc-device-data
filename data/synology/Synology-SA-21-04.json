@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:04",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_04",
+    "published": "2021-02-23",
+    "updated": "2021-06-10",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-33181"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/video-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.4.10-1632"
+      }
+    ]
+  }
+}

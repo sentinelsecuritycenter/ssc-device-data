@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-25:08",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_25_08",
+    "published": "2025-07-22",
+    "updated": "2025-12-04",
+    "severity": "important",
+    "cves": [
+      "CVE-2025-54158",
+      "CVE-2025-54159",
+      "CVE-2025-54160"
+    ],
+    "rows": [
+      {
+        "product": "synology/client/beedrive-for-desktop",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4.2-13960"
+      }
+    ]
+  }
+}

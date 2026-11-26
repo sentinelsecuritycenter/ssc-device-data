@@ -1,0 +1,24 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:26",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_26",
+    "published": "2024-11-26",
+    "updated": "2026-05-27",
+    "severity": "important",
+    "cves": [
+      "CVE-2023-52945",
+      "CVE-2024-11399"
+    ],
+    "rows": [
+      {
+        "product": "synology/client/beedrive-for-desktop",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.3.2-13814"
+      }
+    ]
+  }
+}

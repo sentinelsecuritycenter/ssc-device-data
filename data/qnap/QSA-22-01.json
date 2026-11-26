@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-22-01",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-22-01",
+    "published": "2022-02-11",
+    "updated": "2022-02-11",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-38679"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/kazoo-server",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.11"
+        },
+        "status": "fixed",
+        "fixed": "4.11.22"
+      }
+    ]
+  }
+}

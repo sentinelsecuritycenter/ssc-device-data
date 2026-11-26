@@ -1,0 +1,35 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:01",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_01",
+    "published": "2019-01-02",
+    "updated": "2019-06-30",
+    "severity": "important",
+    "cves": [
+      "CVE-2019-11821",
+      "CVE-2019-11822"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/photo-station",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.8"
+        },
+        "status": "fixed",
+        "fixed": "6.8.11-3489"
+      },
+      {
+        "product": "synology/pkg/photo-station",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.3"
+        },
+        "status": "fixed",
+        "fixed": "6.3-2977"
+      }
+    ]
+  }
+}

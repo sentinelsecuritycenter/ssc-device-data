@@ -1,0 +1,53 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-21:27",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_27",
+    "published": "2021-11-01",
+    "updated": "2022-11-09",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-25219"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/dns-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "9.16.23-6117",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.0"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/dns-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/dns-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "host": {
+          "product": "synology/srm",
+          "versions": {
+            "line": "1.2"
+          }
+        }
+      }
+    ]
+  }
+}

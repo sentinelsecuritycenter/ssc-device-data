@@ -1,0 +1,55 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "QSA-22-11",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-22-11",
+    "published": "2022-04-20",
+    "updated": "2022-08-15",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2022-22719",
+      "CVE-2022-22720",
+      "CVE-2022-22721",
+      "CVE-2022-23943"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.0"
+        },
+        "status": "fixed",
+        "fixed": "5.0.0.2055 build 20220531"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.5"
+        },
+        "status": "fixed",
+        "fixed": "4.5.4.2125 build 20220810"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.0"
+        },
+        "status": "fixed",
+        "fixed": "h5.0.0.2069 build 20220614"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.5"
+        },
+        "status": "fixed",
+        "fixed": "h4.5.4.2052 build 20220530"
+      }
+    ]
+  }
+}

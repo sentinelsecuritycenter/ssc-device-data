@@ -1,0 +1,58 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-25:02",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_25_02",
+    "published": "2025-02-12",
+    "updated": "2026-05-27",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2025-30028",
+      "CVE-2024-47264",
+      "CVE-2024-47265",
+      "CVE-2024-47266"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/active-backup-for-business",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.7.1-23234",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/active-backup-for-business",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.7.1-13234",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/active-backup-for-business",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.7.1-3234",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

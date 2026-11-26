@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:04",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_04",
+    "published": "2019-01-15",
+    "updated": "2019-06-30",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2019-11825"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/calendar",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.3"
+        },
+        "status": "fixed",
+        "fixed": "2.3.0-0615"
+      }
+    ]
+  }
+}

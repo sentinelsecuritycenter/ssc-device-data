@@ -1,0 +1,29 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:06",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_06",
+    "published": "2021-02-23",
+    "updated": "2022-07-28",
+    "severity": "important",
+    "cves": [
+      "CVE-2022-27613"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/carddav-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "6.0.10-0153",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

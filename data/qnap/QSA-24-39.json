@@ -1,0 +1,28 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-24-39",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-24-39",
+    "published": "2024-11-23",
+    "updated": "2024-11-23",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2024-32767",
+      "CVE-2024-32768",
+      "CVE-2024-32769",
+      "CVE-2024-32770"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/photo-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "6.4"
+        },
+        "status": "fixed",
+        "fixed": "6.4.3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:27",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_27",
+    "published": "2019-06-21",
+    "updated": "2019-06-21",
+    "severity": "none",
+    "cves": [
+      "CVE-2019-12435",
+      "CVE-2019-12436"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/directory-server-for-windows-domain",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      }
+    ]
+  }
+}

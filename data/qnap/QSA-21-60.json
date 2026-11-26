@@ -1,0 +1,26 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-60",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-60",
+    "published": "2022-01-13",
+    "updated": "2022-01-13",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-38677",
+      "CVE-2021-38678"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qcalagent",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.1"
+        },
+        "status": "fixed",
+        "fixed": "1.1.7"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-15",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-15",
+    "published": "2025-06-07",
+    "updated": "2025-06-07",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2024-13087",
+      "CVE-2024-13088"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qurouter",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.4"
+        },
+        "status": "fixed",
+        "fixed": "2.5.0.140"
+      },
+      {
+        "product": "qnap/qurouter",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.5"
+        },
+        "status": "fixed",
+        "fixed": "2.5.0.140"
+      }
+    ]
+  }
+}

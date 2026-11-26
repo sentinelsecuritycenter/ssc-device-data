@@ -1,0 +1,57 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:11",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_11",
+    "published": "2026-06-26",
+    "updated": "2026-06-26",
+    "severity": "critical",
+    "cves": [
+      "CVE-2026-13136",
+      "CVE-2025-15660",
+      "CVE-2026-13135"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-mailplus-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "4.0.1-31663",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.3"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-mailplus-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "4.0.1-21663",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-mailplus-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "4.0.1-21663",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.1"
+          }
+        }
+      }
+    ]
+  }
+}

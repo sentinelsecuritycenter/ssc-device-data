@@ -1,0 +1,30 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:07",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_07",
+    "published": "2020-04-29",
+    "updated": "2022-08-03",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2022-22686",
+      "CVE-2022-27617"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-calendar",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.3.4-0631",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:16",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_16",
+    "published": "2021-05-03",
+    "updated": "2022-04-08",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2021-25216"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/dns-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "9.16.23-6117"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:05",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_05",
+    "published": "2019-01-16",
+    "updated": "2019-06-30",
+    "severity": "important",
+    "cves": [
+      "CVE-2019-11826"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/moments",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.3.0-0691"
+      }
+    ]
+  }
+}

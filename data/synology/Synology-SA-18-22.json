@@ -1,0 +1,35 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:22",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_22",
+    "published": "2018-05-15",
+    "updated": "2019-12-24",
+    "severity": "none",
+    "cves": [
+      "CVE-2017-17688",
+      "CVE-2017-17689"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/mailplus",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/android-mailplus",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/ios-mailplus",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      }
+    ]
+  }
+}

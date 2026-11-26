@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-20",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-20",
+    "published": "2025-08-29",
+    "updated": "2025-08-29",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2025-44015"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/hybriddesk-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.2"
+        },
+        "status": "fixed",
+        "fixed": "4.2.18"
+      }
+    ]
+  }
+}

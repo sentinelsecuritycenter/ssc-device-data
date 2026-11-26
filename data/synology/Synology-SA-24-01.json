@@ -1,0 +1,58 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:01",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_01",
+    "published": "2024-01-09",
+    "updated": "2024-12-03",
+    "severity": "important",
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.2"
+        },
+        "status": "fixed",
+        "fixed": "7.2-64561"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.1"
+        },
+        "status": "fixed",
+        "fixed": "7.1.1-42962-7"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.0"
+        },
+        "status": "fixed",
+        "fixed": "7.0.1-42218-7"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "6.2.4-25556-8"
+      },
+      {
+        "product": "synology/dsm-uc",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.1"
+        },
+        "status": "fixed",
+        "fixed": "3.1.2-23068"
+      }
+    ]
+  }
+}

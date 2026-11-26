@@ -1,0 +1,43 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "NAS-201805-16",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/nas-201805-16",
+    "published": "2018-05-16",
+    "updated": "2021-01-06",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2017-13072"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.2"
+        },
+        "status": "fixed",
+        "fixed": "4.2.6 build 20180504"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.3"
+        },
+        "status": "fixed",
+        "fixed": "4.3.3 build 20180126"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3.4"
+        },
+        "status": "fixed",
+        "fixed": "4.3.4 build 20171230"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+# The same compiler as the Server Security Center app, which builds the `ssc-device-data` crate in.
+[toolchain]
+channel = "1.89.0"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

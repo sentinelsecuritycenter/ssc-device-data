@@ -1,0 +1,17 @@
+[package]
+name = "ssc-device-data"
+version = "0.1.0"
+description = "The device data set of Server Security Center: its model, version orders, signature check and matching."
+edition.workspace = true
+publish.workspace = true
+
+# The same versions as the app's, so that building this crate in adds no second copy.
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+minisign-verify = "0.2"
+zstd = { version = "0.13", default-features = false }
+
+[dev-dependencies]
+minisign = "0.10"

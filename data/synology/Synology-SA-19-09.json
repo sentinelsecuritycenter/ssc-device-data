@@ -1,0 +1,31 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:09",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_09",
+    "published": "2019-02-22",
+    "updated": "2019-05-10",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2019-6340"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/drupal",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/drupal",
+        "scheme": "synology",
+        "versions": {
+          "line": "8"
+        },
+        "status": "fixed",
+        "fixed": "8.6.13-0014"
+      }
+    ]
+  }
+}

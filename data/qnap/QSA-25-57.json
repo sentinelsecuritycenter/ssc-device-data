@@ -1,0 +1,26 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-57",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-57",
+    "published": "2026-02-12",
+    "updated": "2026-02-12",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2024-56807",
+      "CVE-2024-56808"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/media-streaming-add-on",
+        "scheme": "qnap",
+        "versions": {
+          "line": "500.1"
+        },
+        "status": "fixed",
+        "fixed": "500.1.1.6"
+      }
+    ]
+  }
+}

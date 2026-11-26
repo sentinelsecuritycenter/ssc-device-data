@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:11",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_11",
+    "published": "2021-03-09",
+    "updated": "2021-06-19",
+    "severity": "important",
+    "cves": [
+      "CVE-2021-34809",
+      "CVE-2021-34810",
+      "CVE-2021-34811"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/download-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.8.16-3566"
+      }
+    ]
+  }
+}

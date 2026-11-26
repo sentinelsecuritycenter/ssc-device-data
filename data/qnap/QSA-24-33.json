@@ -1,0 +1,36 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-24-33",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-24-33",
+    "published": "2024-09-07",
+    "updated": "2024-09-07",
+    "severity": "important",
+    "cves": [
+      "CVE-2024-21906",
+      "CVE-2024-32763",
+      "CVE-2024-38641"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "5.1.8.2823 build 20240712"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "h5.1.8.2823 build 20240712"
+      }
+    ]
+  }
+}

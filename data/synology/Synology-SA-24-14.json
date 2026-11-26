@@ -1,0 +1,39 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:14",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_14",
+    "published": "2024-10-16",
+    "updated": "2025-12-16",
+    "severity": "moderate",
+    "rows": [
+      {
+        "product": "synology/pkg/synology-photos",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.7.0-0794",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/synology-photos",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.3.4-0340",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      }
+    ]
+  }
+}

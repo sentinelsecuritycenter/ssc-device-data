@@ -1,0 +1,50 @@
+{
+  "open": true,
+  "advisory": {
+    "id": "Synology-SA-21:22",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_22",
+    "published": "2021-08-17",
+    "updated": "2022-08-29",
+    "severity": "important",
+    "cves": [
+      "CVE-2022-22688"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.0"
+        },
+        "status": "fixed",
+        "fixed": "7.0.1-42214"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "6.2.4-25556-2"
+      },
+      {
+        "product": "synology/dsm-uc",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.0"
+        },
+        "status": "no_fix"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.3"
+        },
+        "status": "no_fix"
+      }
+    ]
+  }
+}

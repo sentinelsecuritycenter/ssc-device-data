@@ -1,0 +1,59 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:13",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_13",
+    "published": "2026-09-18",
+    "updated": "2026-09-18",
+    "severity": "critical",
+    "cves": [
+      "CVE-2026-13684",
+      "CVE-2026-13639",
+      "CVE-2026-13635",
+      "CVE-2026-13673",
+      "CVE-2026-6205",
+      "CVE-2026-13666",
+      "CVE-2026-13623",
+      "CVE-2026-13683"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.4"
+        },
+        "status": "fixed",
+        "fixed": "7.4-90075"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.3"
+        },
+        "status": "fixed",
+        "fixed": "7.3.2-86009-4"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.2.2"
+        },
+        "status": "fixed",
+        "fixed": "7.2.2-72806-9"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.2.1"
+        },
+        "status": "fixed",
+        "fixed": "7.2.1-69057-12"
+      }
+    ]
+  }
+}

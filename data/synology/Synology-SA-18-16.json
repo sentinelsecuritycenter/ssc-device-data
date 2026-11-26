@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-18:16",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_18_16",
+    "published": "2018-03-29",
+    "updated": "2018-06-14",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2018-8927"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/calendar",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.1.2-0511"
+      }
+    ]
+  }
+}

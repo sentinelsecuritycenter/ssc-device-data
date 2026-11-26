@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-25:16",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_25_16",
+    "published": "2025-12-08",
+    "updated": "2026-05-27",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2025-66592"
+    ],
+    "rows": [
+      {
+        "product": "synology/client/synology-active-backup-for-business-agent",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.1.0-4967"
+      }
+    ]
+  }
+}

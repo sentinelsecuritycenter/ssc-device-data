@@ -1,0 +1,49 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "NAS-201803-08",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/nas-201803-08",
+    "published": "2018-03-08",
+    "updated": "2021-01-06",
+    "severity": "critical",
+    "cves": [
+      "CVE-2017-7634",
+      "CVE-2017-7638",
+      "CVE-2017-7640",
+      "CVE-2017-7641"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/media-streaming-add-on",
+        "scheme": "qnap",
+        "versions": {
+          "line": "430.1"
+        },
+        "status": "fixed",
+        "fixed": "430.1.3.0",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.3.3"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/media-streaming-add-on",
+        "scheme": "qnap",
+        "versions": {
+          "line": "421.1"
+        },
+        "status": "fixed",
+        "fixed": "421.1.0.3",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.2.6"
+          }
+        }
+      }
+    ]
+  }
+}

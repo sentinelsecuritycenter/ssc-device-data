@@ -1,0 +1,32 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:07",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_07",
+    "published": "2024-05-27",
+    "updated": "2024-06-04",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2024-5463"
+    ],
+    "rows": [
+      {
+        "product": "synology/camera",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.1.1-0383",
+        "model": "bc500"
+      },
+      {
+        "product": "synology/camera",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.1.1-0383",
+        "model": "tc500"
+      }
+    ]
+  }
+}

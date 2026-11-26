@@ -1,0 +1,71 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:04",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_04",
+    "published": "2024-03-28",
+    "updated": "2024-12-04",
+    "severity": "important",
+    "cves": [
+      "CVE-2024-29228",
+      "CVE-2024-29229",
+      "CVE-2024-29241",
+      "CVE-2024-29227",
+      "CVE-2024-29230",
+      "CVE-2024-29231",
+      "CVE-2024-29232",
+      "CVE-2024-29233",
+      "CVE-2024-29234",
+      "CVE-2024-29235",
+      "CVE-2024-29236",
+      "CVE-2024-29237",
+      "CVE-2024-29238",
+      "CVE-2024-29239",
+      "CVE-2024-29240",
+      "CVE-2023-52943",
+      "CVE-2023-52944"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/surveillance-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "9.2.0-11289",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/surveillance-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "9.2.0-11289",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/surveillance-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "9.2.0-9289",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

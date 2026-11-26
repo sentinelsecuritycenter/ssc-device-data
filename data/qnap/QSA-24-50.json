@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-24-50",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-24-50",
+    "published": "2024-12-07",
+    "updated": "2024-12-07",
+    "severity": "important",
+    "cves": [
+      "CVE-2024-48863"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/license-center",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.9"
+        },
+        "status": "fixed",
+        "fixed": "1.9.43"
+      }
+    ]
+  }
+}

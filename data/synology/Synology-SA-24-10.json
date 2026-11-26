@@ -1,0 +1,28 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-24:10",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_24_10",
+    "published": "2024-09-26",
+    "updated": "2024-09-26",
+    "severity": "important",
+    "cves": [
+      "CVE-2023-52946",
+      "CVE-2022-49038",
+      "CVE-2022-49037",
+      "CVE-2022-49039",
+      "CVE-2022-49040",
+      "CVE-2022-49041"
+    ],
+    "rows": [
+      {
+        "product": "synology/client/synology-drive-client",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.5.0-16084"
+      }
+    ]
+  }
+}

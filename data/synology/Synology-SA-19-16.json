@@ -1,0 +1,89 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:16",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_16",
+    "published": "2019-04-11",
+    "updated": "2021-04-14",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2019-9494",
+      "CVE-2019-9496",
+      "CVE-2019-9495",
+      "CVE-2019-9497",
+      "CVE-2019-9498",
+      "CVE-2019-9499"
+    ],
+    "rows": [
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.2.3-8017"
+      },
+      {
+        "product": "synology/pkg/radius-server",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.0"
+        },
+        "status": "host_fixed",
+        "fixed": "6.2.3-25426",
+        "severity": "low",
+        "host": {
+          "product": "synology/dsm",
+          "versions": "all"
+        }
+      },
+      {
+        "product": "synology/pkg/radius-server",
+        "scheme": "synology",
+        "versions": {
+          "line": "2.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.1"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "5.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/skynas",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "model": "vs960hd"
+      }
+    ]
+  }
+}

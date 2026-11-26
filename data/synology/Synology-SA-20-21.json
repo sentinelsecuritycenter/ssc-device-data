@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:21",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_21",
+    "published": "2020-09-17",
+    "updated": "2020-09-17",
+    "severity": "critical",
+    "cves": [
+      "CVE-2020-1472"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "4.4.5-0101"
+      }
+    ]
+  }
+}

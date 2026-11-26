@@ -1,0 +1,33 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-23:08",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_23_08",
+    "published": "2023-06-13",
+    "updated": "2023-11-21",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2023-2729"
+    ],
+    "rows": [
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.3"
+        },
+        "status": "fixed",
+        "fixed": "1.3.1-9346-8"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "no_fix"
+      }
+    ]
+  }
+}

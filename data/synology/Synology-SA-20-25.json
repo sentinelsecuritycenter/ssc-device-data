@@ -1,0 +1,24 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:25",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_25",
+    "published": "2020-11-24",
+    "updated": "2020-12-28",
+    "severity": "critical",
+    "cves": [
+      "CVE-2020-27659",
+      "CVE-2020-27660"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/safe-access",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.2.3-0234"
+      }
+    ]
+  }
+}

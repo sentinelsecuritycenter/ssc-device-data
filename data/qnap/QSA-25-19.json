@@ -1,0 +1,34 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-19",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-19",
+    "published": "2025-08-29",
+    "updated": "2025-08-29",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2025-29874",
+      "CVE-2025-29875",
+      "CVE-2025-29878",
+      "CVE-2025-29879",
+      "CVE-2025-29886",
+      "CVE-2025-29888",
+      "CVE-2025-29889",
+      "CVE-2025-29890",
+      "CVE-2025-29899",
+      "CVE-2025-29900"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/file-station-5",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.5"
+        },
+        "status": "fixed",
+        "fixed": "5.5.6.4907"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "NAS-201911-25",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/nas-201911-25",
+    "published": "2019-11-25",
+    "updated": "2021-01-06",
+    "severity": "critical",
+    "cves": [
+      "CVE-2019-7192",
+      "CVE-2019-7193",
+      "CVE-2019-7194",
+      "CVE-2019-7195"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/photo-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "6.0"
+        },
+        "status": "fixed",
+        "fixed": "6.0.3",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.4.1"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/photo-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.2"
+        },
+        "status": "fixed",
+        "fixed": "5.2.11",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.2.6"
+          }
+        }
+      }
+    ]
+  }
+}

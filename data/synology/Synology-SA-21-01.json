@@ -1,0 +1,75 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:01",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_01",
+    "published": "2021-01-20",
+    "updated": "2021-07-08",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2020-25684",
+      "CVE-2020-25685",
+      "CVE-2020-25686",
+      "CVE-2020-25681",
+      "CVE-2020-25682",
+      "CVE-2020-25683",
+      "CVE-2020-25687"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.0"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "7.0-41890"
+      },
+      {
+        "product": "synology/dsm-uc",
+        "scheme": "synology",
+        "versions": {
+          "line": "3.0"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/skynas",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected",
+        "model": "vs960hd"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.2.4-8081-2"
+      },
+      {
+        "product": "synology/pkg/dhcp-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      }
+    ]
+  }
+}

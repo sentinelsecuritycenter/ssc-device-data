@@ -1,0 +1,26 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-46",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-46",
+    "published": "2025-11-08",
+    "updated": "2025-11-08",
+    "severity": "critical",
+    "cves": [
+      "CVE-2025-62840",
+      "CVE-2025-62842"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/hbs-3-hybrid-backup-sync",
+        "scheme": "qnap",
+        "versions": {
+          "upto": "26.1"
+        },
+        "status": "fixed",
+        "fixed": "26.2.0.938"
+      }
+    ]
+  }
+}

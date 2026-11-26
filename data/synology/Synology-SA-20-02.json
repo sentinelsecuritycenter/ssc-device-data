@@ -1,0 +1,64 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:02",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_02",
+    "published": "2020-03-06",
+    "updated": "2020-06-18",
+    "severity": "important",
+    "cves": [
+      "CVE-2020-8597"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "6.2.3-25423"
+      },
+      {
+        "product": "synology/skynas",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "severity": "moderate",
+        "model": "vs960hd"
+      },
+      {
+        "product": "synology/srm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.2.4-8081"
+      },
+      {
+        "product": "synology/pkg/vpncenter",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.4"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/vpnplusserver",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.4"
+        },
+        "status": "not_affected"
+      }
+    ]
+  }
+}

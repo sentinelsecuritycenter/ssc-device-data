@@ -1,0 +1,43 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-25:14",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_25_14",
+    "published": "2025-11-19",
+    "updated": "2026-11-18",
+    "severity": "important",
+    "cves": [
+      "CVE-2025-13392",
+      "CVE-2025-15716"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.3"
+        },
+        "status": "fixed",
+        "fixed": "7.3.1-86003-1"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.2.2"
+        },
+        "status": "fixed",
+        "fixed": "7.2.2-72806-5"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "7.2.1"
+        },
+        "status": "not_affected"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:28",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_28",
+    "published": "2020-12-15",
+    "updated": "2020-12-15",
+    "severity": "important",
+    "rows": [
+      {
+        "product": "synology/pkg/file-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.2.7-0285"
+      }
+    ]
+  }
+}

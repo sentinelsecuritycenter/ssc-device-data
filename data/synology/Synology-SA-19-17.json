@@ -1,0 +1,28 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:17",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_17",
+    "published": "2019-04-17",
+    "updated": "2019-05-30",
+    "severity": "none",
+    "cves": [
+      "CVE-2019-0232"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/tomcat7",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/tomcat6",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      }
+    ]
+  }
+}

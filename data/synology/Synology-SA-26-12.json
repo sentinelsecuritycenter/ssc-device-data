@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:12",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_12",
+    "published": "2026-08-03",
+    "updated": "2026-08-03",
+    "severity": "important",
+    "cves": [
+      "CVE-2026-4793"
+    ],
+    "rows": [
+      {
+        "product": "synology/client/synology-assistant",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "7.0.7-50095"
+      }
+    ]
+  }
+}

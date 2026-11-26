@@ -1,0 +1,30 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-02",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-02",
+    "published": "2025-01-23",
+    "updated": "2025-01-23",
+    "severity": "important",
+    "cves": [
+      "CVE-2024-12084",
+      "CVE-2024-12085",
+      "CVE-2024-12086",
+      "CVE-2024-12087",
+      "CVE-2024-12088",
+      "CVE-2024-12747"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/hbs-3-hybrid-backup-sync",
+        "scheme": "qnap",
+        "versions": {
+          "line": "25.1"
+        },
+        "status": "fixed",
+        "fixed": "25.1.4.952"
+      }
+    ]
+  }
+}

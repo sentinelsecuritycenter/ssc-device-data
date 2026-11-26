@@ -1,0 +1,27 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-35",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-35",
+    "published": "2021-09-27",
+    "updated": "2021-09-27",
+    "severity": "critical",
+    "cves": [
+      "CVE-2021-34348",
+      "CVE-2021-34349",
+      "CVE-2021-34351"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qvr",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1"
+        },
+        "status": "fixed",
+        "fixed": "5.1.5 build 20210803"
+      }
+    ]
+  }
+}

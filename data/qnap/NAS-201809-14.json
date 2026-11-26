@@ -1,0 +1,34 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "NAS-201809-14",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/nas-201809-14",
+    "published": "2018-09-14",
+    "updated": "2021-01-06",
+    "severity": "critical",
+    "cves": [
+      "CVE-2018-0718"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1.3"
+        },
+        "status": "fixed",
+        "fixed": "5.1.3"
+      },
+      {
+        "product": "qnap/qpkg/music-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.1.3"
+        },
+        "status": "fixed",
+        "fixed": "5.1.3"
+      }
+    ]
+  }
+}

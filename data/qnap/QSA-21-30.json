@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-21-30",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-21-30",
+    "published": "2021-07-01",
+    "updated": "2021-07-01",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2020-36196"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qulog-center",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.2.0"
+      }
+    ]
+  }
+}

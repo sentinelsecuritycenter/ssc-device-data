@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-33",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-33",
+    "published": "2025-11-08",
+    "updated": "2025-11-08",
+    "severity": "critical",
+    "cves": [
+      "CVE-2025-52425"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qumagie",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.6"
+        },
+        "status": "fixed",
+        "fixed": "2.7.0"
+      }
+    ]
+  }
+}

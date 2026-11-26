@@ -1,0 +1,52 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-24-53",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-24-53",
+    "published": "2025-03-08",
+    "updated": "2025-03-08",
+    "severity": "low",
+    "cves": [
+      "CVE-2024-53696"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qulog-center",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.7"
+        },
+        "status": "fixed",
+        "fixed": "1.7.0.829"
+      },
+      {
+        "product": "qnap/qpkg/qulog-center",
+        "scheme": "qnap",
+        "versions": {
+          "line": "1.8"
+        },
+        "status": "fixed",
+        "fixed": "1.8.0.888"
+      },
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.5"
+        },
+        "status": "fixed",
+        "fixed": "4.5.4.2957 build 20241119"
+      },
+      {
+        "product": "qnap/quts-hero",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.5"
+        },
+        "status": "fixed",
+        "fixed": "h4.5.4.2956 build 20241119"
+      }
+    ]
+  }
+}

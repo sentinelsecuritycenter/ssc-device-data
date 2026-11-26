@@ -1,0 +1,46 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:33",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_33",
+    "published": "2019-08-14",
+    "updated": "2020-10-15",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2019-9511",
+      "CVE-2019-9513",
+      "CVE-2019-9516",
+      "CVE-2019-9512",
+      "CVE-2019-9514",
+      "CVE-2019-9515",
+      "CVE-2019-9517",
+      "CVE-2019-9518"
+    ],
+    "rows": [
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "6.2.2-24922-4"
+      },
+      {
+        "product": "synology/skynas",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "6.2.3-25426"
+      },
+      {
+        "product": "synology/vs-firmware",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "no_fix",
+        "model": "vs960hd"
+      }
+    ]
+  }
+}

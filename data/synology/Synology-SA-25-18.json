@@ -1,0 +1,72 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-25:18",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_25_18",
+    "published": "2025-12-16",
+    "updated": "2026-05-27",
+    "severity": "important",
+    "cves": [
+      "CVE-2025-14713"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/c2-identity-edge-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.76.0-0307",
+        "severity": "critical",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.3"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/c2-identity-edge-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.76.0-0307",
+        "severity": "critical",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/c2-identity-edge-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.76.0-0307",
+        "severity": "critical",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/c2-identity-edge-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.76.0-0307",
+        "severity": "critical",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      }
+    ]
+  }
+}

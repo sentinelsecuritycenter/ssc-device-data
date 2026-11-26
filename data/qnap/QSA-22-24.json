@@ -1,0 +1,76 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-22-24",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-22-24",
+    "published": "2022-09-03",
+    "updated": "2022-09-08",
+    "severity": "critical",
+    "cves": [
+      "CVE-2022-27593"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/photo-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "6.1"
+        },
+        "status": "fixed",
+        "fixed": "6.1.2",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "5.0.1"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/photo-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.7"
+        },
+        "status": "fixed",
+        "fixed": "5.7.18",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.3.6"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/photo-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.4"
+        },
+        "status": "fixed",
+        "fixed": "5.4.15",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.3.3"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/photo-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.2"
+        },
+        "status": "fixed",
+        "fixed": "5.2.14",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "4.2.6"
+          }
+        }
+      }
+    ]
+  }
+}

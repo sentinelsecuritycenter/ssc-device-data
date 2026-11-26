@@ -1,0 +1,29 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:09",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_09",
+    "published": "2021-02-23",
+    "updated": "2022-07-28",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2022-22685"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/webdav-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.4.0-0062",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

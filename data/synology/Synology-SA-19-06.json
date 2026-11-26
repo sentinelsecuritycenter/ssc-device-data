@@ -1,0 +1,23 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:06",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_06",
+    "published": "2019-02-14",
+    "updated": "2019-05-15",
+    "severity": "important",
+    "cves": [
+      "CVE-2019-5736"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/docker",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "17.05.0-0400"
+      }
+    ]
+  }
+}

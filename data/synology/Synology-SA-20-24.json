@@ -1,0 +1,44 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-20:24",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_20_24",
+    "published": "2020-10-20",
+    "updated": "2022-07-28",
+    "severity": "critical",
+    "cves": [
+      "CVE-2022-22683",
+      "CVE-2021-33180",
+      "CVE-2022-27614"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/media-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.8.1-2876",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/media-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.4-2665",
+        "host": {
+          "product": "synology/srm",
+          "versions": {
+            "line": "1.2"
+          }
+        }
+      }
+    ]
+  }
+}

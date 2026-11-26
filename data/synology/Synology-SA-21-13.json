@@ -1,0 +1,24 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:13",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_13",
+    "published": "2021-03-26",
+    "updated": "2021-07-08",
+    "severity": "important",
+    "cves": [
+      "CVE-2020-27840",
+      "CVE-2021-20277"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "4.10.18-0300"
+      }
+    ]
+  }
+}

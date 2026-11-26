@@ -1,0 +1,20 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:18",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_18",
+    "published": "2021-05-04",
+    "updated": "2021-05-04",
+    "severity": "moderate",
+    "rows": [
+      {
+        "product": "synology/pkg/hyper-backup",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.2.7-1374"
+      }
+    ]
+  }
+}

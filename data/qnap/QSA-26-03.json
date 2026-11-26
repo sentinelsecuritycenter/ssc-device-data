@@ -1,0 +1,37 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-26-03",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-26-03",
+    "published": "2026-02-12",
+    "updated": "2026-02-12",
+    "severity": "important",
+    "cves": [
+      "CVE-2025-54155",
+      "CVE-2025-54161",
+      "CVE-2025-54162",
+      "CVE-2025-54163",
+      "CVE-2025-54169",
+      "CVE-2025-57707",
+      "CVE-2025-57713",
+      "CVE-2025-62853",
+      "CVE-2025-62854",
+      "CVE-2025-62855",
+      "CVE-2025-62856",
+      "CVE-2025-66278",
+      "CVE-2026-22894"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/file-station-5",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.5"
+        },
+        "status": "fixed",
+        "fixed": "5.5.6.5190"
+      }
+    ]
+  }
+}

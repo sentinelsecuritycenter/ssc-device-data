@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-23-14",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-23-14",
+    "published": "2023-09-08",
+    "updated": "2023-09-08",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2023-23356"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/qufirewall",
+        "scheme": "qnap",
+        "versions": {
+          "line": "2.3"
+        },
+        "status": "fixed",
+        "fixed": "2.3.3"
+      }
+    ]
+  }
+}

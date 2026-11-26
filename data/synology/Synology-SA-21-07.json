@@ -1,0 +1,20 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-21:07",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_21_07",
+    "published": "2021-02-23",
+    "updated": "2022-03-14",
+    "severity": "moderate",
+    "rows": [
+      {
+        "product": "synology/pkg/ldap-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.4.49-2515"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-56",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-56",
+    "published": "2026-01-17",
+    "updated": "2026-01-29",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2025-66276"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qts",
+        "scheme": "qnap",
+        "versions": {
+          "line": "4.3"
+        },
+        "status": "fixed",
+        "fixed": "5.2"
+      }
+    ]
+  }
+}

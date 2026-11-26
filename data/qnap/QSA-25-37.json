@@ -1,0 +1,47 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "QSA-25-37",
+    "vendor": "qnap",
+    "url": "https://www.qnap.com/en/security-advisory/qsa-25-37",
+    "published": "2025-11-08",
+    "updated": "2025-11-08",
+    "severity": "important",
+    "cves": [
+      "CVE-2025-58463",
+      "CVE-2025-58465"
+    ],
+    "rows": [
+      {
+        "product": "qnap/qpkg/download-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.10"
+        },
+        "status": "fixed",
+        "fixed": "5.10.0.305",
+        "host": {
+          "product": "qnap/qts",
+          "versions": {
+            "line": "5.2.1"
+          }
+        }
+      },
+      {
+        "product": "qnap/qpkg/download-station",
+        "scheme": "qnap",
+        "versions": {
+          "line": "5.10"
+        },
+        "status": "fixed",
+        "fixed": "5.10.0.304",
+        "host": {
+          "product": "qnap/quts-hero",
+          "versions": {
+            "line": "5.2.1"
+          }
+        }
+      }
+    ]
+  }
+}

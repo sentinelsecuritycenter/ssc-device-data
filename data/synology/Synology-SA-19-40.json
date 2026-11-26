@@ -1,0 +1,28 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-19:40",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_19_40",
+    "published": "2019-12-12",
+    "updated": "2020-04-15",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2019-14861",
+      "CVE-2019-14870"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/synology-directory-server",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "host_fixed",
+        "fixed": "6.2.3-25423",
+        "host": {
+          "product": "synology/dsm",
+          "versions": "all"
+        }
+      }
+    ]
+  }
+}

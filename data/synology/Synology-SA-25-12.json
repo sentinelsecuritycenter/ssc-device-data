@@ -1,0 +1,52 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-25:12",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_25_12",
+    "published": "2025-11-10",
+    "updated": "2026-05-27",
+    "severity": "critical",
+    "cves": [
+      "CVE-2025-12686"
+    ],
+    "rows": [
+      {
+        "product": "synology/beestation-os",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.3"
+        },
+        "status": "fixed",
+        "fixed": "1.3.2-65648"
+      },
+      {
+        "product": "synology/beestation-os",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.2"
+        },
+        "status": "fixed",
+        "fixed": "1.3.2-65648"
+      },
+      {
+        "product": "synology/beestation-os",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.1"
+        },
+        "status": "fixed",
+        "fixed": "1.3.2-65648"
+      },
+      {
+        "product": "synology/beestation-os",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.0"
+        },
+        "status": "fixed",
+        "fixed": "1.3.2-65648"
+      }
+    ]
+  }
+}
