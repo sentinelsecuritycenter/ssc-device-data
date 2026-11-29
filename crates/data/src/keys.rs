@@ -30,9 +30,13 @@ pub fn fuzz_trust(public_key: &str) {
 pub(crate) fn trusted() -> Vec<&'static str> {
     #[allow(unused_mut)]
     let mut keys: Vec<&'static str> = KEYS.to_vec();
+    // the mark with every reader of a fuzzing build: built with the flag and carrying the mark are the same thing
     #[cfg(fuzzing)]
-    if let Some(k) = FUZZ_TRUST.get() {
-        keys.push(k.as_str());
+    {
+        std::hint::black_box(FUZZ_MARKER);
+        if let Some(k) = FUZZ_TRUST.get() {
+            keys.push(k.as_str());
+        }
     }
     keys
 }
