@@ -10,6 +10,11 @@ use crate::model::{Shard, SourceInfo, StatusShard, STATUS_PREFIX};
 use crate::verify::{open, open_shard, open_status_shard, Opened};
 use std::collections::BTreeMap;
 
+/// The most the shards of one [`open_all`] may hold decompressed together (each one at most
+/// [`crate::verify::SHARD_RAW_MAX`]): the sum of the sizes the manifest names for the files given, checked before
+/// anything is decompressed – so a desktop never holds more than this of one data set.
+pub const DATASET_RAW_MAX: u64 = 512 << 20;
+
 /// A checked data set: the manifest's numbers and the shards the caller fetched.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DataSet {
@@ -37,8 +42,8 @@ pub fn shard_paths(envelope: &[u8], highest_seen: u64, now: i64) -> Result<Vec<(
 /// - the manifest as [`shard_paths`] checks it;
 /// - every file given is a shard the manifest names, exactly the file it names, and holds what its kind may.
 ///
-/// A shard the manifest names but the caller did not fetch is not in the result. One failure anywhere: an error and
-/// nothing.
+/// A shard the manifest names but the caller did not fetch is not in the result. Together the files given hold at most
+/// [`DATASET_RAW_MAX`] decompressed, by the manifest's sizes. One failure anywhere: an error and nothing.
 pub fn open_all(envelope: &[u8], shards: &BTreeMap<String, Vec<u8>>, highest_seen: u64, now: i64) -> Result<DataSet, String> {
     open_all_with(envelope, crate::keys::KEYS, shards, highest_seen, now)
 }
@@ -50,6 +55,11 @@ pub(crate) fn shard_paths_with(envelope: &[u8], keys: &[&str], highest_seen: u64
 
 pub(crate) fn open_all_with(envelope: &[u8], keys: &[&str], shards: &BTreeMap<String, Vec<u8>>, highest_seen: u64, now: i64) -> Result<DataSet, String> {
     let Opened { manifest: m, .. } = open(envelope, keys, highest_seen, now)?;
+    // the whole set's size first, by the manifest (each name checked below): nothing decompressed past the bound
+    let total = shards.keys().filter_map(|n| m.shards.iter().find(|s| s.name == *n)).fold(0u64, |t, s| t.saturating_add(s.raw_size));
+    if total > DATASET_RAW_MAX {
+        return Err("the device data set is too large".into());
+    }
     let mut set =
         DataSet { seq: m.seq, generated_at: m.generated_at, not_after: m.not_after, sources: m.sources, advisories: BTreeMap::new(), status: BTreeMap::new() };
     for (name, bytes) in shards {
@@ -116,6 +126,22 @@ mod tests {
         assert!(open_all_with(&env, &[&pk], &files, 101, NOW).unwrap_err().contains("older"));
         assert!(shard_paths_with(&env, &[&pk], 101, NOW).unwrap_err().contains("older"));
         assert!(open_all_with(&env, &[&pk], &files, 0, NOW + 73 * 3600).unwrap_err().contains("expired"));
+    }
+
+    #[test]
+    fn the_whole_set_is_bounded_before_anything_is_decompressed() {
+        // three shards the manifest says are 200 MiB each (each within SHARD_RAW_MAX): 600 MiB together – refused
+        // before a single file's hash or contents is looked at (the files are not even shards)
+        let mut m = sample_manifest(100, NOW);
+        let base = m.shards[0].clone();
+        let big = |name: &str| crate::model::ShardInfo { name: name.into(), path: format!("v1/shards/{name}-1.json.zst"), raw_size: 200 << 20, ..base.clone() };
+        m.shards = vec![big("nas"), big("firmware"), big("ubuntu-status-noble")];
+        let (env, pk) = seal(&m, None);
+        let files: BTreeMap<String, Vec<u8>> = ["nas", "firmware", "ubuntu-status-noble"].into_iter().map(|n| (n.to_string(), b"x".to_vec())).collect();
+        assert!(open_all_with(&env, &[&pk], &files, 0, NOW).unwrap_err().contains("too large"));
+        // two of them: 400 MiB, within the bound – then the file is checked, and is not the one named
+        let two: BTreeMap<String, Vec<u8>> = files.into_iter().take(2).collect();
+        assert!(open_all_with(&env, &[&pk], &two, 0, NOW).unwrap_err().contains("not the one the manifest names"));
     }
 
     #[test]
