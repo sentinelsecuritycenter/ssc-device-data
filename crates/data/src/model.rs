@@ -220,6 +220,7 @@ pub enum UbuntuStatus {
     NotAffected,
 }
 
-/// The host and the object the app reads first.
-pub const HOST: &str = "https://data.serversecuritycenter.com";
+/// The host and the object the app reads first: the mirror's own host, serving only `v1/current.json` and
+/// `v1/shards/*`, no cookies.
+pub const HOST: &str = "https://data.sentinelsecuritycenter.com";
 pub const CURRENT: &str = "v1/current.json";
