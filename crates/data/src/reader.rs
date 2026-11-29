@@ -39,7 +39,7 @@ pub struct DataSet {
 /// What to fetch: each shard's (name, path) from the manifest in `envelope` (the bytes of `current.json`), once it is
 /// signed by a pinned key, at least `highest_seen` and valid at `now` (unix seconds).
 pub fn shard_paths(envelope: &[u8], highest_seen: u64, now: i64) -> Result<Vec<(String, String)>, String> {
-    shard_paths_with(envelope, crate::keys::KEYS, highest_seen, now)
+    shard_paths_with(envelope, &crate::keys::trusted(), highest_seen, now)
 }
 
 /// The data set in `envelope` and `shards` (each fetched file's bytes, by the shard's name), checked:
@@ -49,7 +49,7 @@ pub fn shard_paths(envelope: &[u8], highest_seen: u64, now: i64) -> Result<Vec<(
 /// A shard the manifest names but the caller did not fetch is not in the result. Together the files given hold at most
 /// [`DATASET_RAW_MAX`] decompressed, by the manifest's sizes. One failure anywhere: an error and nothing.
 pub fn open_all(envelope: &[u8], shards: &BTreeMap<String, Vec<u8>>, highest_seen: u64, now: i64) -> Result<DataSet, String> {
-    open_all_with(envelope, crate::keys::KEYS, shards, highest_seen, now)
+    open_all_with(envelope, &crate::keys::trusted(), shards, highest_seen, now)
 }
 
 pub(crate) fn shard_paths_with(envelope: &[u8], keys: &[&str], highest_seen: u64, now: i64) -> Result<Vec<(String, String)>, String> {
