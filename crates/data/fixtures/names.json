@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "products": [
+    { "match": ["synology dsm", "dsm"], "vendor": "synology", "product": "synology/dsm", "version_prefix": ["DSM "], "scheme": "synology" },
+    { "match": ["synology srm", "srm"], "vendor": "synology", "product": "synology/srm", "version_prefix": ["SRM "], "scheme": "synology" },
+    { "match": ["qnap qts", "qts"], "vendor": "qnap", "product": "qnap/qts", "version_prefix": ["QTS "], "scheme": "qnap" },
+    { "match": ["qnap quts hero", "quts hero"], "vendor": "qnap", "product": "qnap/quts-hero", "version_prefix": ["QuTS hero h", "QuTS hero "], "scheme": "qnap" }
+  ],
+  "models": [
+    { "vendor": "synology", "strip": ["synology "] },
+    { "vendor": "qnap", "strip": ["qnap "] }
+  ]
+}

@@ -7,7 +7,8 @@
 //!    (the app keeps its last good data and says how old it is).
 
 use crate::model::{Shard, SourceInfo, StatusShard, STATUS_PREFIX};
-use crate::verify::{open, open_shard, open_status_shard, Opened};
+use crate::names::{NamesShard, NAMES};
+use crate::verify::{open, open_names_shard, open_shard, open_status_shard, Opened};
 use std::collections::BTreeMap;
 
 /// The most the shards of one [`open_all`] may hold decompressed together (each one at most
@@ -30,6 +31,9 @@ pub struct DataSet {
     pub advisories: BTreeMap<String, Shard>,
     /// the status shards (`ubuntu-status-<codename>`), by name
     pub status: BTreeMap<String, StatusShard>,
+    /// the `names` shard: the names a device's facts carry, mapped to the advisory rows' product ids of the same
+    /// sequence; None when it was not fetched – every name is then "not known"
+    pub names: Option<NamesShard>,
 }
 
 /// What to fetch: each shard's (name, path) from the manifest in `envelope` (the bytes of `current.json`), once it is
@@ -60,13 +64,22 @@ pub(crate) fn open_all_with(envelope: &[u8], keys: &[&str], shards: &BTreeMap<St
     if total > DATASET_RAW_MAX {
         return Err("the device data set is too large".into());
     }
-    let mut set =
-        DataSet { seq: m.seq, generated_at: m.generated_at, not_after: m.not_after, sources: m.sources, advisories: BTreeMap::new(), status: BTreeMap::new() };
+    let mut set = DataSet {
+        seq: m.seq,
+        generated_at: m.generated_at,
+        not_after: m.not_after,
+        sources: m.sources,
+        advisories: BTreeMap::new(),
+        status: BTreeMap::new(),
+        names: None,
+    };
     for (name, bytes) in shards {
         let Some(info) = m.shards.iter().find(|s| s.name == *name) else {
             return Err(format!("the device data manifest names no shard “{}”", name.chars().take(40).collect::<String>()));
         };
-        if name.starts_with(STATUS_PREFIX) {
+        if name == NAMES {
+            set.names = Some(open_names_shard(bytes, info)?);
+        } else if name.starts_with(STATUS_PREFIX) {
             set.status.insert(name.clone(), open_status_shard(bytes, info)?);
         } else {
             set.advisories.insert(name.clone(), open_shard(bytes, info)?);
@@ -142,6 +155,34 @@ mod tests {
         // two of them: 400 MiB, within the bound – then the file is checked, and is not the one named
         let two: BTreeMap<String, Vec<u8>> = files.into_iter().take(2).collect();
         assert!(open_all_with(&env, &[&pk], &two, 0, NOW).unwrap_err().contains("not the one the manifest names"));
+    }
+
+    #[test]
+    fn the_names_shard_comes_with_the_set_or_nothing_does() {
+        let names = crate::names::tests::fixture();
+        let raw = serde_json::to_vec(&names).unwrap();
+        let z = zstd::encode_all(&raw[..], 19).unwrap();
+        let info = crate::model::ShardInfo {
+            name: "names".into(),
+            path: "v1/shards/names-1.json.zst".into(),
+            size: z.len() as u64,
+            sha256: crate::verify::sha256_hex(&z),
+            raw_size: raw.len() as u64,
+            advisories: names.products.len() as u64,
+        };
+        let mut m = sample_manifest(100, NOW);
+        m.shards = vec![info];
+        let (env, pk) = seal(&m, None);
+        let files = BTreeMap::from([("names".to_string(), z)]);
+        let set = open_all_with(&env, &[&pk], &files, 0, NOW).unwrap();
+        assert_eq!(set.names.as_ref().and_then(|n| n.product("synology", "DSM")).map(|p| p.product.as_str()), Some("synology/dsm"));
+        assert!(set.advisories.is_empty() && set.status.is_empty(), "the names shard is neither");
+        // not fetched: no names – every name "not known"
+        assert_eq!(open_all_with(&env, &[&pk], &BTreeMap::new(), 0, NOW).unwrap().names, None);
+        // its count not the manifest's: refused, and nothing of the set
+        m.shards[0].advisories += 1;
+        let (env, pk) = seal(&m, None);
+        assert!(open_all_with(&env, &[&pk], &files, 0, NOW).unwrap_err().contains("does not match"));
     }
 
     #[test]

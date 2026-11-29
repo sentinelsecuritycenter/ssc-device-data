@@ -10,6 +10,7 @@
 pub mod keys;
 pub mod matching;
 pub mod model;
+pub mod names;
 pub mod reader;
 pub mod verify;
 pub mod version;

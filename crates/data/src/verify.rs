@@ -154,6 +154,18 @@ pub fn open_shard(bytes: &[u8], info: &ShardInfo) -> Result<Shard, String> {
     Ok(shard)
 }
 
+/// The `names` shard in `bytes` (the file the manifest's `info` names, [`crate::names::NAMES`]), if it is exactly that
+/// file and keeps its rules ([`crate::names`]); the manifest's count is its products'.
+pub fn open_names_shard(bytes: &[u8], info: &ShardInfo) -> Result<crate::names::NamesShard, String> {
+    if info.name != crate::names::NAMES {
+        return Err(format!("the device data shard “{}” is no names shard", info.name));
+    }
+    let raw = decompress(bytes, info)?;
+    let shard: crate::names::NamesShard = serde_json::from_slice(&raw).map_err(|e| format!("the device data shard “{}” is unreadable: {e}", info.name))?;
+    crate::names::check(&shard, info.advisories).map_err(|e| format!("the device data shard “{}” {e}", info.name))?;
+    Ok(shard)
+}
+
 /// The status shard in `bytes` (the file the manifest's `info` names, `ubuntu-status-<codename>`), if it is exactly that
 /// file and holds what a status shard may: its release's rows, sorted and each once, with valid CVE ids and source
 /// package names.
