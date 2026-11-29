@@ -1,0 +1,128 @@
+//! The app's one door to the device data: the bytes it fetched go in, checked data comes out. The keys are the pinned
+//! ones ([`crate::keys::KEYS`]), never the caller's, and nothing of a manifest or a shard reaches the caller before its
+//! signature, sequence, validity, size and hash are checked.
+//!
+//! 1. [`shard_paths`]: from the bytes of `current.json`, what to fetch – each shard's name and path, nothing else.
+//! 2. [`open_all`]: the same bytes and the shard files fetched, by name: the checked data set, or an error and nothing
+//!    (the app keeps its last good data and says how old it is).
+
+use crate::model::{Shard, SourceInfo, StatusShard, STATUS_PREFIX};
+use crate::verify::{open, open_shard, open_status_shard, Opened};
+use std::collections::BTreeMap;
+
+/// A checked data set: the manifest's numbers and the shards the caller fetched.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DataSet {
+    /// the manifest's sequence: the caller keeps the highest seen and passes it to the next call
+    pub seq: u64,
+    /// unix seconds
+    pub generated_at: i64,
+    /// unix seconds: the data is refused after it
+    pub not_after: i64,
+    /// each source's state at publishing
+    pub sources: Vec<SourceInfo>,
+    /// the advisory shards (`nas`), by name
+    pub advisories: BTreeMap<String, Shard>,
+    /// the status shards (`ubuntu-status-<codename>`), by name
+    pub status: BTreeMap<String, StatusShard>,
+}
+
+/// What to fetch: each shard's (name, path) from the manifest in `envelope` (the bytes of `current.json`), once it is
+/// signed by a pinned key, at least `highest_seen` and valid at `now` (unix seconds).
+pub fn shard_paths(envelope: &[u8], highest_seen: u64, now: i64) -> Result<Vec<(String, String)>, String> {
+    shard_paths_with(envelope, crate::keys::KEYS, highest_seen, now)
+}
+
+/// The data set in `envelope` and `shards` (each fetched file's bytes, by the shard's name), checked:
+/// - the manifest as [`shard_paths`] checks it;
+/// - every file given is a shard the manifest names, exactly the file it names, and holds what its kind may.
+///
+/// A shard the manifest names but the caller did not fetch is not in the result. One failure anywhere: an error and
+/// nothing.
+pub fn open_all(envelope: &[u8], shards: &BTreeMap<String, Vec<u8>>, highest_seen: u64, now: i64) -> Result<DataSet, String> {
+    open_all_with(envelope, crate::keys::KEYS, shards, highest_seen, now)
+}
+
+pub(crate) fn shard_paths_with(envelope: &[u8], keys: &[&str], highest_seen: u64, now: i64) -> Result<Vec<(String, String)>, String> {
+    let Opened { manifest, .. } = open(envelope, keys, highest_seen, now)?;
+    Ok(manifest.shards.into_iter().map(|s| (s.name, s.path)).collect())
+}
+
+pub(crate) fn open_all_with(envelope: &[u8], keys: &[&str], shards: &BTreeMap<String, Vec<u8>>, highest_seen: u64, now: i64) -> Result<DataSet, String> {
+    let Opened { manifest: m, .. } = open(envelope, keys, highest_seen, now)?;
+    let mut set =
+        DataSet { seq: m.seq, generated_at: m.generated_at, not_after: m.not_after, sources: m.sources, advisories: BTreeMap::new(), status: BTreeMap::new() };
+    for (name, bytes) in shards {
+        let Some(info) = m.shards.iter().find(|s| s.name == *name) else {
+            return Err(format!("the device data manifest names no shard “{}”", name.chars().take(40).collect::<String>()));
+        };
+        if name.starts_with(STATUS_PREFIX) {
+            set.status.insert(name.clone(), open_status_shard(bytes, info)?);
+        } else {
+            set.advisories.insert(name.clone(), open_shard(bytes, info)?);
+        }
+    }
+    Ok(set)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::{Shard, UbuntuStatus};
+    use crate::verify::tests::{advisory, pack, pack_status, sample_manifest, seal, status, NOW};
+
+    /// A manifest naming a `nas` shard and a status shard, sealed with a key made for the test, and the two files.
+    fn published() -> (Vec<u8>, String, BTreeMap<String, Vec<u8>>, Shard) {
+        let shard = Shard { schema: 1, advisories: vec![advisory()] };
+        let (z, info) = pack(&shard);
+        let (zs, info_s) = pack_status(&status(&[("CVE-2026-0001", "openssl", UbuntuStatus::Needed)]), "ubuntu-status-noble");
+        let mut m = sample_manifest(100, NOW);
+        m.shards = vec![info, info_s];
+        let (env, pk) = seal(&m, None);
+        let files = BTreeMap::from([("nas".to_string(), z), ("ubuntu-status-noble".to_string(), zs)]);
+        (env, pk, files, shard)
+    }
+
+    #[test]
+    fn opens_what_was_fetched_and_nothing_else() {
+        let (env, pk, files, shard) = published();
+        assert_eq!(
+            shard_paths_with(&env, &[&pk], 0, NOW).unwrap(),
+            vec![
+                ("nas".to_string(), "v1/shards/nas-1.json.zst".to_string()),
+                ("ubuntu-status-noble".to_string(), "v1/shards/ubuntu-status-noble-1.json.zst".to_string())
+            ]
+        );
+        let set = open_all_with(&env, &[&pk], &files, 0, NOW).unwrap();
+        assert_eq!((set.seq, set.advisories.get("nas"), set.status.len()), (100, Some(&shard), 1));
+        // only the status shard fetched: the advisories are not in the result
+        let some = BTreeMap::from([("ubuntu-status-noble".to_string(), files["ubuntu-status-noble"].clone())]);
+        let set = open_all_with(&env, &[&pk], &some, 0, NOW).unwrap();
+        assert!(set.advisories.is_empty() && set.status.contains_key("ubuntu-status-noble"));
+    }
+
+    #[test]
+    fn one_failure_gives_nothing() {
+        let (env, pk, files, _) = published();
+        // a file the manifest does not name
+        let mut extra = files.clone();
+        extra.insert("qnap".into(), files["nas"].clone());
+        assert!(open_all_with(&env, &[&pk], &extra, 0, NOW).unwrap_err().contains("names no shard"));
+        // a file that is not the one named
+        let mut swapped = files.clone();
+        swapped.insert("nas".into(), files["ubuntu-status-noble"].clone());
+        assert!(open_all_with(&env, &[&pk], &swapped, 0, NOW).unwrap_err().contains("not the one the manifest names"));
+        // an older manifest than one seen, or an expired one
+        assert!(open_all_with(&env, &[&pk], &files, 101, NOW).unwrap_err().contains("older"));
+        assert!(shard_paths_with(&env, &[&pk], 101, NOW).unwrap_err().contains("older"));
+        assert!(open_all_with(&env, &[&pk], &files, 0, NOW + 73 * 3600).unwrap_err().contains("expired"));
+    }
+
+    #[test]
+    fn only_the_pinned_keys_open_it() {
+        // sealed with a key made here: not one of keys::KEYS, so the public doors refuse it
+        let (env, _, files, _) = published();
+        assert!(shard_paths(&env, 0, NOW).unwrap_err().contains("not signed"));
+        assert!(open_all(&env, &files, 0, NOW).unwrap_err().contains("not signed"));
+    }
+}

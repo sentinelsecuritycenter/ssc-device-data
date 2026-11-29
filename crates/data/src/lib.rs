@@ -5,9 +5,11 @@
 //! - [`version`]: how each vendor numbers firmware and apps.
 //! - [`verify`]: the signature, the sequence and the validity of a manifest, and each shard's size, hash and rules.
 //! - [`matching`]: a device's product and version against the advisories.
+//! - [`reader`]: the app's one door: the fetched bytes in, checked data out, with the pinned keys.
 
 pub mod keys;
 pub mod matching;
 pub mod model;
+pub mod reader;
 pub mod verify;
 pub mod version;

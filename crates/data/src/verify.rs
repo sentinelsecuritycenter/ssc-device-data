@@ -294,7 +294,7 @@ fn versions_ok(scheme: Scheme, v: &Versions) -> bool {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::model::{Severity, SourceInfo, StatusRow, UbuntuStatus};
 
@@ -317,7 +317,7 @@ mod tests {
         }
     }
 
-    fn seal(m: &Manifest, comment: Option<String>) -> (Vec<u8>, String) {
+    pub(crate) fn seal(m: &Manifest, comment: Option<String>) -> (Vec<u8>, String) {
         let kp = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
         let text = serde_json::to_string(m).unwrap();
         let comment = comment.unwrap_or_else(|| trusted_comment(m.seq, text.as_bytes()));
@@ -326,7 +326,7 @@ mod tests {
         (env, kp.pk.to_base64())
     }
 
-    const NOW: i64 = 1_795_000_000;
+    pub(crate) const NOW: i64 = 1_795_000_000;
 
     #[test]
     fn opens_a_good_manifest_and_names_its_signer() {
@@ -365,7 +365,7 @@ mod tests {
         assert!(open(&vec![b' '; ENVELOPE_MAX + 1], &[&pk], 0, NOW).unwrap_err().contains("too large"));
     }
 
-    fn advisory() -> Advisory {
+    pub(crate) fn advisory() -> Advisory {
         Advisory {
             id: "Synology-SA-26:21".into(),
             vendor: "synology".into(),
@@ -387,7 +387,7 @@ mod tests {
         }
     }
 
-    fn pack(shard: &Shard) -> (Vec<u8>, ShardInfo) {
+    pub(crate) fn pack(shard: &Shard) -> (Vec<u8>, ShardInfo) {
         let raw = serde_json::to_vec(shard).unwrap();
         let z = zstd::encode_all(&raw[..], 19).unwrap();
         let info = ShardInfo {
@@ -417,7 +417,7 @@ mod tests {
         assert!(open_shard(&z, &count).is_err());
     }
 
-    fn status(rows: &[(&str, &str, UbuntuStatus)]) -> StatusShard {
+    pub(crate) fn status(rows: &[(&str, &str, UbuntuStatus)]) -> StatusShard {
         StatusShard {
             schema: 1,
             distro: "ubuntu".into(),
@@ -427,7 +427,7 @@ mod tests {
         }
     }
 
-    fn pack_status(shard: &StatusShard, name: &str) -> (Vec<u8>, ShardInfo) {
+    pub(crate) fn pack_status(shard: &StatusShard, name: &str) -> (Vec<u8>, ShardInfo) {
         let raw = serde_json::to_vec(shard).unwrap();
         let z = zstd::encode_all(&raw[..], 19).unwrap();
         let info = ShardInfo {
