@@ -89,7 +89,7 @@ impl NamesShard {
             return None;
         }
         let n = normalized(maker);
-        self.vendors.iter().find(|v| v.names.iter().any(|m| *m == n)).map(|v| v.vendor.as_str())
+        self.vendors.iter().find(|v| v.names.contains(&n)).map(|v| v.vendor.as_str())
     }
 
     /// One software string of a device ("Synology DSM 7.2-64570", "DSM 7.2-64570") split into the product it names and
@@ -126,7 +126,7 @@ impl NamesShard {
     /// [`normalized`] form, or none – "not known".
     pub fn product(&self, vendor: &str, name: &str) -> Option<&ProductName> {
         let n = normalized(name);
-        self.products.iter().find(|p| p.vendor == vendor && p.names.iter().any(|m| *m == n))
+        self.products.iter().find(|p| p.vendor == vendor && p.names.contains(&n))
     }
 
     /// The device's model as `matching::assess` takes it: trimmed, one of the vendor's listed prefixes dropped (the

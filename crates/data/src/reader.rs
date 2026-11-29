@@ -94,6 +94,7 @@ pub(crate) fn shard_paths_with(envelope: &[u8], keys: &[&str], highest_seen: u64
     Ok(manifest.shards.into_iter().map(|s| ShardRef { name: s.name, path: s.path, size: s.size, raw_size: s.raw_size }).collect())
 }
 
+#[cfg(test)]
 pub(crate) fn open_all_with(envelope: &[u8], keys: &[&str], shards: &BTreeMap<String, Vec<u8>>, highest_seen: u64, now: i64) -> Result<DataSet, String> {
     open_all_bounded(envelope, keys, shards, highest_seen, now, Bounds::CRATE)
 }

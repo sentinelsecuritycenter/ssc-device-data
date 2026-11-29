@@ -124,13 +124,9 @@ fn check_shard_info(s: &ShardInfo) -> Result<(), String> {
 }
 
 /// The decompressed bytes of the shard file `bytes`, if it is exactly the one `info` names: its size and hash checked
-/// before anything is decompressed, and no more than `raw_size` read.
-fn decompress(bytes: &[u8], info: &ShardInfo) -> Result<Vec<u8>, String> {
-    decompress_within(bytes, info, SHARD_RAW_MAX)
-}
-
-/// [`decompress`] with a caller's lower bound on the decompressed size (`raw_max`, never above [`SHARD_RAW_MAX`]): a
-/// shard whose signed size is over it is refused before a byte is decompressed, and no more than it is read.
+/// before anything is decompressed, and no more than `raw_size` read – within a caller's bound on the decompressed size
+/// (`raw_max`, never above [`SHARD_RAW_MAX`]): a shard whose signed size is over it is refused before a byte is
+/// decompressed, and no more than it is read.
 pub(crate) fn decompress_within(bytes: &[u8], info: &ShardInfo, raw_max: u64) -> Result<Vec<u8>, String> {
     let raw_max = raw_max.min(SHARD_RAW_MAX);
     if info.raw_size > raw_max {
