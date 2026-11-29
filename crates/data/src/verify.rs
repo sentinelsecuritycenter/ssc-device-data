@@ -126,13 +126,23 @@ fn check_shard_info(s: &ShardInfo) -> Result<(), String> {
 /// The decompressed bytes of the shard file `bytes`, if it is exactly the one `info` names: its size and hash checked
 /// before anything is decompressed, and no more than `raw_size` read.
 fn decompress(bytes: &[u8], info: &ShardInfo) -> Result<Vec<u8>, String> {
+    decompress_within(bytes, info, SHARD_RAW_MAX)
+}
+
+/// [`decompress`] with a caller's lower bound on the decompressed size (`raw_max`, never above [`SHARD_RAW_MAX`]): a
+/// shard whose signed size is over it is refused before a byte is decompressed, and no more than it is read.
+pub(crate) fn decompress_within(bytes: &[u8], info: &ShardInfo, raw_max: u64) -> Result<Vec<u8>, String> {
+    let raw_max = raw_max.min(SHARD_RAW_MAX);
+    if info.raw_size > raw_max {
+        return Err(format!("the device data shard “{}” is larger than allowed", info.name));
+    }
     if bytes.len() as u64 != info.size || sha256_hex(bytes) != info.sha256 {
         return Err(format!("the device data shard “{}” is not the one the manifest names", info.name));
     }
     let mut raw = Vec::new();
     zstd::stream::read::Decoder::new(bytes)
         .map_err(|e| format!("the device data shard “{}” is unreadable: {e}", info.name))?
-        .take(info.raw_size.min(SHARD_RAW_MAX) + 1)
+        .take(info.raw_size.min(raw_max) + 1)
         .read_to_end(&mut raw)
         .map_err(|e| format!("the device data shard “{}” is unreadable: {e}", info.name))?;
     if raw.len() as u64 != info.raw_size {
@@ -143,7 +153,12 @@ fn decompress(bytes: &[u8], info: &ShardInfo) -> Result<Vec<u8>, String> {
 
 /// The shard in `bytes` (the file the manifest's `info` names), if it is exactly that file.
 pub fn open_shard(bytes: &[u8], info: &ShardInfo) -> Result<Shard, String> {
-    let raw = decompress(bytes, info)?;
+    open_shard_within(bytes, info, SHARD_RAW_MAX)
+}
+
+/// [`open_shard`] within a caller's lower bound on the decompressed size ([`decompress_within`]).
+pub(crate) fn open_shard_within(bytes: &[u8], info: &ShardInfo, raw_max: u64) -> Result<Shard, String> {
+    let raw = decompress_within(bytes, info, raw_max)?;
     let shard: Shard = serde_json::from_slice(&raw).map_err(|e| format!("the device data shard “{}” is unreadable: {e}", info.name))?;
     if shard.schema != SCHEMA || shard.advisories.len() as u64 != info.advisories {
         return Err(format!("the device data shard “{}” does not match its manifest", info.name));
@@ -157,10 +172,15 @@ pub fn open_shard(bytes: &[u8], info: &ShardInfo) -> Result<Shard, String> {
 /// The `names` shard in `bytes` (the file the manifest's `info` names, [`crate::names::NAMES`]), if it is exactly that
 /// file and keeps its rules ([`crate::names`]); the manifest's count is its products'.
 pub fn open_names_shard(bytes: &[u8], info: &ShardInfo) -> Result<crate::names::NamesShard, String> {
+    open_names_shard_within(bytes, info, SHARD_RAW_MAX)
+}
+
+/// [`open_names_shard`] within a caller's lower bound on the decompressed size ([`decompress_within`]).
+pub(crate) fn open_names_shard_within(bytes: &[u8], info: &ShardInfo, raw_max: u64) -> Result<crate::names::NamesShard, String> {
     if info.name != crate::names::NAMES {
         return Err(format!("the device data shard “{}” is no names shard", info.name));
     }
-    let raw = decompress(bytes, info)?;
+    let raw = decompress_within(bytes, info, raw_max)?;
     let shard: crate::names::NamesShard = serde_json::from_slice(&raw).map_err(|e| format!("the device data shard “{}” is unreadable: {e}", info.name))?;
     crate::names::check(&shard, info.advisories).map_err(|e| format!("the device data shard “{}” {e}", info.name))?;
     Ok(shard)
@@ -170,11 +190,16 @@ pub fn open_names_shard(bytes: &[u8], info: &ShardInfo) -> Result<crate::names::
 /// file and holds what a status shard may: its release's rows, sorted and each once, with valid CVE ids and source
 /// package names.
 pub fn open_status_shard(bytes: &[u8], info: &ShardInfo) -> Result<StatusShard, String> {
+    open_status_shard_within(bytes, info, SHARD_RAW_MAX)
+}
+
+/// [`open_status_shard`] within a caller's lower bound on the decompressed size ([`decompress_within`]).
+pub(crate) fn open_status_shard_within(bytes: &[u8], info: &ShardInfo, raw_max: u64) -> Result<StatusShard, String> {
     let bad = |what: &str| Err(format!("the device data shard “{}” {what}", info.name));
     let Some(release) = info.name.strip_prefix(STATUS_PREFIX).filter(|r| codename(r)) else {
         return bad("is no status shard");
     };
-    let raw = decompress(bytes, info)?;
+    let raw = decompress_within(bytes, info, raw_max)?;
     let shard: StatusShard = serde_json::from_slice(&raw).map_err(|e| format!("the device data shard “{}” is unreadable: {e}", info.name))?;
     check_status_shard(&shard, release, info.advisories, STATUS_ROWS_MAX).map_err(|e| format!("the device data shard “{}” {e}", info.name))?;
     Ok(shard)

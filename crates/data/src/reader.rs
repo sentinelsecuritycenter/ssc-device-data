@@ -8,7 +8,7 @@
 
 use crate::model::{Shard, SourceInfo, StatusShard, STATUS_PREFIX};
 use crate::names::{NamesShard, NAMES};
-use crate::verify::{open, open_names_shard, open_shard, open_status_shard, Opened};
+use crate::verify::{open, open_names_shard_within, open_shard_within, open_status_shard_within, Opened, SHARD_RAW_MAX};
 use std::collections::BTreeMap;
 
 /// The most the shards of one [`open_all`] may hold decompressed together (each one at most
@@ -36,9 +36,39 @@ pub struct DataSet {
     pub names: Option<NamesShard>,
 }
 
-/// What to fetch: each shard's (name, path) from the manifest in `envelope` (the bytes of `current.json`), once it is
-/// signed by a pinned key, at least `highest_seen` and valid at `now` (unix seconds).
-pub fn shard_paths(envelope: &[u8], highest_seen: u64, now: i64) -> Result<Vec<(String, String)>, String> {
+/// One shard as the manifest names it: what to fetch, and the sizes its signature covers – the caller refuses a shard
+/// over its own ceiling before fetching it, and cuts the download at `size`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ShardRef {
+    pub name: String,
+    /// relative to the host's root: `v1/shards/<name>-<seq>.json.zst`
+    pub path: String,
+    /// the file's bytes, compressed
+    pub size: u64,
+    /// its bytes decompressed
+    pub raw_size: u64,
+}
+
+/// The caller's own ceilings on the decompressed sizes: one shard's, and all the files of one [`open_all_within`]
+/// together. They can only lower the crate's ([`SHARD_RAW_MAX`], [`DATASET_RAW_MAX`]), never raise them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Bounds {
+    pub shard_raw_max: u64,
+    pub sum_raw_max: u64,
+}
+
+impl Bounds {
+    /// The crate's own: what [`open_all`] uses.
+    pub const CRATE: Bounds = Bounds { shard_raw_max: SHARD_RAW_MAX, sum_raw_max: DATASET_RAW_MAX };
+
+    fn lowered(self) -> Bounds {
+        Bounds { shard_raw_max: self.shard_raw_max.min(SHARD_RAW_MAX), sum_raw_max: self.sum_raw_max.min(DATASET_RAW_MAX) }
+    }
+}
+
+/// What to fetch: each shard of the manifest in `envelope` (the bytes of `current.json`) with its signed sizes, once it
+/// is signed by a pinned key, at least `highest_seen` and valid at `now` (unix seconds).
+pub fn shard_paths(envelope: &[u8], highest_seen: u64, now: i64) -> Result<Vec<ShardRef>, String> {
     shard_paths_with(envelope, &crate::keys::trusted(), highest_seen, now)
 }
 
@@ -49,19 +79,38 @@ pub fn shard_paths(envelope: &[u8], highest_seen: u64, now: i64) -> Result<Vec<(
 /// A shard the manifest names but the caller did not fetch is not in the result. Together the files given hold at most
 /// [`DATASET_RAW_MAX`] decompressed, by the manifest's sizes. One failure anywhere: an error and nothing.
 pub fn open_all(envelope: &[u8], shards: &BTreeMap<String, Vec<u8>>, highest_seen: u64, now: i64) -> Result<DataSet, String> {
-    open_all_with(envelope, &crate::keys::trusted(), shards, highest_seen, now)
+    open_all_within(envelope, shards, highest_seen, now, Bounds::CRATE)
 }
 
-pub(crate) fn shard_paths_with(envelope: &[u8], keys: &[&str], highest_seen: u64, now: i64) -> Result<Vec<(String, String)>, String> {
+/// [`open_all`] within the caller's own, lower ceilings ([`Bounds`]): a shard whose signed decompressed size is over
+/// `shard_raw_max` is refused before it is decompressed, and no more than that is read of it; the files given together
+/// may hold at most `sum_raw_max`. A bound above the crate's counts as the crate's.
+pub fn open_all_within(envelope: &[u8], shards: &BTreeMap<String, Vec<u8>>, highest_seen: u64, now: i64, bounds: Bounds) -> Result<DataSet, String> {
+    open_all_bounded(envelope, &crate::keys::trusted(), shards, highest_seen, now, bounds)
+}
+
+pub(crate) fn shard_paths_with(envelope: &[u8], keys: &[&str], highest_seen: u64, now: i64) -> Result<Vec<ShardRef>, String> {
     let Opened { manifest, .. } = open(envelope, keys, highest_seen, now)?;
-    Ok(manifest.shards.into_iter().map(|s| (s.name, s.path)).collect())
+    Ok(manifest.shards.into_iter().map(|s| ShardRef { name: s.name, path: s.path, size: s.size, raw_size: s.raw_size }).collect())
 }
 
 pub(crate) fn open_all_with(envelope: &[u8], keys: &[&str], shards: &BTreeMap<String, Vec<u8>>, highest_seen: u64, now: i64) -> Result<DataSet, String> {
+    open_all_bounded(envelope, keys, shards, highest_seen, now, Bounds::CRATE)
+}
+
+fn open_all_bounded(
+    envelope: &[u8],
+    keys: &[&str],
+    shards: &BTreeMap<String, Vec<u8>>,
+    highest_seen: u64,
+    now: i64,
+    bounds: Bounds,
+) -> Result<DataSet, String> {
+    let b = bounds.lowered();
     let Opened { manifest: m, .. } = open(envelope, keys, highest_seen, now)?;
     // the whole set's size first, by the manifest (each name checked below): nothing decompressed past the bound
     let total = shards.keys().filter_map(|n| m.shards.iter().find(|s| s.name == *n)).fold(0u64, |t, s| t.saturating_add(s.raw_size));
-    if total > DATASET_RAW_MAX {
+    if total > b.sum_raw_max {
         return Err("the device data set is too large".into());
     }
     let mut set = DataSet {
@@ -78,11 +127,11 @@ pub(crate) fn open_all_with(envelope: &[u8], keys: &[&str], shards: &BTreeMap<St
             return Err(format!("the device data manifest names no shard “{}”", name.chars().take(40).collect::<String>()));
         };
         if name == NAMES {
-            set.names = Some(open_names_shard(bytes, info)?);
+            set.names = Some(open_names_shard_within(bytes, info, b.shard_raw_max)?);
         } else if name.starts_with(STATUS_PREFIX) {
-            set.status.insert(name.clone(), open_status_shard(bytes, info)?);
+            set.status.insert(name.clone(), open_status_shard_within(bytes, info, b.shard_raw_max)?);
         } else {
-            set.advisories.insert(name.clone(), open_shard(bytes, info)?);
+            set.advisories.insert(name.clone(), open_shard_within(bytes, info, b.shard_raw_max)?);
         }
     }
     Ok(set)
@@ -110,7 +159,7 @@ mod tests {
     fn opens_what_was_fetched_and_nothing_else() {
         let (env, pk, files, shard) = published();
         assert_eq!(
-            shard_paths_with(&env, &[&pk], 0, NOW).unwrap(),
+            shard_paths_with(&env, &[&pk], 0, NOW).unwrap().into_iter().map(|r| (r.name, r.path)).collect::<Vec<_>>(),
             vec![
                 ("nas".to_string(), "v1/shards/nas-1.json.zst".to_string()),
                 ("ubuntu-status-noble".to_string(), "v1/shards/ubuntu-status-noble-1.json.zst".to_string())
@@ -183,6 +232,33 @@ mod tests {
         m.shards[0].advisories += 1;
         let (env, pk) = seal(&m, None);
         assert!(open_all_with(&env, &[&pk], &files, 0, NOW).unwrap_err().contains("does not match"));
+    }
+
+    #[test]
+    fn the_signed_sizes_and_the_callers_lower_ceilings() {
+        let (env, pk, files, _) = published();
+        let refs = shard_paths_with(&env, &[&pk], 0, NOW).unwrap();
+        assert!(refs.iter().all(|r| r.size == files[&r.name].len() as u64 && r.raw_size > 0), "the signed sizes, as fetched");
+        let raw = |n: &str| refs.iter().find(|r| r.name == n).unwrap().raw_size;
+        let within = |b: Bounds| open_all_bounded(&env, &[&pk], &files, 0, NOW, b);
+        assert!(within(Bounds::CRATE).is_ok());
+        // a shard over the caller's ceiling: refused before it is decompressed
+        let small = Bounds { shard_raw_max: raw("nas") - 1, ..Bounds::CRATE };
+        assert!(within(small).unwrap_err().contains("larger than allowed"));
+        // the files together over the caller's sum
+        let sum = Bounds { sum_raw_max: raw("nas") + raw("ubuntu-status-noble") - 1, ..Bounds::CRATE };
+        assert!(within(sum).unwrap_err().contains("too large"));
+        assert!(within(Bounds { sum_raw_max: raw("nas") + raw("ubuntu-status-noble"), ..Bounds::CRATE }).is_ok(), "exactly at it");
+        // a caller can never raise the crate's: the 600 MiB set is refused with any bound
+        let mut m = sample_manifest(100, NOW);
+        let base = m.shards[0].clone();
+        let big = |name: &str| crate::model::ShardInfo { name: name.into(), path: format!("v1/shards/{name}-1.json.zst"), raw_size: 200 << 20, ..base.clone() };
+        m.shards = vec![big("nas"), big("firmware"), big("ubuntu-status-noble")];
+        let (env, pk) = seal(&m, None);
+        let all: BTreeMap<String, Vec<u8>> = ["nas", "firmware", "ubuntu-status-noble"].into_iter().map(|n| (n.to_string(), b"x".to_vec())).collect();
+        let any = Bounds { shard_raw_max: u64::MAX, sum_raw_max: u64::MAX };
+        assert!(open_all_bounded(&env, &[&pk], &all, 0, NOW, any).unwrap_err().contains("too large"));
+        assert_eq!(any.lowered(), Bounds::CRATE);
     }
 
     #[test]
