@@ -20,8 +20,21 @@ pub const PREFIX_MAX: usize = 8;
 #[serde(deny_unknown_fields)]
 pub struct NamesShard {
     pub schema: u32,
+    /// the makers as the facts write them ("Synology Incorporated", "QNAP Systems, Inc."), mapped to the vendor ids
+    pub vendors: Vec<VendorName>,
     pub products: Vec<ProductName>,
     pub models: Vec<ModelName>,
+}
+
+/// A vendor and the names its maker is written by: `{ "vendor": "synology", "match": ["synology", "synology inc"] }`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct VendorName {
+    /// `synology`, `qnap`
+    pub vendor: String,
+    /// the names, as [`normalized`] writes them
+    #[serde(rename = "match")]
+    pub names: Vec<String>,
 }
 
 /// A product and the names it is known by.
@@ -66,6 +79,40 @@ fn strip_ci<'a>(s: &'a str, prefix: &str) -> Option<&'a str> {
 }
 
 impl NamesShard {
+    /// The vendor id a maker written as text stands for (the facts' "Synology Incorporated", an announcement's "QNAP
+    /// Systems, Inc."): an exact match of its [`normalized`] form, or none – "not known".
+    pub fn vendor(&self, maker: &str) -> Option<&str> {
+        let n = normalized(maker);
+        self.vendors.iter().find(|v| v.names.iter().any(|m| *m == n)).map(|v| v.vendor.as_str())
+    }
+
+    /// One software string of a device ("Synology DSM 7.2-64570", "DSM 7.2-64570") split into the product it names and
+    /// its version, within `vendor`: for each of the vendor's products and each of its names, the string's first words,
+    /// [`normalized`], must be exactly that name, and the words after it are the version ([`ProductName::version`], their
+    /// case kept). Exactly one (product, version) or none – two products that both read it make it "not known".
+    pub fn software(&self, vendor: &str, s: &str) -> Option<(&ProductName, String)> {
+        let words: Vec<&str> = s.split_whitespace().collect();
+        let mut found: Vec<(&ProductName, String)> = Vec::new();
+        for p in self.products.iter().filter(|p| p.vendor == vendor) {
+            for m in &p.names {
+                let k = m.split(' ').count();
+                if words.len() <= k || words[..k].join(" ").to_lowercase() != *m {
+                    continue;
+                }
+                if let Some(v) = p.version(&words[k..].join(" ")) {
+                    if !found.iter().any(|(q, w)| std::ptr::eq(*q, p) && *w == v) {
+                        found.push((p, v));
+                    }
+                }
+            }
+        }
+        if found.len() == 1 {
+            found.pop()
+        } else {
+            None
+        }
+    }
+
     /// The product the recognised `name` stands for within the recognised `vendor`: an exact match of its
     /// [`normalized`] form, or none – "not known".
     pub fn product(&self, vendor: &str, name: &str) -> Option<&ProductName> {
@@ -115,7 +162,9 @@ fn product_id_ok(id: &str, vendor: &str) -> bool {
 ///   for two products of one vendor (an exact match must have one answer);
 /// - at most [`PREFIX_MAX`] version prefixes, each printable and at most 16 bytes;
 /// - at most one model row per vendor, a known vendor, at most [`PREFIX_MAX`] prefixes, each normalized and at most 32
-///   bytes.
+///   bytes;
+/// - at most one vendor row per vendor, a known vendor, 1–[`MATCH_MAX`] names, each normalized, printable, at most 64
+///   bytes – and no name standing for two vendors.
 pub(crate) fn check(shard: &NamesShard, products: u64) -> Result<(), String> {
     if shard.schema != SCHEMA || shard.products.len() as u64 != products || shard.products.len() > PRODUCTS_MAX {
         return Err("does not match its manifest".into());
@@ -130,6 +179,22 @@ pub(crate) fn check(shard: &NamesShard, products: u64) -> Result<(), String> {
         for n in &p.names {
             if !seen.insert((p.vendor.as_str(), n.as_str())) {
                 return Err(format!("names “{}” for two products", n.chars().take(40).collect::<String>()));
+            }
+        }
+    }
+    let mut makers = std::collections::BTreeSet::new();
+    let mut written = std::collections::BTreeSet::new();
+    for v in &shard.vendors {
+        let ok = matches!(v.vendor.as_str(), "synology" | "qnap")
+            && makers.insert(v.vendor.as_str())
+            && (1..=MATCH_MAX).contains(&v.names.len())
+            && v.names.iter().all(|n| printable(n, 64) && normalized(n) == *n);
+        if !ok {
+            return Err("has an invalid vendor row".into());
+        }
+        for n in &v.names {
+            if !written.insert(n.as_str()) {
+                return Err(format!("names “{}” for two vendors", n.chars().take(40).collect::<String>()));
             }
         }
     }
@@ -176,6 +241,44 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn a_maker_written_as_text_maps_to_its_vendor_exactly() {
+        let f = fixture();
+        assert_eq!(f.vendor("Synology"), Some("synology"));
+        assert_eq!(f.vendor("  Synology   Incorporated "), Some("synology"), "case and white space");
+        assert_eq!(f.vendor("QNAP Systems, Inc."), Some("qnap"));
+        assert_eq!(f.vendor("QNAP Systems Inc"), Some("qnap"));
+        assert_eq!(f.vendor("Synology Europe"), None, "exact only");
+        assert_eq!(f.vendor("QNAP Systems, Inc"), None, "punctuation counts");
+        assert_eq!(f.vendor("Example Maker"), None);
+    }
+
+    #[test]
+    fn one_software_string_splits_into_one_product_and_its_version() {
+        let f = fixture();
+        let split = |v: &str, s: &str| f.software(v, s).map(|(p, ver)| (p.product.clone(), ver));
+        assert_eq!(split("synology", "Synology DSM 7.2-64570"), Some(("synology/dsm".into(), "7.2-64570".into())));
+        assert_eq!(split("synology", "DSM 7.2-64570"), Some(("synology/dsm".into(), "7.2-64570".into())), "the version prefix's name");
+        assert_eq!(split("synology", "dsm   7.2.2-72806 Update 3"), Some(("synology/dsm".into(), "7.2.2-72806 Update 3".into())), "the version's case kept");
+        assert_eq!(split("qnap", "QNAP QuTS hero h5.2.1.2930"), Some(("qnap/quts-hero".into(), "h5.2.1.2930".into())), "as written – the scheme reads its h");
+        assert_eq!(split("qnap", "QTS 5.2.1.2930"), Some(("qnap/qts".into(), "5.2.1.2930".into())));
+        assert_eq!(split("synology", "Synology DSM"), None, "no version");
+        assert_eq!(split("synology", "Synology DSM seven"), None, "a version the scheme cannot read");
+        assert_eq!(split("synology", "DSM7.2-64570"), None, "a name is whole words");
+        assert_eq!(split("qnap", "Synology DSM 7.2-64570"), None, "another vendor's product");
+        // two products that both read the string: not known, never a guess
+        let mut two = fixture();
+        two.products.push(ProductName {
+            names: vec!["synology".into()],
+            vendor: "synology".into(),
+            product: "synology/other".into(),
+            version_prefix: vec!["DSM ".into()],
+            scheme: Scheme::Synology,
+        });
+        assert_eq!(two.software("synology", "Synology DSM 7.2-64570").map(|(p, _)| p.product.clone()), None);
+        assert!(two.software("synology", "DSM 7.2-64570").is_some(), "only one of them reads this one");
+    }
+
+    #[test]
     fn the_model_and_the_version_as_assess_takes_them() {
         let f = fixture();
         assert_eq!(f.model("synology", " Synology DS918+ ").as_deref(), Some("DS918+"));
@@ -218,6 +321,11 @@ pub(crate) mod tests {
         });
         assert!(two.unwrap_err().contains("two products"), "one name, two answers");
         assert!(with(&|s| s.models.push(s.models[0].clone())).is_err(), "two model rows of one vendor");
+        assert!(with(&|s| s.vendors[0].vendor = "examplemaker".into()).is_err(), "an unknown vendor's names");
+        assert!(with(&|s| s.vendors.push(s.vendors[0].clone())).is_err(), "two rows of one vendor");
+        assert!(with(&|s| s.vendors[1].names.push("synology".into())).unwrap_err().contains("two vendors"), "one name, two vendors");
+        assert!(with(&|s| s.vendors[0].names = vec!["Synology".into()]).is_err(), "not normalized");
+        assert!(with(&|s| s.vendors[0].names = vec![]).is_err(), "no name");
         assert!(with(&|s| s.models[0].strip = vec!["Synology ".into()]).is_err(), "a model prefix not normalized");
         assert!(with(&|s| s.models[0].vendor = "examplemaker".into()).is_err());
         // a field the reader does not know: refused, never ignored
