@@ -11,6 +11,9 @@ use serde::{Deserialize, Serialize};
 pub const NAMES: &str = "names";
 /// The most products the shard names.
 pub const PRODUCTS_MAX: usize = 4000;
+/// The longest text of a device the lookups read (its maker, its software string – words a neighbour on the network
+/// controls): a longer one is "not known", whatever the caller cut.
+pub const DEVICE_TEXT_MAX: usize = 256;
 /// The most names one product is known by, and the most version prefixes or model prefixes of one row.
 pub const MATCH_MAX: usize = 16;
 pub const PREFIX_MAX: usize = 8;
@@ -82,6 +85,9 @@ impl NamesShard {
     /// The vendor id a maker written as text stands for (the facts' "Synology Incorporated", an announcement's "QNAP
     /// Systems, Inc."): an exact match of its [`normalized`] form, or none – "not known".
     pub fn vendor(&self, maker: &str) -> Option<&str> {
+        if maker.len() > DEVICE_TEXT_MAX {
+            return None;
+        }
         let n = normalized(maker);
         self.vendors.iter().find(|v| v.names.iter().any(|m| *m == n)).map(|v| v.vendor.as_str())
     }
@@ -91,6 +97,9 @@ impl NamesShard {
     /// [`normalized`], must be exactly that name, and the words after it are the version ([`ProductName::version`], their
     /// case kept). Exactly one (product, version) or none – two products that both read it make it "not known".
     pub fn software(&self, vendor: &str, s: &str) -> Option<(&ProductName, String)> {
+        if s.len() > DEVICE_TEXT_MAX {
+            return None;
+        }
         let words: Vec<&str> = s.split_whitespace().collect();
         let mut found: Vec<(&ProductName, String)> = Vec::new();
         for p in self.products.iter().filter(|p| p.vendor == vendor) {
@@ -250,6 +259,9 @@ pub(crate) mod tests {
         assert_eq!(f.vendor("Synology Europe"), None, "exact only");
         assert_eq!(f.vendor("QNAP Systems, Inc"), None, "punctuation counts");
         assert_eq!(f.vendor("Example Maker"), None);
+        // a device's own words past the bound: not known, whatever the caller cut
+        assert_eq!(f.vendor(&format!("Synology{}", " ".repeat(DEVICE_TEXT_MAX))), None);
+        assert_eq!(f.vendor(&format!("Synology{}", " ".repeat(DEVICE_TEXT_MAX - 8))), Some("synology"), "at the bound");
     }
 
     #[test]
@@ -276,6 +288,9 @@ pub(crate) mod tests {
         });
         assert_eq!(two.software("synology", "Synology DSM 7.2-64570").map(|(p, _)| p.product.clone()), None);
         assert!(two.software("synology", "DSM 7.2-64570").is_some(), "only one of them reads this one");
+        // past the bound: not known
+        let long = format!("Synology DSM 7.2-64570{}", " ".repeat(DEVICE_TEXT_MAX));
+        assert_eq!(f.software("synology", &long).map(|(p, _)| p.product.clone()), None);
     }
 
     #[test]
