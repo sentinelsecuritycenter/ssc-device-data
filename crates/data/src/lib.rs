@@ -7,6 +7,7 @@
 //! - [`matching`]: a device's product and version against the advisories.
 //! - [`reader`]: the app's one door: the fetched bytes in, checked data out, with the pinned keys.
 
+pub mod eos;
 pub mod keys;
 pub mod matching;
 pub mod model;

@@ -6,9 +6,10 @@
 //! 2. [`open_all`]: the same bytes and the shard files fetched, by name: the checked data set, or an error and nothing
 //!    (the app keeps its last good data and says how old it is).
 
+use crate::eos::{EosShard, EOS};
 use crate::model::{Shard, SourceInfo, StatusShard, STATUS_PREFIX};
 use crate::names::{NamesShard, NAMES};
-use crate::verify::{open, open_names_shard_within, open_shard_within, open_status_shard_within, Opened, SHARD_RAW_MAX};
+use crate::verify::{open, open_eos_shard_within, open_names_shard_within, open_shard_within, open_status_shard_within, Opened, SHARD_RAW_MAX};
 use std::collections::BTreeMap;
 
 /// The most the shards of one [`open_all`] may hold decompressed together (each one at most
@@ -34,6 +35,9 @@ pub struct DataSet {
     /// the `names` shard: the names a device's facts carry, mapped to the advisory rows' product ids of the same
     /// sequence; None when it was not fetched – every name is then "not known"
     pub names: Option<NamesShard>,
+    /// the `eos` shard: what the makers state about the end of their models' support; None when it was not fetched –
+    /// every model "not known"
+    pub eos: Option<EosShard>,
 }
 
 /// One shard as the manifest names it: what to fetch, and the sizes its signature covers – the caller refuses a shard
@@ -122,12 +126,15 @@ fn open_all_bounded(
         advisories: BTreeMap::new(),
         status: BTreeMap::new(),
         names: None,
+        eos: None,
     };
     for (name, bytes) in shards {
         let Some(info) = m.shards.iter().find(|s| s.name == *name) else {
             return Err(format!("the device data manifest names no shard “{}”", name.chars().take(40).collect::<String>()));
         };
-        if name == NAMES {
+        if name == EOS {
+            set.eos = Some(open_eos_shard_within(bytes, info, m.generated_at, b.shard_raw_max)?);
+        } else if name == NAMES {
             set.names = Some(open_names_shard_within(bytes, info, b.shard_raw_max)?);
         } else if name.starts_with(STATUS_PREFIX) {
             set.status.insert(name.clone(), open_status_shard_within(bytes, info, b.shard_raw_max)?);

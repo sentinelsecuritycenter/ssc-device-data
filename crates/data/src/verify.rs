@@ -165,6 +165,24 @@ pub(crate) fn open_shard_within(bytes: &[u8], info: &ShardInfo, raw_max: u64) ->
     Ok(shard)
 }
 
+/// The `eos` shard in `bytes` (the file the manifest's `info` names, [`crate::eos::EOS`]), if it is exactly that file and
+/// keeps its rules ([`crate::eos`]); the manifest's count is its rows', and no statement is dated after the manifest
+/// (`generated_at`).
+pub fn open_eos_shard(bytes: &[u8], info: &ShardInfo, generated_at: i64) -> Result<crate::eos::EosShard, String> {
+    open_eos_shard_within(bytes, info, generated_at, SHARD_RAW_MAX)
+}
+
+/// [`open_eos_shard`] within a caller's lower bound on the decompressed size ([`decompress_within`]).
+pub(crate) fn open_eos_shard_within(bytes: &[u8], info: &ShardInfo, generated_at: i64, raw_max: u64) -> Result<crate::eos::EosShard, String> {
+    if info.name != crate::eos::EOS {
+        return Err(format!("the device data shard “{}” is no end-of-support shard", info.name));
+    }
+    let raw = decompress_within(bytes, info, raw_max)?;
+    let shard: crate::eos::EosShard = serde_json::from_slice(&raw).map_err(|e| format!("the device data shard “{}” is unreadable: {e}", info.name))?;
+    crate::eos::check(&shard, info.advisories, generated_at).map_err(|e| format!("the device data shard “{}” {e}", info.name))?;
+    Ok(shard)
+}
+
 /// The `names` shard in `bytes` (the file the manifest's `info` names, [`crate::names::NAMES`]), if it is exactly that
 /// file and keeps its rules ([`crate::names`]); the manifest's count is its products'.
 pub fn open_names_shard(bytes: &[u8], info: &ShardInfo) -> Result<crate::names::NamesShard, String> {
