@@ -215,7 +215,9 @@ mod tests {
         std::fs::create_dir_all(d.join("v1/shards")).unwrap();
         std::fs::write(d.join(CURRENT), &env).unwrap();
         std::fs::write(d.join("v1/shards/nas-7.json.zst"), &shards["nas"]).unwrap();
-        assert!(check_1_7(&d, NOW).is_err());
+        // the released reader's own refusal, from its pinned keys – never a refusal of the guard's making
+        assert_eq!(check_1_7(&d, NOW), Err("the device data is not signed with a device data key".to_string()));
+        assert_eq!(same_1_7(&(env, shards)), Ok(()), "the files themselves read as written");
         std::fs::remove_dir_all(&d).unwrap();
     }
 }
