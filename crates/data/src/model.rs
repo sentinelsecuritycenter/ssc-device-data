@@ -22,6 +22,7 @@ pub struct Envelope {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Manifest {
     pub schema: u32,
     /// higher than every manifest published before (the publisher uses `generated_at`)
@@ -37,6 +38,7 @@ pub struct Manifest {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ShardInfo {
     /// `nas`, or `ubuntu-status-<codename>` ([`STATUS_PREFIX`])
     pub name: String,
@@ -54,6 +56,7 @@ pub struct ShardInfo {
 
 /// One source's state at publishing: a source that failed keeps its last good data, and says how old it is.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SourceInfo {
     /// `synology`, `qnap`, `ubuntu`
     pub id: String,
@@ -67,12 +70,14 @@ pub struct SourceInfo {
 
 /// A shard, decompressed.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Shard {
     pub schema: u32,
     pub advisories: Vec<Advisory>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Advisory {
     /// the vendor's id: `Synology-SA-26:21`, `QSA-26-18`
     pub id: String,
@@ -93,6 +98,7 @@ pub struct Advisory {
 
 /// One product line the advisory names, and what it says about it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Row {
     /// `synology/dsm`, `synology/pkg/synology-photos`, `qnap/qts`, `qnap/quts-hero`, `qnap/qpkg/notes-station-3`, …
     pub product: String,
@@ -115,6 +121,7 @@ pub struct Row {
 
 /// The system an app's row is bound to.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Host {
     /// `synology/dsm`, `synology/srm`, `qnap/qts`, …
     pub product: String,
@@ -167,6 +174,7 @@ pub const STATUS_PREFIX: &str = "ubuntu-status-";
 /// A status shard, decompressed: Ubuntu's status of every CVE in every source package of one release, where it is not
 /// fixed (the fixed versions come from OSV). Sorted by CVE id, then package (byte order), each pair once.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct StatusShard {
     pub schema: u32,
     /// `ubuntu`
@@ -224,3 +232,50 @@ pub enum UbuntuStatus {
 /// `v1/shards/*`, no cookies.
 pub const HOST: &str = "https://data.sentinelsecuritycenter.com";
 pub const CURRENT: &str = "v1/current.json";
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::verify::tests::{advisory, sample_manifest, status};
+
+    /// `v` with a field no reader knows, put into the object at the JSON pointer `at`.
+    fn with_unknown(mut v: serde_json::Value, at: &str) -> serde_json::Value {
+        v.pointer_mut(at).and_then(|o| o.as_object_mut()).expect(at).insert("unknown_field".into(), serde_json::json!(true));
+        v
+    }
+
+    /// Every struct of a published set refuses a field it does not know (v1 is frozen: a field a reader passed over
+    /// could make its answer calmer than the truth) – read as it was written, it opens.
+    #[test]
+    fn every_struct_of_the_set_refuses_a_field_it_does_not_know() {
+        let m = serde_json::to_value(sample_manifest(7, 1_795_000_000)).unwrap();
+        assert!(serde_json::from_value::<Manifest>(m.clone()).is_ok());
+        for at in ["", "/shards/0", "/sources/0"] {
+            assert!(serde_json::from_value::<Manifest>(with_unknown(m.clone(), at)).is_err(), "manifest {at:?}");
+        }
+        let mut a = advisory();
+        a.rows[0].host = Some(Host { product: "synology/dsm".into(), versions: Versions::From("7.2".into()) });
+        let s = serde_json::to_value(Shard { schema: SCHEMA, advisories: vec![a] }).unwrap();
+        assert!(serde_json::from_value::<Shard>(s.clone()).is_ok());
+        for at in ["", "/advisories/0", "/advisories/0/rows/0", "/advisories/0/rows/0/host"] {
+            assert!(serde_json::from_value::<Shard>(with_unknown(s.clone(), at)).is_err(), "advisory shard {at:?}");
+        }
+        let st = serde_json::to_value(status(&[("CVE-2026-0001", "openssl", UbuntuStatus::Needed)])).unwrap();
+        assert!(serde_json::from_value::<StatusShard>(st.clone()).is_ok());
+        assert!(serde_json::from_value::<StatusShard>(with_unknown(st.clone(), "")).is_err(), "status shard");
+        let e = serde_json::json!({ "manifest": "{}", "minisig": "x" });
+        assert!(serde_json::from_value::<Envelope>(with_unknown(e, "")).is_err(), "envelope");
+    }
+
+    /// The tuple forms are strict by their length: a status row of four, a `between` of three, an enum object with a
+    /// second key – refused.
+    #[test]
+    fn the_tuple_forms_refuse_an_element_they_do_not_know() {
+        assert!(serde_json::from_str::<StatusRow>(r#"["CVE-2026-0001", "openssl", "needed"]"#).is_ok());
+        assert!(serde_json::from_str::<StatusRow>(r#"["CVE-2026-0001", "openssl", "needed", "more"]"#).is_err());
+        assert!(serde_json::from_str::<Versions>(r#"{ "between": ["7.0", "7.1"] }"#).is_ok());
+        assert!(serde_json::from_str::<Versions>(r#"{ "between": ["7.0", "7.1", "7.2"] }"#).is_err());
+        assert!(serde_json::from_str::<Versions>(r#"{ "line": "7.2", "unknown_field": true }"#).is_err());
+        assert!(serde_json::from_str::<Versions>(r#""all""#).is_ok());
+    }
+}
