@@ -72,7 +72,8 @@ jobs:
   publish:
     needs: fetch
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # cold builds only (no cache in this job, below): the program and the guard, then the set – headroom over 20
+    timeout-minutes: 30
     environment: mirror-sign
     permissions:
       contents: write
@@ -80,11 +81,15 @@ jobs:
       BUCKET: ssc-device-data
       R2_ENDPOINT: https://97bd5f99ee2db10d67267667de86dac7.r2.cloudflarestorage.com
     steps:
+      # SECURITY, 4 Dec 2026 (finding 47's rule): this job builds what is signed and holds the signing secrets, so it
+      # restores no build cache – everything is compiled here from the locked sources – and no credential stays on disk
+      # while third-party build scripts run: the write token goes to the last step alone.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc  # master
         with:
           toolchain: 1.89.0
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2
       - run: cargo build --release --locked -q
       - run: bash scripts/ci/check-no-fuzz-trust.sh target/release/mirror
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v4
@@ -118,13 +123,18 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           SEQ: ${{ steps.build.outputs.seq }}
         run: bash scripts/ci/upload.sh
+      # the write token in this step only, to git through its environment (never on a command line, never printed)
       - name: Commit the facts
         env:
           SEQ: ${{ steps.build.outputs.seq }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add data reports
           if git diff --cached --quiet; then echo "no change in the facts"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Data $SEQ"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          export GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
           git pull -q --rebase origin main
           git push -q origin HEAD:main
 
