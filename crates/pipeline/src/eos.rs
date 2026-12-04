@@ -1,7 +1,9 @@
 //! The `eos` shard ([`ssc_device_data::eos`]) from the hand-kept tables in `data/eos/` (SECURITY's form T, 4 Dec 2026):
 //! one file per maker, named after it – the maker's own status page, the column the statements are read from, the day
-//! it was read – and one row per model with the date exactly as the maker writes it. A table changes only by a reviewed
-//! commit; nothing is fetched for it. A model no table names stays "not known", never "supported" (the reader's rule),
+//! it was read – and one row per model with the date exactly as the maker writes it (a day or a month), or the state the
+//! column gives instead of a date when the maker states that side has ended ("End of Life": the crate's `…_ended`, shown
+//! as "ended, as read on" the day the page was read). A table changes only by a reviewed commit; nothing is fetched for
+//! it. A model no table names stays "not known", never "supported" (the reader's rule),
 //! and every row keeps the crate's rules – checked when the shard is built, as a reader checks it.
 
 use serde::Deserialize;
@@ -12,9 +14,26 @@ use std::path::Path;
 /// The tables' folder in `data/`.
 pub const DIR: &str = "eos";
 
-/// The columns a table may be read from: (maker, the column as the maker's page names it, it dates the security
-/// updates, it dates the support). Any other column refuses the table.
-const COLUMNS: &[(&str, &str, bool, bool)] = &[("qnap", "Technical Support and Security Updates", true, true)];
+/// A column a table may be read from, as the maker's page names and defines it.
+struct Column {
+    maker: &'static str,
+    column: &'static str,
+    /// the sides its dates and states speak of
+    security: bool,
+    support: bool,
+    /// the states it writes instead of a date when those sides have ended
+    ended: &'static [&'static str],
+}
+
+/// The columns tables are read from; any other refuses the table.
+/// - QNAP, "Technical Support and Security Updates": "Date (YYYY-MM): End date of limited technical support and security
+///   updates" – a date covers both sides; "EOL": "not supported by QNAP's future OS updates or services".
+/// - Synology, "OS/Firmware Update": "End of Life: Future firmware, software, and security/vulnerability updates are
+///   discontinued" – the security side only (its technical support is another column, not read).
+const COLUMNS: &[Column] = &[
+    Column { maker: "qnap", column: "Technical Support and Security Updates", security: true, support: true, ended: &["EOL"] },
+    Column { maker: "synology", column: "OS/Firmware Update", security: true, support: false, ended: &["End of Life"] },
+];
 
 /// A table file.
 #[derive(Debug, Deserialize)]
@@ -30,13 +49,17 @@ struct Table {
     rows: Vec<TableRow>,
 }
 
-/// One model and its date, as the maker writes them.
+/// One model and its date or its state, as the maker writes them – exactly one of the two.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct TableRow {
     model: String,
-    /// `YYYY-MM-DD`
-    until: String,
+    /// `YYYY-MM-DD` or `YYYY-MM`
+    #[serde(default)]
+    until: Option<String>,
+    /// one of the column's `ended` states
+    #[serde(default)]
+    state: Option<String>,
 }
 
 /// The tables in `data/eos/` as one shard, file by file in name order; None when there is no such folder.
@@ -61,21 +84,26 @@ pub fn load(data: &Path) -> Result<Option<EosShard>, String> {
         if t.schema != SCHEMA || t.maker != maker {
             return Err(format!("{}: not a table of schema {SCHEMA} for “{maker}”", p.display()));
         }
-        let Some(&(_, _, security, support)) = COLUMNS.iter().find(|(m, c, ..)| *m == t.maker && *c == t.column) else {
+        let Some(col) = COLUMNS.iter().find(|c| c.maker == t.maker && c.column == t.column) else {
             return Err(format!("{}: no table is read from the column “{}”", p.display(), t.column));
         };
         if t.rows.is_empty() {
             return Err(format!("{}: no rows", p.display()));
         }
         for r in t.rows {
+            let (until, ended) = match (r.until, r.state) {
+                (Some(u), None) => (Some(u), false),
+                (None, Some(st)) if col.ended.contains(&st.as_str()) => (None, true),
+                _ => return Err(format!("{}: “{}” has not exactly one date or one of the column's states", p.display(), r.model)),
+            };
             rows.push(EosRow {
                 maker: t.maker.clone(),
                 models: vec![r.model],
                 family: None,
-                security_until: security.then(|| r.until.clone()),
-                support_until: support.then_some(r.until),
-                security_ended: false,
-                support_ended: false,
+                security_until: if col.security { until.clone() } else { None },
+                support_until: if col.support { until } else { None },
+                security_ended: col.security && ended,
+                support_ended: col.support && ended,
                 condition: None,
                 source_url: t.source_url.clone(),
                 stated_at: t.stated_at.clone(),
@@ -171,12 +199,59 @@ pub(crate) mod tests {
         assert!(refused(&[("qnap.json", &good.replace("2026-12-04", "2026-12-05"))]).contains("statement date"), "read after the set");
     }
 
+    /// A table of `maker` read from `column`, with rows as written (made up).
+    fn table_of(maker: &str, column: &str, rows: &[&str]) -> String {
+        let url = format!("https://www.{maker}.com/status");
+        format!(
+            r#"{{ "schema": 1, "maker": "{maker}", "source_url": "{url}", "column": "{column}", "stated_at": "2026-12-04", "rows": [{}] }}"#,
+            rows.join(", ")
+        )
+    }
+
+    /// A state instead of a date: that column's sides have ended, as read on the table's day – QNAP's "EOL" both sides,
+    /// Synology's "End of Life" the security side only; a month is kept as the month.
+    #[test]
+    fn a_state_says_ended_on_its_columns_sides_and_a_month_stays_a_month() {
+        use ssc_device_data::eos::Shown;
+        let q = table_of(
+            "qnap",
+            "Technical Support and Security Updates",
+            &[r#"{ "model": "TS-0001", "state": "EOL" }"#, r#"{ "model": "TS-0002", "until": "2022-10" }"#, r#"{ "model": "TS-0003", "until": "2030-01" }"#],
+        );
+        let syn = table_of("synology", "OS/Firmware Update", &[r#"{ "model": "DS-0001", "state": "End of Life" }"#]);
+        let d = data_with(&[("qnap.json", &q), ("synology.json", &syn)]);
+        let s = reopened(&load(&d).unwrap().unwrap(), NOW).unwrap();
+        std::fs::remove_dir_all(&d).unwrap();
+        let eol = s.row("qnap", "TS-0001").unwrap();
+        assert_eq!((eol.security(NOW), eol.support(NOW)), (Said::Ended, Said::Ended));
+        assert_eq!((eol.security_shown(), eol.support_shown()), (Some(Shown::EndedAsRead("2026-12-04")), Some(Shown::EndedAsRead("2026-12-04"))));
+        let month = s.row("qnap", "TS-0002").unwrap();
+        assert_eq!((month.security(NOW), month.security_shown()), (Said::Ended, Some(Shown::Month("2022-10"))));
+        assert_eq!(s.row("qnap", "TS-0003").unwrap().security(NOW), Said::Until);
+        let ds = s.row("synology", "DS-0001").unwrap();
+        assert_eq!((ds.security(NOW), ds.support(NOW)), (Said::Ended, Said::NotKnown), "Synology's column speaks of updates only");
+        assert_eq!(ds.support_shown(), None);
+        // not exactly one date or one of the column's own states: refused
+        for (maker, column, row) in [
+            ("qnap", "Technical Support and Security Updates", r#"{ "model": "TS-0001", "state": "Limited" }"#),
+            ("qnap", "Technical Support and Security Updates", r#"{ "model": "TS-0001", "state": "EOL", "until": "2022-10-31" }"#),
+            ("qnap", "Technical Support and Security Updates", r#"{ "model": "TS-0001" }"#),
+            ("synology", "OS/Firmware Update", r#"{ "model": "DS-0001", "state": "EOL" }"#),
+        ] {
+            let d = data_with(&[(&format!("{maker}.json"), &table_of(maker, column, &[row]))]);
+            let r = load(&d);
+            std::fs::remove_dir_all(&d).unwrap();
+            assert!(r.unwrap_err().contains("not exactly one date"), "{row}");
+        }
+    }
+
     /// The repository's own tables (data/eos/): each loads, and the whole keeps the readers' rules today.
     #[test]
     fn the_repositorys_tables_keep_the_readers_rules() {
         let data = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
         let s = load(&data).unwrap().expect("data/eos/");
-        assert!(s.rows.len() >= 100, "{}", s.rows.len());
+        assert!(s.rows.len() >= 300, "{}", s.rows.len());
+        assert!(s.rows.iter().any(|r| r.maker == "synology") && s.rows.iter().any(|r| r.maker == "qnap"));
         assert_eq!(reopened(&s, NOW).map(|s| s.rows.len()), Ok(s.rows.len()));
     }
 }

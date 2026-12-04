@@ -1,0 +1,581 @@
+{
+  "schema": 1,
+  "maker": "synology",
+  "source_url": "https://www.synology.com/en-global/products/status",
+  "column": "OS/Firmware Update",
+  "stated_at": "2026-12-04",
+  "rows": [
+    {
+      "model": "BC500",
+      "state": "End of Life"
+    },
+    {
+      "model": "BDS70-4T",
+      "state": "End of Life"
+    },
+    {
+      "model": "CC400W",
+      "state": "End of Life"
+    },
+    {
+      "model": "CS-406",
+      "state": "End of Life"
+    },
+    {
+      "model": "CS-406e",
+      "state": "End of Life"
+    },
+    {
+      "model": "CS407",
+      "state": "End of Life"
+    },
+    {
+      "model": "CS407e",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS-101",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS-101g+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS-101j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS-106",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS-106e",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS-106j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS1010+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS107",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS107+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS107e",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS108j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS109",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS109+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS109j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS110+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS110j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS111",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS112",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS112+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS112j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS114",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS115",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS115j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS1511+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS1512+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS1513+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS1515",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS1515+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS1812+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS1813+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS1815+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS2015xs",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS207",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS207+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS209",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS209+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS209+II",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS209j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS210+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS210j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS211",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS211+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS211j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS212",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS212+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS212j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS213",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS213+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS213air",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS213j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS214",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS214+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS214play",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS214se",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS215+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS215j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS216se",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS2411+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS2413+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS2415+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS3611xs",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS3612xs",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS3615xs",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS408",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS409",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS409+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS409slim",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS410",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS410j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS411",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS411+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS411+II",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS411j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS411slim",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS412+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS413",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS413j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS414",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS414j",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS414slim",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS415+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS415play",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS508",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS509+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS710+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS712+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS713+",
+      "state": "End of Life"
+    },
+    {
+      "model": "DS715",
+      "state": "End of Life"
+    },
+    {
+      "model": "EDS14",
+      "state": "End of Life"
+    },
+    {
+      "model": "NVR1218",
+      "state": "End of Life"
+    },
+    {
+      "model": "NVR216",
+      "state": "End of Life"
+    },
+    {
+      "model": "RC18015xs+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS-406",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS10613xs+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS212",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS214",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS2211+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS2211RP+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS2212+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS2212RP+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS2414+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS2414RP+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS3411RPxs",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS3411xs",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS3412RPxs",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS3412xs",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS3413xs+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS3614RPxs",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS3614xs",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS3614xs+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS407",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS408",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS408RP",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS409",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS409+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS409RP+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS411",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS810+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS810RP+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS812",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS812+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS812RP+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS814",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS814+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS814RP+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS815",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS815+",
+      "state": "End of Life"
+    },
+    {
+      "model": "RS815RP+",
+      "state": "End of Life"
+    },
+    {
+      "model": "TC500",
+      "state": "End of Life"
+    },
+    {
+      "model": "USB Station",
+      "state": "End of Life"
+    },
+    {
+      "model": "USB Station 2",
+      "state": "End of Life"
+    },
+    {
+      "model": "VS240HD",
+      "state": "End of Life"
+    },
+    {
+      "model": "VS360HD",
+      "state": "End of Life"
+    },
+    {
+      "model": "VS60",
+      "state": "End of Life"
+    },
+    {
+      "model": "VS80",
+      "state": "End of Life"
+    },
+    {
+      "model": "VS960HD",
+      "state": "End of Life"
+    }
+  ]
+}
