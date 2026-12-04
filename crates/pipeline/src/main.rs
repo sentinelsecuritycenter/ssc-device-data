@@ -15,6 +15,7 @@
 //! Every command takes `--previous <current.json>` (the data set published last, default `out/previous.json`) and
 //! `--keys <dir>` (the public keys, default `keys/`). Paths are relative to the repository.
 
+mod eos;
 mod fetch;
 mod http;
 mod names;

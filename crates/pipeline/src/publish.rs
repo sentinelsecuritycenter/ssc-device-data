@@ -1,7 +1,8 @@
 //! Building the data set from `data/`, and sealing it once signed:
 //!
 //! 1. [`build`]: the shards (zstd) and the manifest, checked by the same rules every reader applies: the advisories
-//!    (`nas`), their names ([`crate::names`]: what a device's facts map to them with), and the Ubuntu status tables.
+//!    (`nas`), their names ([`crate::names`]: what a device's facts map to them with), the makers' end-of-support
+//!    statements ([`crate::eos`], from the hand-kept tables in `data/eos/`), and the Ubuntu status tables.
 //! 2. CI signs `manifest.json` with minisign; its trusted comment is [`ssc_device_data::verify::trusted_comment`].
 //! 3. [`seal`]: the signature checked with the pinned keys, then the site tree that is uploaded:
 //!    `v1/current.json`, `v1/manifests/<seq>.json` with its `.minisig`, and `v1/shards/<name>-<seq>.json.zst`.
@@ -9,7 +10,7 @@
 //! The Ubuntu status tables go in only with their licence notices: `data/ubuntu-status/NOTICE` beside the tables, and
 //! `data/ubuntu-status/MANIFEST_NOTICE`, which is then the manifest's whole notice, as written.
 
-use crate::{names, store, ubuntu};
+use crate::{eos, names, store, ubuntu};
 use ssc_device_data::eos::EOS;
 use ssc_device_data::model::{Advisory, Envelope, Manifest, Shard, ShardInfo, SourceInfo, CURRENT, SCHEMA, STATUS_PREFIX};
 use ssc_device_data::names::NAMES;
@@ -109,7 +110,8 @@ fn shard_file(name: &str, seq: u64, raw: &[u8], count: usize, generated_at: i64)
 }
 
 /// The shards and the unsigned manifest in `out/`: `out/manifest.json`, `out/v1/shards/nas-<seq>.json.zst`,
-/// `out/v1/shards/names-<seq>.json.zst` and one `ubuntu-status-<release>-<seq>.json.zst` per table.
+/// `out/v1/shards/names-<seq>.json.zst`, `out/v1/shards/eos-<seq>.json.zst` when `data/eos/` holds tables, and one
+/// `ubuntu-status-<release>-<seq>.json.zst` per Ubuntu table. A set that had eos rows and has no tables now stops.
 pub fn build(data: &Path, sources: Vec<SourceInfo>, previous: Option<&Manifest>, now: i64, out: &Path) -> Result<Built, String> {
     let advisories = advisories(data)?;
     if advisories.is_empty() {
@@ -134,6 +136,15 @@ pub fn build(data: &Path, sources: Vec<SourceInfo>, previous: Option<&Manifest>,
     let mut files = vec![shard_file("nas", seq, &raw, count, now)?];
     let raw = serde_json::to_vec(&names).map_err(|e| format!("{NAMES}: {e}"))?;
     files.push(shard_file(NAMES, seq, &raw, names.products.len(), now)?);
+    match eos::load(data)? {
+        Some(shard) => {
+            shrink_guard(EOS, shard.rows.len(), previous)?;
+            let raw = serde_json::to_vec(&shard).map_err(|e| format!("{EOS}: {e}"))?;
+            files.push(shard_file(EOS, seq, &raw, shard.rows.len(), now)?);
+        }
+        // no tables: a set that had rows may not lose them unseen
+        None => shrink_guard(EOS, 0, previous)?,
+    }
     let mut notice = NOTICE.to_string();
     let mut sources = sources;
     let ubuntu_left_out = match ubuntu_notice(data)? {
@@ -299,18 +310,20 @@ mod tests {
             ..dsm.advisory.rows[0].clone()
         };
         store::save(&data, &dsm).unwrap();
+        std::fs::create_dir_all(data.join(eos::DIR)).unwrap();
+        std::fs::write(data.join(eos::DIR).join("qnap.json"), eos::tests::table(&[("TS-0464", "2023-12-31")])).unwrap();
         let sources = vec![
             SourceInfo { id: "qnap".into(), fetched_at: NOW, ok: true, advisories: 3 },
             SourceInfo { id: "synology".into(), fetched_at: NOW, ok: true, advisories: 1 },
         ];
-        build(&data, sources, None, NOW, &out).unwrap();
+        build(&data, sources.clone(), None, NOW, &out).unwrap();
         let kp = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
         let pk = kp.pk.to_base64();
         sign(&out, &kp);
         seal(&out, &[&pk], None, NOW).unwrap();
         let site = out.join("site");
         let m = verify::open(&std::fs::read(site.join(CURRENT)).unwrap(), &[&pk], 0, NOW + 60).unwrap().manifest;
-        assert_eq!(m.shards.iter().map(|s| (s.name.as_str(), s.advisories)).collect::<Vec<_>>(), [("nas", 4), (NAMES, 2)]);
+        assert_eq!(m.shards.iter().map(|s| (s.name.as_str(), s.advisories)).collect::<Vec<_>>(), [("nas", 4), (NAMES, 2), (EOS, 1)]);
         let file = |name: &str| {
             let info = m.shards.iter().find(|s| s.name == name).unwrap();
             (std::fs::read(site.join(&info.path)).unwrap(), info.clone())
@@ -320,6 +333,13 @@ mod tests {
         let (z, info) = file(NAMES);
         let names = verify::open_names_shard(&z, &info).unwrap();
         assert_eq!(names.products.iter().map(|p| p.product.as_str()).collect::<Vec<_>>(), ["qnap/qts", "synology/dsm"]);
+        let (z, info) = file(EOS);
+        let eos = verify::open_eos_shard(&z, &info, m.generated_at).unwrap();
+        // the app's path for the end of support: the device's model, the maker's name dropped, then the row
+        let model = names.model("qnap", "QNAP TS-0464").unwrap();
+        let row = eos.row("qnap", &model).unwrap();
+        assert_eq!((row.security(NOW), row.support(NOW)), (ssc_device_data::eos::Said::Ended, ssc_device_data::eos::Said::Ended));
+        assert!(eos.row("qnap", "TS-0465").is_none(), "a model the table does not name: not known");
         // the app's path: maker → vendor, software string → product and version, model, then the assessment
         let assess = |maker: &str, software: &str, model: Option<&str>| {
             let vendor = names.vendor(maker)?;
@@ -341,6 +361,9 @@ mod tests {
         let mid = z.len() / 2;
         z[mid] ^= 1;
         assert!(verify::open_names_shard(&z, &info).is_err());
+        // the tables gone: a set that had eos rows stops for a person to look
+        std::fs::remove_dir_all(data.join(eos::DIR)).unwrap();
+        assert!(build(&data, sources, Some(&m), NOW + 1, &out).unwrap_err().contains("“eos” would shrink"));
         std::fs::remove_dir_all(&d).unwrap();
     }
 

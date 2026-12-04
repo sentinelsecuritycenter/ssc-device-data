@@ -1,0 +1,417 @@
+{
+  "schema": 1,
+  "maker": "qnap",
+  "source_url": "https://www.qnap.com/en/product/status",
+  "column": "Technical Support and Security Updates",
+  "stated_at": "2026-12-04",
+  "rows": [
+    {
+      "model": "ES1686dc",
+      "until": "2026-12-31"
+    },
+    {
+      "model": "ES2486dc",
+      "until": "2026-12-31"
+    },
+    {
+      "model": "QBoat Sunny",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "QGD-1600P",
+      "until": "2026-12-31"
+    },
+    {
+      "model": "TDS-16489U",
+      "until": "2023-12-31"
+    },
+    {
+      "model": "TDS-16489U R2",
+      "until": "2026-12-31"
+    },
+    {
+      "model": "TS-1231XU",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-1231XU-RP",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-1232PXU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-1232XU",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-1232XU-RP",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-1253BU",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-1253BU-RP",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-1253DU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-1263U",
+      "until": "2022-12-31"
+    },
+    {
+      "model": "TS-1263U-RP",
+      "until": "2022-12-31"
+    },
+    {
+      "model": "TS-1270U-RP",
+      "until": "2020-12-31"
+    },
+    {
+      "model": "TS-1273AU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-1273U",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-1273U-RP",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-128",
+      "until": "2023-12-31"
+    },
+    {
+      "model": "TS-131",
+      "until": "2021-12-31"
+    },
+    {
+      "model": "TS-131K",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-131P",
+      "until": "2023-12-31"
+    },
+    {
+      "model": "TS-1635",
+      "until": "2028-12-31"
+    },
+    {
+      "model": "TS-1673AU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-1673U-RP",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-1677X",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-1685",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-1886XU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-228",
+      "until": "2023-12-31"
+    },
+    {
+      "model": "TS-228A",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-230",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-231",
+      "until": "2021-12-31"
+    },
+    {
+      "model": "TS-231+",
+      "until": "2022-12-31"
+    },
+    {
+      "model": "TS-231K",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-231P",
+      "until": "2023-12-31"
+    },
+    {
+      "model": "TS-231P2",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-231P3",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-253B",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-253Be",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-253D",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-2888X",
+      "until": "2026-12-31"
+    },
+    {
+      "model": "TS-332X",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-351",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-431",
+      "until": "2021-12-31"
+    },
+    {
+      "model": "TS-431+",
+      "until": "2022-12-31"
+    },
+    {
+      "model": "TS-431K",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-431KX",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-431P",
+      "until": "2023-12-31"
+    },
+    {
+      "model": "TS-431P2",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-431P3",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-431X",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-431X2",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-431X3",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-431XU",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-431XU-RP",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-432PXU",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-432PXU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-432XU",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-432XU-RP",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-451A",
+      "until": "2023-12-31"
+    },
+    {
+      "model": "TS-451DeU",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-453BU",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-453BU-RP",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-453DU",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-453DU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-463U-RP",
+      "until": "2022-12-31"
+    },
+    {
+      "model": "TS-531X",
+      "until": "2023-12-31"
+    },
+    {
+      "model": "TS-831X",
+      "until": "2023-12-31"
+    },
+    {
+      "model": "TS-831XU",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-831XU-RP",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-832PXU",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-832PXU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-832XU",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-832XU-RP",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-853BU",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-853BU-RP",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-853DU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-863U",
+      "until": "2022-12-31"
+    },
+    {
+      "model": "TS-863U-RP",
+      "until": "2022-12-31"
+    },
+    {
+      "model": "TS-870U-RP",
+      "until": "2020-12-31"
+    },
+    {
+      "model": "TS-873AU",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-873AU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-873U-RP",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TS-883XU",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-883XU-RP",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-977XU-RP",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-983XU",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-983XU-RP",
+      "until": "2025-12-31"
+    },
+    {
+      "model": "TS-EC880U R2",
+      "until": "2023-12-31"
+    },
+    {
+      "model": "TS-h1277XU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-h1283XU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-h1683XU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-h1886XU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-h2483XU-RP",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-h686",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TS-h886",
+      "until": "2027-12-31"
+    },
+    {
+      "model": "TVS-882",
+      "until": "2023-12-31"
+    },
+    {
+      "model": "TVS-882BR",
+      "until": "2024-12-31"
+    },
+    {
+      "model": "TVS-EC1680U-SAS-RP",
+      "until": "2022-12-31"
+    },
+    {
+      "model": "TVS-EC1680U-SAS-RP R2",
+      "until": "2023-12-31"
+    }
+  ]
+}
