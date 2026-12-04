@@ -155,6 +155,21 @@ pub(crate) mod tests {
         assert_eq!(n.model("qnap", "TS-464").as_deref(), Some("TS-464"));
     }
 
+    /// The repository's own facts (data/): every system product a row there carries is named, so a device on any of
+    /// them is matched – a product id the parsers write outside their tables would be a system nobody can match.
+    #[test]
+    fn every_system_product_in_the_repositorys_data_is_named() {
+        let data = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
+        let advisories = crate::publish::advisories(&data).unwrap();
+        assert!(advisories.len() > 100, "the repository's data/ ({})", advisories.len());
+        let app = |id: &str| ["/pkg/", "/qpkg/", "/client/"].iter().any(|a| id.contains(a));
+        let systems: BTreeSet<&str> = advisories.iter().flat_map(|a| a.rows.iter().map(|r| r.product.as_str())).filter(|id| !app(id)).collect();
+        let n = build(&advisories).unwrap();
+        let named: BTreeSet<&str> = n.products.iter().map(|p| p.product.as_str()).collect();
+        assert_eq!(named, systems);
+        assert_eq!(reopened(&n).map(|s| s.products.len()), Ok(systems.len()));
+    }
+
     /// Every system of both parsers' tables, all in one set: each named once, and the whole keeps the readers' rules – a
     /// later change of a table that breaks them fails here, not in a reader.
     #[test]
