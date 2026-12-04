@@ -2,12 +2,13 @@
 //! ones ([`crate::keys::KEYS`]), never the caller's, and nothing of a manifest or a shard reaches the caller before its
 //! signature, sequence, validity, size and hash are checked.
 //!
-//! 1. [`shard_paths`]: from the bytes of `current.json`, what to fetch – each shard's name and path, nothing else.
+//! 1. [`shard_paths`]: from the bytes of `current.json`, what to fetch – each shard's name and path, nothing else; or
+//!    [`manifest`]: the checked manifest itself, for a caller that judges its sequence and dates before any fetch.
 //! 2. [`open_all`]: the same bytes and the shard files fetched, by name: the checked data set, or an error and nothing
 //!    (the app keeps its last good data and says how old it is).
 
 use crate::eos::{EosShard, EOS};
-use crate::model::{Shard, SourceInfo, StatusShard, STATUS_PREFIX};
+use crate::model::{Manifest, Shard, SourceInfo, StatusShard, STATUS_PREFIX};
 use crate::names::{NamesShard, NAMES};
 use crate::verify::{open, open_eos_shard_within, open_names_shard_within, open_shard_within, open_status_shard_within, Opened, SHARD_RAW_MAX};
 use std::collections::BTreeMap;
@@ -94,8 +95,20 @@ pub fn open_all_within(envelope: &[u8], shards: &BTreeMap<String, Vec<u8>>, high
 }
 
 pub(crate) fn shard_paths_with(envelope: &[u8], keys: &[&str], highest_seen: u64, now: i64) -> Result<Vec<ShardRef>, String> {
-    let Opened { manifest, .. } = open(envelope, keys, highest_seen, now)?;
+    let manifest = manifest_with(envelope, keys, highest_seen, now)?;
     Ok(manifest.shards.into_iter().map(|s| ShardRef { name: s.name, path: s.path, size: s.size, raw_size: s.raw_size }).collect())
+}
+
+/// The manifest in `envelope` (the bytes of `current.json`) itself, checked exactly as [`shard_paths`] checks it – signed
+/// by a pinned key (in a fuzzing build the fuzz target's too, as every door here), at least `highest_seen`, valid at
+/// `now` –: for a caller that must judge its own fields, its sequence and its dates, before it fetches any shard.
+pub fn manifest(envelope: &[u8], highest_seen: u64, now: i64) -> Result<Manifest, String> {
+    manifest_with(envelope, &crate::keys::trusted(), highest_seen, now)
+}
+
+pub(crate) fn manifest_with(envelope: &[u8], keys: &[&str], highest_seen: u64, now: i64) -> Result<Manifest, String> {
+    let Opened { manifest, .. } = open(envelope, keys, highest_seen, now)?;
+    Ok(manifest)
 }
 
 #[cfg(test)]
@@ -175,6 +188,9 @@ mod tests {
         );
         let set = open_all_with(&env, &[&pk], &files, 0, NOW).unwrap();
         assert_eq!((set.seq, set.advisories.get("nas"), set.status.len()), (100, Some(&shard), 1));
+        // the manifest itself, checked the same way: its numbers before any shard is fetched
+        let m = manifest_with(&env, &[&pk], 0, NOW).unwrap();
+        assert_eq!((m.seq, m.generated_at, m.not_after, m.shards.len()), (set.seq, set.generated_at, set.not_after, 2));
         // only the status shard fetched: the advisories are not in the result
         let some = BTreeMap::from([("ubuntu-status-noble".to_string(), files["ubuntu-status-noble"].clone())]);
         let set = open_all_with(&env, &[&pk], &some, 0, NOW).unwrap();
@@ -195,6 +211,8 @@ mod tests {
         // an older manifest than one seen, or an expired one
         assert!(open_all_with(&env, &[&pk], &files, 101, NOW).unwrap_err().contains("older"));
         assert!(shard_paths_with(&env, &[&pk], 101, NOW).unwrap_err().contains("older"));
+        assert!(manifest_with(&env, &[&pk], 101, NOW).unwrap_err().contains("older"));
+        assert!(manifest_with(&env, &[&pk], 0, NOW + 73 * 3600).unwrap_err().contains("expired"));
         assert!(open_all_with(&env, &[&pk], &files, 0, NOW + 73 * 3600).unwrap_err().contains("expired"));
     }
 
@@ -274,6 +292,7 @@ mod tests {
         // sealed with a key made here: not one of keys::KEYS, so the public doors refuse it
         let (env, _, files, _) = published();
         assert!(shard_paths(&env, 0, NOW).unwrap_err().contains("not signed"));
+        assert!(manifest(&env, 0, NOW).unwrap_err().contains("not signed"));
         assert!(open_all(&env, &files, 0, NOW).unwrap_err().contains("not signed"));
     }
 }

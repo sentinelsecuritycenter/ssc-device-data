@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "advisories": [
+    {
+      "id": "TEST-SA-00:01",
+      "vendor": "synology",
+      "url": "https://example.invalid/advisory/TEST-SA-00-01",
+      "published": "2099-01-01",
+      "updated": "2099-01-02",
+      "severity": "important",
+      "cves": ["CVE-2099-0001"],
+      "rows": [
+        { "product": "synology/srm", "scheme": "synology", "versions": { "line": "1.3" }, "status": "fixed", "fixed": "1.3.1-9346" },
+        { "product": "synology/srm", "scheme": "synology", "versions": { "line": "1.3" }, "status": "no_fix", "model": "rt0000ac" }
+      ]
+    },
+    {
+      "id": "TEST-SA-00:02",
+      "vendor": "synology",
+      "url": "https://example.invalid/advisory/TEST-SA-00-02",
+      "published": "2099-02-01",
+      "updated": "2099-02-01",
+      "severity": "critical",
+      "cves": ["CVE-2099-0002"],
+      "rows": [
+        { "product": "synology/dsm", "scheme": "synology", "versions": { "from": "7.2" }, "status": "fixed", "fixed": "7.2.2-72806" }
+      ]
+    },
+    {
+      "id": "TEST-QSA-00-01",
+      "vendor": "qnap",
+      "url": "https://example.invalid/advisory/TEST-QSA-00-01",
+      "published": "2099-03-01",
+      "updated": "2099-03-01",
+      "severity": "moderate",
+      "cves": ["CVE-2099-0003"],
+      "rows": [
+        { "product": "qnap/qts", "scheme": "qnap", "versions": { "line": "5.2" }, "status": "fixed", "fixed": "5.2.1.2930" }
+      ]
+    }
+  ]
+}

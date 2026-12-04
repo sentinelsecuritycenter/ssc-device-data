@@ -52,6 +52,76 @@ pub struct Assessment<'a> {
     pub covered: usize,
     /// the device's version could not be read in its vendor's scheme
     pub unreadable_version: bool,
+    /// rows naming the device's product that are bound to a hardware model – any model, applied or not: where there is
+    /// one, the result depends on the model, and a caller without the device's model cannot say "no known weakness"
+    pub model_rows: usize,
+}
+
+/// The most candidates [`fix_for_all`] assesses.
+pub const FIX_STEPS: usize = 16;
+
+/// The one update that leaves the device with no finding of `shard`: the highest fix of its findings in the vendor's
+/// own order (Unclear findings included – an update past their fix is never too early), assessed in the device's place
+/// (its model and host kept). Where that version still has findings – another line's rows of the same advisories, or
+/// advisories that hit the candidate itself – their highest fix is the next candidate, strictly higher, at most
+/// [`FIX_STEPS`] times; a candidate counts only where every advisory could read it. None where nothing is found, where
+/// the device's model is not known while rows of its product are bound to a model (a version that model still leaves
+/// open could be named), where a finding has no fix out or is fixed by its system's upgrade (HostFixed: the version of
+/// another product), where two fixes cannot be ordered both ways in the scheme, where a candidate does not move up, or
+/// after [`FIX_STEPS`]: a caller then says "update" without a number, never a version that leaves a finding open.
+pub fn fix_for_all<'a>(shard: &'a Shard, device: &Device) -> Option<&'a str> {
+    let first = assess(shard, device);
+    if device.model.is_none() && first.model_rows > 0 {
+        return None;
+    }
+    let mut findings = first.findings;
+    let mut last: Option<(Version, Scheme)> = None;
+    for _ in 0..FIX_STEPS {
+        let (fixed, v, scheme) = highest_fix(&findings)?;
+        if let Some((lv, ls)) = &last {
+            if *ls != scheme || scheme.compare(&v, lv)? != Ordering::Greater || scheme.compare(lv, &v)? != Ordering::Less {
+                return None;
+            }
+        }
+        let at = assess(shard, &Device { version: fixed, ..*device });
+        if at.findings.is_empty() && !at.unreadable_version {
+            return Some(fixed);
+        }
+        findings = at.findings;
+        last = Some((v, scheme));
+    }
+    None
+}
+
+/// The highest `fixed` of `findings`' rows in their scheme, ordered both ways. None where there is none, on a NoFix
+/// finding, a row not plainly Fixed, a fix missing or unreadable, mixed schemes, or a pair the scheme cannot order.
+fn highest_fix<'a>(findings: &[Finding<'a>]) -> Option<(&'a str, Version, Scheme)> {
+    let mut best: Option<(&'a str, Version, Scheme)> = None;
+    for f in findings {
+        if f.state == State::NoFix || f.row.status != Status::Fixed {
+            return None;
+        }
+        let fixed = f.row.fixed.as_deref()?;
+        let v = f.row.scheme.parse(fixed)?;
+        best = Some(match best {
+            None => (fixed, v, f.row.scheme),
+            Some((b, bv, scheme)) => {
+                if scheme != f.row.scheme {
+                    return None;
+                }
+                let (up, down) = (scheme.compare(&v, &bv)?, scheme.compare(&bv, &v)?);
+                if up != down.reverse() {
+                    return None;
+                }
+                if up == Ordering::Greater {
+                    (fixed, v, scheme)
+                } else {
+                    (b, bv, scheme)
+                }
+            }
+        });
+    }
+    best
 }
 
 /// `device` against every advisory of `shard`.
@@ -61,6 +131,7 @@ pub fn assess<'a>(shard: &'a Shard, device: &Device) -> Assessment<'a> {
         let rows: Vec<&Row> = a.rows.iter().filter(|r| r.product == device.product).collect();
         let Some(first) = rows.first() else { continue };
         out.named += 1;
+        out.model_rows += rows.iter().filter(|r| r.model.is_some()).count();
         let Some(version) = first.scheme.parse(device.version) else {
             out.unreadable_version = true;
             continue;
@@ -284,6 +355,7 @@ mod tests {
         let s = Shard { schema: 1, advisories: vec![adv("Synology-SA-18:61", "synology", vec![r])] };
         let on = |dsm| Device { product: "synology/pkg/active-backup", version: "2.2.0-1000", model: None, host: Some(("synology/dsm", dsm)) };
         assert_eq!(ids(&assess(&s, &on("6.2.1-23824-6"))), vec![("Synology-SA-18:61".into(), State::Affected)]);
+        assert_eq!(fix_for_all(&s, &on("6.2.1-23824-6")), None, "fixed by the system's upgrade: no version of the app");
         assert!(assess(&s, &on("6.2.2-24922")).findings.is_empty());
         assert_eq!(assess(&s, &dev("synology/pkg/active-backup", "2.2.0-1000")).covered, 0);
     }
@@ -297,6 +369,123 @@ mod tests {
         assert!(assess(&s, &srm(Some("RT2600ac"), "1.2.5-8227")).findings.is_empty());
         assert_eq!(ids(&assess(&s, &srm(None, "1.2.4-8081"))), vec![("Synology-SA-21:20".into(), State::Affected)]);
         assert!(assess(&s, &srm(Some("MR2200ac"), "1.2.5-8227")).findings.is_empty());
+        // the rows bound to a model are counted whether or not one applied – also with the model unknown, where they are
+        // skipped: the result depends on the model; a product without such a row counts none
+        for model in [None, Some("RT2600ac"), Some("MR2200ac")] {
+            assert_eq!(assess(&s, &srm(model, "1.2.5-8227")).model_rows, 2, "{model:?}");
+        }
+        assert_eq!(assess(&s, &dev("synology/dsm", "7.2.1-69057")).model_rows, 0);
+    }
+
+    /// The one update for every finding: the highest fix in the vendor's order, an Unclear finding's too; none
+    /// with a finding without a fix out, nothing found, or two fixes the scheme cannot order.
+    #[test]
+    fn the_one_update_that_fixes_every_finding() {
+        use Status::*;
+        use Versions::*;
+        let dsm = |f: &str| row("synology/dsm", Scheme::Synology, Line("7.2".into()), Fixed, Some(f));
+        let shard = |fixes: &[&str]| Shard {
+            schema: 1,
+            advisories: fixes.iter().enumerate().map(|(i, f)| adv(&format!("Synology-SA-99:{i:02}"), "synology", vec![dsm(f)])).collect(),
+        };
+        let all = |s: &Shard, v| fix_for_all(s, &dev("synology/dsm", v)).map(str::to_string);
+        assert_eq!(all(&shard(&["7.2.1-69057", "7.2.2-72806"]), "7.2.0-64570"), Some("7.2.2-72806".into()), "the higher of two");
+        assert_eq!(all(&shard(&["7.2.2-72806", "7.2.1-69057"]), "7.2.0-64570"), Some("7.2.2-72806".into()), "whatever their order");
+        assert_eq!(all(&shard(&["7.2.2-72806", "7.2.2-72806-3"]), "7.2.0-64570"), Some("7.2.2-72806-3".into()), "its update counts");
+        assert_eq!(all(&shard(&["7.2.1-69057"]), "7.2.1-69057"), None, "nothing found");
+        // a fix without its build: the scheme cannot place a build against it one way – not ordered, no number
+        assert_eq!(all(&shard(&["7.2.2", "7.2.2-72806"]), "7.2.0-64570"), None);
+        // one of them with no fix out
+        let mut s = shard(&["7.2.2-72806"]);
+        s.advisories.push(adv("Synology-SA-99:90", "synology", vec![row("synology/dsm", Scheme::Synology, Line("7.2".into()), NoFix, None)]));
+        assert_eq!(all(&s, "7.2.0-64570"), None);
+        // the made-up fixture: one fix; its model's row has none out; an Unclear finding's fix counts
+        let fixture: Shard = serde_json::from_str(include_str!("../fixtures/advisories.json")).unwrap();
+        let on = |p, v, m| fix_for_all(&fixture, &Device { product: p, version: v, model: m, host: None }).map(str::to_string);
+        // SRM has a row bound to a model: without the device's model no number (that model's row has no fix out); with
+        // another model its own rows decide; with that model no fix is out
+        assert_eq!(on("synology/srm", "1.3.0-9300", None), None);
+        assert_eq!(on("synology/srm", "1.3.0-9300", Some("rt1111ac")), Some("1.3.1-9346".into()));
+        assert_eq!(on("synology/srm", "1.3.0-9300", Some("rt0000ac")), None);
+        assert_eq!(on("qnap/qts", "5.2.1", None), Some("5.2.1.2930".into()));
+    }
+
+    /// A fix on another line meets that line's rows of the same advisories (the shape of Synology-SA-18:13 and 18:33 for
+    /// DSM 6.0, made up here): the first candidate leaves one open, so the next one is assessed – never the first fix.
+    /// A candidate hit by an advisory with no fix out, or one that does not move up, gives no number.
+    #[test]
+    fn the_one_update_is_assessed_in_the_devices_place() {
+        use Status::*;
+        use Versions::*;
+        let dsm = |line: &str, s, f: Option<&str>| row("synology/dsm", Scheme::Synology, Line(line.into()), s, f);
+        let p = adv("Synology-SA-99:13", "synology", vec![dsm("6.0", Fixed, Some("6.1.6-15266"))]);
+        let q = adv("Synology-SA-99:33", "synology", vec![dsm("6.0", Fixed, Some("6.0.3-8754-8")), dsm("6.1", Fixed, Some("6.1.7-15284-1"))]);
+        let shard = |advisories: Vec<Advisory>| Shard { schema: 1, advisories };
+        let device = dev("synology/dsm", "6.0.3-8754-7");
+        let s = shard(vec![p.clone(), q.clone()]);
+        assert_eq!(ids(&assess(&s, &device)).len(), 2);
+        assert_eq!(
+            ids(&assess(&s, &dev("synology/dsm", "6.1.6-15266"))),
+            vec![("Synology-SA-99:33".into(), State::Affected)],
+            "the first candidate leaves one open"
+        );
+        assert_eq!(fix_for_all(&s, &device), Some("6.1.7-15284-1"));
+        assert!(assess(&s, &dev("synology/dsm", "6.1.7-15284-1")).findings.is_empty());
+        // the candidate's own line has an advisory with no fix out: no number
+        let r = adv("Synology-SA-99:40", "synology", vec![dsm("6.1", NoFix, None)]);
+        assert_eq!(fix_for_all(&shard(vec![p.clone(), q.clone(), r]), &device), None);
+        // an advisory that cannot read the candidate in its scheme: never counted as clean
+        let mut z = adv("Synology-SA-99:60", "synology", vec![dsm("6.1", Fixed, Some("6.1.7-15284-1"))]);
+        z.rows[0].scheme = Scheme::Qnap;
+        assert!(assess(&shard(vec![z.clone()]), &dev("synology/dsm", "6.1.7-15284-1")).unreadable_version, "the twin's candidate, unread there");
+        assert_eq!(fix_for_all(&shard(vec![p.clone(), q.clone(), z]), &device), None);
+        // a candidate without its build that the next fix cannot be placed against both ways: no number, never a loop
+        let x = adv("Synology-SA-99:50", "synology", vec![dsm("6.0", Fixed, Some("6.1.9"))]);
+        let y = adv("Synology-SA-99:51", "synology", vec![dsm("6.1.9", Fixed, Some("6.1.9-15300"))]);
+        assert_eq!(ids(&assess(&shard(vec![x.clone(), y.clone()]), &dev("synology/dsm", "6.1.9"))), vec![("Synology-SA-99:51".into(), State::Unclear)]);
+        assert_eq!(fix_for_all(&shard(vec![x, y]), &device), None);
+        // each line fixed only on the next one: a chain within FIX_STEPS gives its end, a longer one no number
+        let chain = |n: usize| {
+            shard(
+                (0..n)
+                    .map(|k| adv(&format!("Synology-SA-98:{k:02}"), "synology", vec![dsm(&format!("6.{k}"), Fixed, Some(&format!("6.{}.0-100", k + 1)))]))
+                    .collect(),
+            )
+        };
+        let start = dev("synology/dsm", "6.0.0-100");
+        assert_eq!(fix_for_all(&chain(3), &start), Some("6.3.0-100"));
+        assert_eq!(fix_for_all(&chain(FIX_STEPS), &start).map(str::to_string), Some(format!("6.{FIX_STEPS}.0-100")));
+        assert_eq!(fix_for_all(&chain(FIX_STEPS + 1), &start), None);
+    }
+
+    /// The made-up fixtures (fixtures/names.json, fixtures/advisories.json) as a caller maps a device with them – its maker
+    /// to a vendor, its software string to a product and version, then `assess`: every advisory keeps the publisher's
+    /// rules; a model-bound row counts in `model_rows` whether or not it applied and decides only with the model; a
+    /// version the fix cannot be placed against is Unclear; a maker or software string not in the data is None.
+    #[test]
+    fn the_made_up_fixtures_as_a_caller_maps_them() {
+        let names = crate::names::tests::fixture();
+        let shard: Shard = serde_json::from_str(include_str!("../fixtures/advisories.json")).unwrap();
+        assert_eq!(shard.advisories.iter().map(crate::verify::check_advisory).find(Result::is_err), None);
+        let device = |maker: &str, software: &str, model: Option<&str>| {
+            let vendor = names.vendor(maker)?;
+            let (p, version) = names.software(vendor, software)?;
+            let model = model.and_then(|m| names.model(vendor, m));
+            let a = assess(&shard, &Device { product: &p.product, version: &version, model: model.as_deref(), host: None });
+            Some((a.findings.iter().map(|f| (f.advisory.id.clone(), f.state, f.row.model.is_some())).collect::<Vec<_>>(), a.model_rows))
+        };
+        let srm = "TEST-SA-00:01".to_string();
+        // SRM without its model: the row for any model; the model-bound row counted all the same
+        assert_eq!(device("Synology Inc.", "SRM 1.3.0-9300", None), Some((vec![(srm.clone(), State::Affected, false)], 1)));
+        // with that model: its own row, no fix out
+        assert_eq!(device("Synology Inc.", "SRM 1.3.0-9300", Some("Synology RT0000AC")), Some((vec![(srm, State::NoFix, true)], 1)));
+        assert_eq!(device("synology", "SRM 1.3.1-9346", None), Some((vec![], 1)), "fixed – the model row still counted");
+        assert_eq!(device("Synology", "DSM 7.2.1-69057", None), Some((vec![("TEST-SA-00:02".into(), State::Affected, false)], 0)));
+        // QTS without its build: the fix cannot be placed against it
+        assert_eq!(device("QNAP Systems, Inc.", "QTS 5.2.1", None), Some((vec![("TEST-QSA-00-01".into(), State::Unclear, false)], 0)));
+        // not in the data: never "nothing found"
+        assert_eq!(device("Other Maker", "SRM 1.3.0-9300", None), None);
+        assert_eq!(device("Synology", "Unknown OS 1.0", None), None);
     }
 
     #[test]
