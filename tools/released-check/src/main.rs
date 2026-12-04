@@ -57,13 +57,22 @@ fn check_1_7(site: &Path, now: i64) -> Result<String, String> {
     ))
 }
 
-/// Every file of the set written again by the 1.7 types: the same JSON value, or the file and the first place that is
-/// not. The shards were opened within the reader's own bounds before (`open_all`), so they are decompressed here whole.
+/// Every file of the set opened by the 1.7 reader's own opener of its kind (its rules on every row: dates, makers,
+/// names – the same checks `open_all` makes, here without the keys, so that a test sees them) and written again by the
+/// 1.7 types: the same JSON value, or the file and the first place that is not. The shards were opened within the
+/// reader's own bounds before (`open_all`), so they are decompressed here whole.
 fn same_1_7((envelope, shards): &Files) -> Result<(), String> {
     use released_1_7 as r;
     let e: r::model::Envelope = rewritten("v1/current.json", envelope)?;
-    rewritten::<r::model::Manifest>("the manifest", e.manifest.as_bytes())?;
+    let m: r::model::Manifest = rewritten("the manifest", e.manifest.as_bytes())?;
     for (name, z) in shards {
+        let info = m.shards.iter().find(|s| s.name == *name).ok_or_else(|| format!("the manifest names no shard “{name}”"))?;
+        match name.as_str() {
+            r::eos::EOS => r::verify::open_eos_shard(z, info, m.generated_at).map(|_| ()),
+            r::names::NAMES => r::verify::open_names_shard(z, info).map(|_| ()),
+            n if n.starts_with(r::model::STATUS_PREFIX) => r::verify::open_status_shard(z, info).map(|_| ()),
+            _ => r::verify::open_shard(z, info).map(|_| ()),
+        }?;
         let raw = zstd::decode_all(&z[..]).map_err(|e| format!("the shard “{name}”: {e}"))?;
         let what = format!("the shard “{name}”");
         match name.as_str() {
@@ -138,22 +147,32 @@ mod tests {
     /// A made-up set signed by a key made here: the envelope and its one advisory shard, the shard's JSON as `shard`
     /// gives it (a test changes it before it is packed and signed, as a publisher ahead of the app would).
     fn set(shard: serde_json::Value) -> (Files, String) {
-        let raw = serde_json::to_vec(&shard).unwrap();
-        let z = zstd::encode_all(&raw[..], 3).unwrap();
-        let info = ShardInfo {
-            name: "nas".into(),
-            path: "v1/shards/nas-7.json.zst".into(),
-            size: z.len() as u64,
-            sha256: r::verify::sha256_hex(&z),
-            raw_size: raw.len() as u64,
-            advisories: 1,
-        };
+        set_of(&[("nas", shard, 1)])
+    }
+
+    /// The same with shards of any kind: (name, JSON, the count the manifest names).
+    fn set_of(given: &[(&str, serde_json::Value, u64)]) -> (Files, String) {
+        let mut infos = Vec::new();
+        let mut files = BTreeMap::new();
+        for (name, value, count) in given {
+            let raw = serde_json::to_vec(value).unwrap();
+            let z = zstd::encode_all(&raw[..], 3).unwrap();
+            infos.push(ShardInfo {
+                name: name.to_string(),
+                path: format!("v1/shards/{name}-7.json.zst"),
+                size: z.len() as u64,
+                sha256: r::verify::sha256_hex(&z),
+                raw_size: raw.len() as u64,
+                advisories: *count,
+            });
+            files.insert(name.to_string(), z);
+        }
         let m = Manifest {
             schema: SCHEMA,
             seq: 7,
             generated_at: NOW - 60,
             not_after: NOW + 72 * 3600,
-            shards: vec![info],
+            shards: infos,
             sources: vec![SourceInfo { id: "synology".into(), fetched_at: NOW - 60, ok: true, advisories: 1 }],
             notice: "test".into(),
         };
@@ -162,7 +181,7 @@ mod tests {
         let sig =
             minisign::sign(Some(&kp.pk), &kp.sk, std::io::Cursor::new(text.as_bytes()), Some(&r::verify::trusted_comment(7, text.as_bytes())), None).unwrap();
         let envelope = serde_json::to_vec(&Envelope { manifest: text, minisig: sig.into_string() }).unwrap();
-        ((envelope, BTreeMap::from([("nas".to_string(), z)])), kp.pk.to_base64())
+        ((envelope, files), kp.pk.to_base64())
     }
 
     fn good() -> serde_json::Value {
@@ -204,6 +223,32 @@ mod tests {
         assert!(rewritten::<Shard>("x", shuffled.as_bytes()).is_ok());
         assert_eq!(first_difference(&serde_json::json!({"a": [1, 2]}), &serde_json::json!({"a": [1, 2]}), String::new()), None);
         assert_eq!(first_difference(&serde_json::json!({"a": [1, 2]}), &serde_json::json!({"a": [1, 3]}), String::new()).as_deref(), Some("/a/1"));
+    }
+
+    /// An end-of-support row as the publisher writes it (made up): `extra` is merged into it.
+    fn eos_row(extra: serde_json::Value) -> serde_json::Value {
+        let mut row = serde_json::json!({
+            "maker": "qnap", "models": ["TS-0001"], "source_url": "https://www.qnap.com/en/product/status", "stated_at": "2026-12-04"
+        });
+        row.as_object_mut().unwrap().extend(extra.as_object().unwrap().clone());
+        serde_json::json!({ "schema": SCHEMA, "rows": [row] })
+    }
+
+    /// What the publisher of a newer revision may write and the released reader (45174e3d) does not read – a month as
+    /// the date, a side ended without one – stops the publish by the released reader's own rules; a day passes.
+    #[test]
+    fn what_only_a_newer_reader_reads_stops_the_publish() {
+        let day = eos_row(serde_json::json!({ "security_until": "2022-10-31", "support_until": "2022-10-31" }));
+        let ((env, shards), _) = set_of(&[("nas", good(), 1), ("eos", day, 1)]);
+        assert_eq!(same_1_7(&(env, shards)), Ok(()), "a day: the released reader reads it");
+        let month = eos_row(serde_json::json!({ "security_until": "2022-10", "support_until": "2022-10" }));
+        let ((env, shards), _) = set_of(&[("nas", good(), 1), ("eos", month, 1)]);
+        let err = same_1_7(&(env, shards)).unwrap_err();
+        assert!(err.contains("invalid row 0: date"), "a month: {err}");
+        let ended = eos_row(serde_json::json!({ "security_ended": true }));
+        let ((env, shards), _) = set_of(&[("nas", good(), 1), ("eos", ended, 1)]);
+        let err = same_1_7(&(env, shards)).unwrap_err();
+        assert!(err.contains("security_ended"), "ended without a date: {err}");
     }
 
     /// The app's own calls: a set signed by a key the release does not pin is refused, whatever its files say.
