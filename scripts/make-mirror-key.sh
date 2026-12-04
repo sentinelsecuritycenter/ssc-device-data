@@ -9,14 +9,14 @@
 #   "next", the reserve that stays offline so that the key can change without an app update – back the folder up
 #   encrypted like the other keys;
 # - a random password for each, straight into your keychain (service ssc-device-data-signing, accounts current/next);
-# - the GitHub environment "mirror-sign" of smaramwbc/ssc-device-data, which only the main branch may use, and in it
+# - the GitHub environment "mirror-sign" of sentinelsecuritycenter/ssc-device-data, which only the main branch may use, and in it
 #   the secrets MIRROR_SIGNING_KEY (the current secret key file) and MIRROR_SIGNING_PASSWORD (from the keychain), set
 #   with `gh secret set` from a file and from stdin;
 # - the two PUBLIC keys copied to keys/mirror-current.pub and keys/mirror-next.pub in this checkout, to be committed.
 # It refuses to run while the key folder or a keychain item exists, signs a probe with each new key and checks it.
 # Ends with the two key ids and ✓. bash 3.2.
 set -euo pipefail
-REPO=smaramwbc/ssc-device-data
+REPO=sentinelsecuritycenter/ssc-device-data
 ENVIRONMENT=mirror-sign
 SERVICE=ssc-device-data-signing
 D="$HOME/.ssc-device-data-keys"

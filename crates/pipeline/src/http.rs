@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use std::io::Read;
 use std::time::{Duration, Instant};
 
-pub const USER_AGENT: &str = "ssc-device-data/0.1 (+https://github.com/smaramwbc/ssc-device-data)";
+pub const USER_AGENT: &str = "ssc-device-data/0.1 (+https://github.com/sentinelsecuritycenter/ssc-device-data)";
 /// The pause between two requests to one host.
 pub const PAUSE: Duration = Duration::from_millis(1500);
 /// The largest response read.

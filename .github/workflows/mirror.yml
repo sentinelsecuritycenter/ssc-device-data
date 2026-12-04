@@ -1,5 +1,5 @@
 # The device data mirror (README.md): every 6 hours the vendors' advisories are fetched, their facts kept in data/,
-# and the signed data set published to https://data.serversecuritycenter.com/v1/.
+# and the signed data set published to https://data.sentinelsecuritycenter.com/v1/.
 #
 # Two jobs, so that the job that reads the vendors' pages holds no secret:
 # - fetch: reads the pages (polite: one request per 1.5 s per host), with no secret and read-only repository access;
@@ -33,7 +33,7 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: never
-  HOST: https://data.serversecuritycenter.com
+  HOST: https://data.sentinelsecuritycenter.com
   FIRST: ${{ inputs.first && '--first' || '' }}
 
 jobs:

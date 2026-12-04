@@ -8,7 +8,7 @@
 # Run by the owner in his own terminal. gh asks for each value with hidden input ("Paste your secret"): paste the
 # token's Access Key ID, then its Secret Access Key. Nothing is shown or written anywhere else. bash 3.2.
 set -euo pipefail
-REPO=smaramwbc/ssc-device-data
+REPO=sentinelsecuritycenter/ssc-device-data
 ENVIRONMENT=mirror-sign
 die() { echo "✗ $*" >&2; exit 1; }
 
