@@ -1,0 +1,66 @@
+# The device data's freshness watch (the rules' "Device-data freshness watch", 4 Dec 2026): every 3 hours the LIVE set,
+# fetched as the 1.7 app fetches it, through the publisher's guard (tools/released-check) – a set older than 24 hours
+# or any failure (too old, a part missing, a bad signature, a page instead of the file, a file cut short) writes one
+# line to the open issue; older than 48 hours, a louder one. A list is valid 72 hours: a silent publishing fault would
+# turn every installation's device data to "too old" – this sees it first.
+# Silent until a first list stands: it speaks only once a Mirror run has succeeded (SECURITY, 4 Dec 2026 – no public
+# line before a first list exists).
+# No secret, no environment, no cache; it reads the repository and its own runs and writes issues, nothing else.
+name: Freshness
+
+on:
+  schedule:
+    - cron: "47 */3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: freshness
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    env:
+      CARGO_TERM_COLOR: never
+      HOST: https://data.sentinelsecuritycenter.com
+      # the 1.7 app's user agent (SSC/<its version>)
+      APP_UA: SSC/1.7.0
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      # has a first list been published? until then every later step is skipped and nothing public is written
+      - name: A first list
+        id: first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/first-list.sh >>"$GITHUB_OUTPUT"
+      - if: steps.first.outputs.first_list == 'yes'
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc  # master
+        with:
+          toolchain: 1.89.0
+      - if: steps.first.outputs.first_list == 'yes'
+        run: cargo build --release --locked -q --manifest-path tools/released-check/Cargo.toml
+      - name: The live set, its guard and its age
+        if: steps.first.outputs.first_list == 'yes'
+        run: bash scripts/ci/freshness.sh "$RUNNER_TEMP/live" "$RUNNER_TEMP/line.txt"
+      # only what failed and since when, to one open issue; the write token in this step alone
+      - name: The issue line
+        if: steps.first.outputs.first_list == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          line="$(cat "$RUNNER_TEMP/line.txt")"
+          if [ -z "$line" ]; then echo "fresh, and the guard reads it"; exit 0; fi
+          title="Device data freshness"
+          n="$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number,title -q ".[] | select(.title == \"$title\") | .number" | head -n 1)"
+          if [ -n "$n" ]; then gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$line"; else gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "$line"; fi
+          echo "::error::$line"
+          exit 1
