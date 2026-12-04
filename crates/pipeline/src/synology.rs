@@ -180,7 +180,7 @@ pub struct Target {
 }
 
 /// Synology's systems as its advisories name them, most specific name first.
-const SYSTEMS: &[(&str, &str)] = &[
+pub(crate) const SYSTEMS: &[(&str, &str)] = &[
     ("DSM UC", "synology/dsm-uc"),
     ("DSMUC", "synology/dsm-uc"),
     ("DSM Enterprise", "synology/dsm-enterprise"),

@@ -157,7 +157,7 @@ pub fn parse(html: &str, item: &Item) -> Result<Option<Parsed>, String> {
 }
 
 /// QNAP's systems, most specific name first.
-const SYSTEMS: &[(&str, &str)] = &[
+pub(crate) const SYSTEMS: &[(&str, &str)] = &[
     ("QuTS hero", "qnap/quts-hero"),
     ("QuTScloud", "qnap/qutscloud"),
     ("QuTS cloud", "qnap/qutscloud"),

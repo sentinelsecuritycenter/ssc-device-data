@@ -1,6 +1,7 @@
 //! Building the data set from `data/`, and sealing it once signed:
 //!
-//! 1. [`build`]: the shards (zstd) and the manifest, checked by the same rules every reader applies.
+//! 1. [`build`]: the shards (zstd) and the manifest, checked by the same rules every reader applies: the advisories
+//!    (`nas`), their names ([`crate::names`]: what a device's facts map to them with), and the Ubuntu status tables.
 //! 2. CI signs `manifest.json` with minisign; its trusted comment is [`ssc_device_data::verify::trusted_comment`].
 //! 3. [`seal`]: the signature checked with the pinned keys, then the site tree that is uploaded:
 //!    `v1/current.json`, `v1/manifests/<seq>.json` with its `.minisig`, and `v1/shards/<name>-<seq>.json.zst`.
@@ -8,8 +9,10 @@
 //! The Ubuntu status tables go in only with their licence notices: `data/ubuntu-status/NOTICE` beside the tables, and
 //! `data/ubuntu-status/MANIFEST_NOTICE`, which is then the manifest's whole notice, as written.
 
-use crate::{store, ubuntu};
+use crate::{names, store, ubuntu};
+use ssc_device_data::eos::EOS;
 use ssc_device_data::model::{Advisory, Envelope, Manifest, Shard, ShardInfo, SourceInfo, CURRENT, SCHEMA, STATUS_PREFIX};
+use ssc_device_data::names::NAMES;
 use ssc_device_data::verify;
 use std::path::Path;
 
@@ -79,8 +82,19 @@ fn shrink_guard(name: &str, count: usize, previous: Option<&Manifest>) -> Result
     Ok(())
 }
 
+/// A shard file as its kind's reader opens it (`reader::open_all`'s choice by name): the names and eos shards by their
+/// own openers, the advisory and status shards as the crate's `check_shard_file` opens them. `generated_at`: the
+/// manifest's, against which the eos rows' dates are read.
+fn check_file(z: &[u8], info: &ShardInfo, generated_at: i64) -> Result<(), String> {
+    match info.name.as_str() {
+        NAMES => verify::open_names_shard(z, info).map(|_| ()),
+        EOS => verify::open_eos_shard(z, info, generated_at).map(|_| ()),
+        _ => verify::check_shard_file(z, info),
+    }
+}
+
 /// A shard file: compressed, named and checked as its readers check it.
-fn shard_file(name: &str, seq: u64, raw: &[u8], count: usize) -> Result<(ShardInfo, Vec<u8>), String> {
+fn shard_file(name: &str, seq: u64, raw: &[u8], count: usize, generated_at: i64) -> Result<(ShardInfo, Vec<u8>), String> {
     let z = zstd::encode_all(raw, 19).map_err(|e| format!("{name}: {e}"))?;
     let info = ShardInfo {
         name: name.into(),
@@ -90,11 +104,12 @@ fn shard_file(name: &str, seq: u64, raw: &[u8], count: usize) -> Result<(ShardIn
         raw_size: raw.len() as u64,
         advisories: count as u64,
     };
-    verify::check_shard_file(&z, &info)?;
+    check_file(&z, &info, generated_at)?;
     Ok((info, z))
 }
 
-/// The shard and the unsigned manifest in `out/`: `out/manifest.json`, `out/v1/shards/nas-<seq>.json.zst`.
+/// The shards and the unsigned manifest in `out/`: `out/manifest.json`, `out/v1/shards/nas-<seq>.json.zst`,
+/// `out/v1/shards/names-<seq>.json.zst` and one `ubuntu-status-<release>-<seq>.json.zst` per table.
 pub fn build(data: &Path, sources: Vec<SourceInfo>, previous: Option<&Manifest>, now: i64, out: &Path) -> Result<Built, String> {
     let advisories = advisories(data)?;
     if advisories.is_empty() {
@@ -111,9 +126,14 @@ pub fn build(data: &Path, sources: Vec<SourceInfo>, previous: Option<&Manifest>,
         _ => now as u64,
     };
     let count = advisories.len();
+    // the names of the same set: built from its advisories, before they go into the shard
+    let names = names::build(&advisories)?;
+    shrink_guard(NAMES, names.products.len(), previous)?;
     let raw = serde_json::to_vec(&Shard { schema: SCHEMA, advisories }).map_err(|e| format!("shard: {e}"))?;
     // the readers' own checks, before anything is signed
-    let mut files = vec![shard_file("nas", seq, &raw, count)?];
+    let mut files = vec![shard_file("nas", seq, &raw, count, now)?];
+    let raw = serde_json::to_vec(&names).map_err(|e| format!("{NAMES}: {e}"))?;
+    files.push(shard_file(NAMES, seq, &raw, names.products.len(), now)?);
     let mut notice = NOTICE.to_string();
     let mut sources = sources;
     let ubuntu_left_out = match ubuntu_notice(data)? {
@@ -128,7 +148,7 @@ pub fn build(data: &Path, sources: Vec<SourceInfo>, previous: Option<&Manifest>,
                 let name = format!("{STATUS_PREFIX}{release}");
                 shrink_guard(&name, shard.rows.len(), previous)?;
                 let raw = serde_json::to_vec(&shard).map_err(|e| format!("{name}: {e}"))?;
-                files.push(shard_file(&name, seq, &raw, shard.rows.len())?);
+                files.push(shard_file(&name, seq, &raw, shard.rows.len(), now)?);
             }
             notice = text;
             None
@@ -164,7 +184,7 @@ pub fn seal(out: &Path, keys: &[&str], previous: Option<&Manifest>, now: i64) ->
     let site = out.join("site");
     for s in &m.shards {
         let z = read(&out.join(&s.path))?;
-        verify::check_shard_file(&z, s)?;
+        check_file(&z, s, m.generated_at)?;
         write(&site.join(&s.path), &z)?;
     }
     write(&site.join(format!("v1/manifests/{}.json", m.seq)), text.as_bytes())?;
@@ -252,6 +272,78 @@ mod tests {
         std::fs::remove_dir_all(&d).unwrap();
     }
 
+    /// The C4 cross-check: a set built and sealed here, opened as the app opens it – the envelope with the signing key,
+    /// then every shard the manifest names by its kind's opener (`reader::open_all`'s choice by name; `open_all` itself
+    /// trusts only the pinned keys, never a test's) – and a device's facts taken through the BUILT names shard to the
+    /// BUILT advisories, as the app's assessment does.
+    #[test]
+    fn the_built_set_as_the_app_reads_it() {
+        let d = std::env::temp_dir().join(format!("ssc-device-data-publish-app-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        let (data, out) = (d.join("data"), d.join("out"));
+        for n in 1..=3 {
+            store::save(&data, &stored(n)).unwrap();
+        }
+        let mut dsm = stored(4);
+        dsm.advisory = Advisory {
+            id: "Synology-SA-99:01".into(),
+            vendor: "synology".into(),
+            url: "https://www.synology.com/en-global/security/advisory/Synology_SA_99_01".into(),
+            ..dsm.advisory
+        };
+        dsm.advisory.rows[0] = Row {
+            product: "synology/dsm".into(),
+            scheme: Scheme::Synology,
+            versions: Versions::Line("7.2".into()),
+            fixed: Some("7.2.2-72806".into()),
+            ..dsm.advisory.rows[0].clone()
+        };
+        store::save(&data, &dsm).unwrap();
+        let sources = vec![
+            SourceInfo { id: "qnap".into(), fetched_at: NOW, ok: true, advisories: 3 },
+            SourceInfo { id: "synology".into(), fetched_at: NOW, ok: true, advisories: 1 },
+        ];
+        build(&data, sources, None, NOW, &out).unwrap();
+        let kp = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
+        let pk = kp.pk.to_base64();
+        sign(&out, &kp);
+        seal(&out, &[&pk], None, NOW).unwrap();
+        let site = out.join("site");
+        let m = verify::open(&std::fs::read(site.join(CURRENT)).unwrap(), &[&pk], 0, NOW + 60).unwrap().manifest;
+        assert_eq!(m.shards.iter().map(|s| (s.name.as_str(), s.advisories)).collect::<Vec<_>>(), [("nas", 4), (NAMES, 2)]);
+        let file = |name: &str| {
+            let info = m.shards.iter().find(|s| s.name == name).unwrap();
+            (std::fs::read(site.join(&info.path)).unwrap(), info.clone())
+        };
+        let (z, info) = file("nas");
+        let nas = verify::open_shard(&z, &info).unwrap();
+        let (z, info) = file(NAMES);
+        let names = verify::open_names_shard(&z, &info).unwrap();
+        assert_eq!(names.products.iter().map(|p| p.product.as_str()).collect::<Vec<_>>(), ["qnap/qts", "synology/dsm"]);
+        // the app's path: maker → vendor, software string → product and version, model, then the assessment
+        let assess = |maker: &str, software: &str, model: Option<&str>| {
+            let vendor = names.vendor(maker)?;
+            let (p, version) = names.software(vendor, software)?;
+            let model = model.and_then(|m| names.model(vendor, m));
+            let dev = ssc_device_data::matching::Device { product: &p.product, version: &version, model: model.as_deref(), host: None };
+            Some(ssc_device_data::matching::assess(&nas, &dev).findings.iter().map(|f| f.advisory.id.clone()).collect::<Vec<_>>())
+        };
+        assert_eq!(
+            assess("QNAP Systems, Inc.", "QTS 5.2.0.2800 build 20240101", Some("QNAP TS-464")),
+            Some(vec!["QSA-99-01".into(), "QSA-99-02".into(), "QSA-99-03".into()])
+        );
+        assert_eq!(assess("QNAP Systems, Inc.", "QTS 5.2.1.2930 build 20240902", None), Some(vec![]), "fixed");
+        assert_eq!(assess("Synology Inc.", "DSM 7.2.1-69057", Some("Synology DS918+")), Some(vec!["Synology-SA-99:01".into()]));
+        assert_eq!(assess("Synology Inc.", "SRM 1.3.1-9346", None), None, "a system the set has no row for is not known");
+        assert_eq!(assess("Other Maker", "DSM 7.2.1-69057", None), None);
+        // a names file that is not what the manifest names is refused, as a reader refuses it
+        let (mut z, info) = file(NAMES);
+        let mid = z.len() / 2;
+        z[mid] ^= 1;
+        assert!(verify::open_names_shard(&z, &info).is_err());
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+
     fn noble_table(cves: usize) -> ubuntu::TableFile {
         use ssc_device_data::model::UbuntuStatus;
         let mut by_status = std::collections::BTreeMap::new();
@@ -277,9 +369,9 @@ mod tests {
             SourceInfo { id: "qnap".into(), fetched_at: NOW, ok: true, advisories: 1 },
             SourceInfo { id: "ubuntu".into(), fetched_at: NOW, ok: true, advisories: 10 },
         ];
-        // no notice: the NAS shard alone, and the source is not named
+        // no notice: the NAS shard and its names alone, and the source is not named
         let b = build(&data, sources.clone(), None, NOW, &out).unwrap();
-        assert_eq!(b.manifest.shards.len(), 1);
+        assert_eq!(b.manifest.shards.iter().map(|s| s.name.as_str()).collect::<Vec<_>>(), ["nas", NAMES]);
         assert!(b.ubuntu_left_out.is_some());
         assert!(b.manifest.sources.iter().all(|s| s.id != "ubuntu"));
         assert_eq!(b.manifest.notice, NOTICE);
@@ -290,7 +382,7 @@ mod tests {
         std::fs::write(data.join(UBUNTU_MANIFEST_NOTICE), "Facts from a test source,\n  and a test adaptation.\n").unwrap();
         let b = build(&data, sources.clone(), None, NOW, &out).unwrap();
         assert_eq!(b.ubuntu_left_out, None);
-        let s = &b.manifest.shards[1];
+        let s = &b.manifest.shards[2];
         assert_eq!(
             (s.name.as_str(), s.path.as_str(), s.advisories),
             ("ubuntu-status-noble", format!("v1/shards/ubuntu-status-noble-{NOW}.json.zst").as_str(), 10)
@@ -299,8 +391,8 @@ mod tests {
         let kp = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
         sign(&out, &kp);
         let m = seal(&out, &[&kp.pk.to_base64()], None, NOW).unwrap();
-        let z = std::fs::read(out.join("site").join(&m.shards[1].path)).unwrap();
-        let shard = verify::open_status_shard(&z, &m.shards[1]).unwrap();
+        let z = std::fs::read(out.join("site").join(&m.shards[2].path)).unwrap();
+        let shard = verify::open_status_shard(&z, &m.shards[2]).unwrap();
         assert_eq!((shard.release.as_str(), shard.rows.len(), shard.rows[0].cve.as_str()), ("noble", 10, "CVE-2099-1000"));
         // a release's table may not shrink unseen
         std::fs::write(ubuntu::dir(&data).join("noble.json"), serde_json::to_vec(&noble_table(5)).unwrap()).unwrap();

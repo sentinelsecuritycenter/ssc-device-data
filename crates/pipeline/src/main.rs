@@ -17,6 +17,7 @@
 
 mod fetch;
 mod http;
+mod names;
 mod publish;
 mod qnap;
 mod store;
