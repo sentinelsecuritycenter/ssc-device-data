@@ -62,8 +62,12 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: facts
+          # the facts the pages gave – never data/eos, the hand-kept tables, which the publish job takes from its own
+          # checkout (take-facts.sh refuses them in the hand-over)
           path: |
-            data/
+            data/synology/
+            data/qnap/
+            data/ubuntu-status/
             reports/
             out/sources.json
           retention-days: 7
