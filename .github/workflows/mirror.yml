@@ -142,15 +142,28 @@ jobs:
           git pull -q --rebase origin main
           git push -q origin HEAD:main
 
+  # a public line only once a first list stands (SECURITY, 4 Dec 2026): before the first green run, a failed run is
+  # seen in the run's own page, never in an issue
   alarm:
     needs: [fetch, publish]
     if: failure()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
+      contents: read
+      actions: read
       issues: write
     steps:
-      - env:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - name: A first list
+        id: first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/first-list.sh >>"$GITHUB_OUTPUT"
+      - if: steps.first.outputs.first_list == 'yes'
+        env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
