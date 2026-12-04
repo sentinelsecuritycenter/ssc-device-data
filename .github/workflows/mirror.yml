@@ -105,6 +105,13 @@ jobs:
         run: bash scripts/ci/sign.sh
       - name: Seal
         run: target/release/mirror seal $FIRST
+      # SECURITY, 4 Dec 2026: the set as each RELEASED app reads it – that app's pinned reader and keys, every file
+      # written again by its types and compared – before anything is uploaded; a set one of them would not read as
+      # written stops here, and nothing is published (tools/released-check)
+      - name: Check with the released apps' readers
+        run: |
+          cargo build --release --locked -q --manifest-path tools/released-check/Cargo.toml
+          tools/released-check/target/release/ssc-released-check out/site
       - name: Upload
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}

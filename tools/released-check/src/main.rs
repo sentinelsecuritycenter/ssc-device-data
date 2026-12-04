@@ -1,0 +1,221 @@
+//! The publisher's guard (SECURITY, 4 Dec 2026): before anything is uploaded, the built set in `out/site/` is opened by
+//! the reader each RELEASED app pins – with that app's own calls (`reader::shard_paths`, `reader::open_all`) and its
+//! pinned keys – and every file is written again with that revision's types and compared as JSON values: a field the
+//! released app would not know, refused or silently passed over, stops the publish as surely as a file it refuses.
+//! Exit 0: every released reader reads the set as it is; 1: one does not – nothing may be uploaded; 2: usage.
+//!
+//!   ssc-released-check <out/site>
+
+use std::collections::BTreeMap;
+use std::path::Path;
+use std::process::ExitCode;
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().collect();
+    let [_, site] = args.as_slice() else {
+        eprintln!("usage: ssc-released-check <out/site>");
+        return ExitCode::from(2);
+    };
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0);
+    match check_1_7(Path::new(site), now) {
+        Ok(said) => {
+            println!("the released 1.7 reader reads this set as it is: {said}");
+            ExitCode::SUCCESS
+        }
+        Err(e) => {
+            eprintln!("::error::the released 1.7 reader does not read this set as it is – not published: {e}");
+            ExitCode::from(1)
+        }
+    }
+}
+
+fn read(p: &Path) -> Result<Vec<u8>, String> {
+    std::fs::read(p).map_err(|e| format!("{}: {e}", p.display()))
+}
+
+/// The set's files as the manifest names them: the envelope (`v1/current.json`) and each shard by name.
+type Files = (Vec<u8>, BTreeMap<String, Vec<u8>>);
+
+/// The 1.7 app's reader on the set in `site`: its own calls with its pinned keys, then every file written again by its
+/// types.
+fn check_1_7(site: &Path, now: i64) -> Result<String, String> {
+    use released_1_7 as r;
+    let envelope = read(&site.join(r::model::CURRENT))?;
+    let mut shards = BTreeMap::new();
+    for s in r::reader::shard_paths(&envelope, 0, now)? {
+        shards.insert(s.name.clone(), read(&site.join(&s.path))?);
+    }
+    let set = r::reader::open_all(&envelope, &shards, 0, now)?;
+    same_1_7(&(envelope, shards))?;
+    Ok(format!(
+        "seq {}, {} advisory shard(s), {} status shard(s), names {}, eos {}",
+        set.seq,
+        set.advisories.len(),
+        set.status.len(),
+        if set.names.is_some() { "yes" } else { "no" },
+        if set.eos.is_some() { "yes" } else { "no" }
+    ))
+}
+
+/// Every file of the set written again by the 1.7 types: the same JSON value, or the file and the first place that is
+/// not. The shards were opened within the reader's own bounds before (`open_all`), so they are decompressed here whole.
+fn same_1_7((envelope, shards): &Files) -> Result<(), String> {
+    use released_1_7 as r;
+    let e: r::model::Envelope = rewritten("v1/current.json", envelope)?;
+    rewritten::<r::model::Manifest>("the manifest", e.manifest.as_bytes())?;
+    for (name, z) in shards {
+        let raw = zstd::decode_all(&z[..]).map_err(|e| format!("the shard “{name}”: {e}"))?;
+        let what = format!("the shard “{name}”");
+        match name.as_str() {
+            r::eos::EOS => rewritten::<r::eos::EosShard>(&what, &raw).map(|_| ())?,
+            r::names::NAMES => rewritten::<r::names::NamesShard>(&what, &raw).map(|_| ())?,
+            n if n.starts_with(r::model::STATUS_PREFIX) => rewritten::<r::model::StatusShard>(&what, &raw).map(|_| ())?,
+            _ => rewritten::<r::model::Shard>(&what, &raw).map(|_| ())?,
+        }
+    }
+    Ok(())
+}
+
+/// `bytes` read by `T` and written again: equal as JSON values (never as bytes – spacing and key order are no
+/// difference), or where they first differ.
+fn rewritten<T: serde::de::DeserializeOwned + serde::Serialize>(what: &str, bytes: &[u8]) -> Result<T, String> {
+    let original: serde_json::Value = serde_json::from_slice(bytes).map_err(|e| format!("{what}: {e}"))?;
+    let typed: T = serde_json::from_value(original.clone()).map_err(|e| format!("{what}: {e}"))?;
+    let again = serde_json::to_value(&typed).map_err(|e| format!("{what}: {e}"))?;
+    match first_difference(&original, &again, String::new()) {
+        None => Ok(typed),
+        Some(at) => Err(format!("{what} holds what the released reader does not read as written, at “{at}”")),
+    }
+}
+
+/// The JSON pointer of the first place `a` and `b` differ; None when they are equal.
+fn first_difference(a: &serde_json::Value, b: &serde_json::Value, at: String) -> Option<String> {
+    use serde_json::Value::{Array, Object};
+    match (a, b) {
+        (Object(x), Object(y)) => {
+            let keys: std::collections::BTreeSet<&String> = x.keys().chain(y.keys()).collect();
+            keys.into_iter().find_map(|k| match (x.get(k), y.get(k)) {
+                (Some(p), Some(q)) => first_difference(p, q, format!("{at}/{k}")),
+                _ => Some(format!("{at}/{k}")),
+            })
+        }
+        (Array(x), Array(y)) if x.len() == y.len() => x.iter().zip(y).enumerate().find_map(|(i, (p, q))| first_difference(p, q, format!("{at}/{i}"))),
+        _ if a == b => None,
+        _ => Some(if at.is_empty() { "/".into() } else { at }),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use r::model::{Advisory, Envelope, Manifest, Row, Severity, Shard, ShardInfo, SourceInfo, Status, Versions, CURRENT, SCHEMA};
+    use released_1_7 as r;
+
+    const NOW: i64 = 1_796_385_600;
+
+    fn advisory() -> Advisory {
+        Advisory {
+            id: "Synology-SA-99:01".into(),
+            vendor: "synology".into(),
+            url: "https://www.synology.com/en-global/security/advisory/Synology_SA_99_01".into(),
+            published: "2026-10-20".into(),
+            updated: "2026-11-02".into(),
+            severity: Severity::Critical,
+            cves: vec!["CVE-2026-0001".into()],
+            rows: vec![Row {
+                product: "synology/dsm".into(),
+                scheme: r::version::Scheme::Synology,
+                versions: Versions::Line("7.2".into()),
+                status: Status::Fixed,
+                fixed: Some("7.2.2-72806".into()),
+                severity: None,
+                model: None,
+                host: None,
+            }],
+        }
+    }
+
+    /// A made-up set signed by a key made here: the envelope and its one advisory shard, the shard's JSON as `shard`
+    /// gives it (a test changes it before it is packed and signed, as a publisher ahead of the app would).
+    fn set(shard: serde_json::Value) -> (Files, String) {
+        let raw = serde_json::to_vec(&shard).unwrap();
+        let z = zstd::encode_all(&raw[..], 3).unwrap();
+        let info = ShardInfo {
+            name: "nas".into(),
+            path: "v1/shards/nas-7.json.zst".into(),
+            size: z.len() as u64,
+            sha256: r::verify::sha256_hex(&z),
+            raw_size: raw.len() as u64,
+            advisories: 1,
+        };
+        let m = Manifest {
+            schema: SCHEMA,
+            seq: 7,
+            generated_at: NOW - 60,
+            not_after: NOW + 72 * 3600,
+            shards: vec![info],
+            sources: vec![SourceInfo { id: "synology".into(), fetched_at: NOW - 60, ok: true, advisories: 1 }],
+            notice: "test".into(),
+        };
+        let text = serde_json::to_string(&m).unwrap();
+        let kp = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
+        let sig =
+            minisign::sign(Some(&kp.pk), &kp.sk, std::io::Cursor::new(text.as_bytes()), Some(&r::verify::trusted_comment(7, text.as_bytes())), None).unwrap();
+        let envelope = serde_json::to_vec(&Envelope { manifest: text, minisig: sig.into_string() }).unwrap();
+        ((envelope, BTreeMap::from([("nas".to_string(), z)])), kp.pk.to_base64())
+    }
+
+    fn good() -> serde_json::Value {
+        serde_json::to_value(Shard { schema: SCHEMA, advisories: vec![advisory()] }).unwrap()
+    }
+
+    /// The set as published today: the released reader opens it with the signing key, and every file reads as written.
+    #[test]
+    fn a_set_the_released_reader_reads_as_written_passes() {
+        let ((env, shards), pk) = set(good());
+        let o = r::verify::open(&env, &[&pk], 0, NOW).unwrap();
+        assert_eq!(r::verify::open_shard(&shards["nas"], &o.manifest.shards[0]).map(|s| s.advisories.len()), Ok(1));
+        assert_eq!(same_1_7(&(env, shards)), Ok(()));
+    }
+
+    /// The proof that the guard does not rest on the reader's strictness (SECURITY): a field in an advisory ROW – a
+    /// struct the reader at 45174e3d reads without a word, passing the field over – is a difference here, and stops.
+    #[test]
+    fn a_field_the_released_reader_would_pass_over_stops_the_publish() {
+        let mut v = good();
+        v["advisories"][0]["rows"][0]["only_on_hardware"] = serde_json::json!("rev B");
+        let ((env, shards), pk) = set(v);
+        let o = r::verify::open(&env, &[&pk], 0, NOW).unwrap();
+        let read = r::verify::open_shard(&shards["nas"], &o.manifest.shards[0]);
+        let err = same_1_7(&(env, shards)).unwrap_err();
+        assert!(err.contains("/advisories/0/rows/0/only_on_hardware"), "{err}");
+        // what the reader itself does with it, printed beside: at 45174e3d it opens (the field passed over)
+        println!("the released reader alone on that shard: {:?}", read.map(|s| s.advisories.len()));
+    }
+
+    /// Spacing and key order are no difference: the same values written otherwise pass.
+    #[test]
+    fn spacing_and_key_order_are_no_difference() {
+        let text = serde_json::to_string_pretty(&good()).unwrap();
+        let reordered: serde_json::Value = serde_json::from_str(&text).unwrap();
+        let mut keys: Vec<(String, serde_json::Value)> = reordered.as_object().unwrap().clone().into_iter().collect();
+        keys.reverse();
+        let shuffled = format!("{{\n  {}\n}}", keys.iter().map(|(k, v)| format!("\"{k}\" :  {v}")).collect::<Vec<_>>().join(" ,\n "));
+        assert!(rewritten::<Shard>("x", shuffled.as_bytes()).is_ok());
+        assert_eq!(first_difference(&serde_json::json!({"a": [1, 2]}), &serde_json::json!({"a": [1, 2]}), String::new()), None);
+        assert_eq!(first_difference(&serde_json::json!({"a": [1, 2]}), &serde_json::json!({"a": [1, 3]}), String::new()).as_deref(), Some("/a/1"));
+    }
+
+    /// The app's own calls: a set signed by a key the release does not pin is refused, whatever its files say.
+    #[test]
+    fn a_set_signed_by_an_unpinned_key_is_refused() {
+        let ((env, shards), _) = set(good());
+        let d = std::env::temp_dir().join(format!("ssc-released-check-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("v1/shards")).unwrap();
+        std::fs::write(d.join(CURRENT), &env).unwrap();
+        std::fs::write(d.join("v1/shards/nas-7.json.zst"), &shards["nas"]).unwrap();
+        assert!(check_1_7(&d, NOW).is_err());
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+}

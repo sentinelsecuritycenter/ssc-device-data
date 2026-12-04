@@ -39,4 +39,8 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
+      # the publisher's guard: its own workspace, the readers released apps pin (tools/released-check)
+      - run: cargo fmt --check --manifest-path tools/released-check/Cargo.toml
+      - run: cargo clippy --all-targets --locked --manifest-path tools/released-check/Cargo.toml -- -D warnings
+      - run: cargo test --locked --manifest-path tools/released-check/Cargo.toml
       - run: shellcheck scripts/*.sh scripts/ci/*.sh

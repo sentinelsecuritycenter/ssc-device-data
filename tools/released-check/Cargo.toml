@@ -1,0 +1,20 @@
+[package]
+name = "ssc-released-check"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The publisher's guard: a built set opened, and written again, by the readers released apps pin"
+
+# Not part of the repository's workspace: the reader here is the one a released app pins, never this tree's crates/data.
+[workspace]
+
+[dependencies]
+# The 1.7 app's pin (the app's src-tauri/Cargo.toml): the same repository and the same revision, changed together. A
+# released app that reads another revision gets a line of its own here and a check of its own in src/main.rs.
+released_1_7 = { package = "ssc-device-data", git = "https://github.com/smaramwbc/ssc-device-data", rev = "45174e3d71a2922125095395ad167abba2c71e20" }
+serde = "1"
+serde_json = "1"
+zstd = { version = "0.13", default-features = false }
+
+[dev-dependencies]
+minisign = "0.10"
