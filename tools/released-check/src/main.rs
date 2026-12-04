@@ -36,16 +36,63 @@ fn read(p: &Path) -> Result<Vec<u8>, String> {
 /// The set's files as the manifest names them: the envelope (`v1/current.json`) and each shard by name.
 type Files = (Vec<u8>, BTreeMap<String, Vec<u8>>);
 
-/// The 1.7 app's reader on the set in `site`: its own calls with its pinned keys, then every file written again by its
-/// types.
+/// The 1.7 app's own door to the set – copied from the app (src-tauri/src/discovery/local/devdata/open.rs, DI5 carrier A,
+/// at a67cba84355effb8e9ac664f62b43f2e1fb1b015), not shared: the app is no dependency of this tool. Change these with the
+/// app's file, never alone.
+mod app_1_7 {
+    /// the shards 1.7 reads – exactly these must be listed, and it fetches no other
+    pub const SHARDS: &[&str] = &["nas", "names", "eos"];
+    /// a shard's compressed size at most (`SHARD_MAX`)
+    pub const SHARD_MAX: u64 = 8 << 20;
+    /// the decompressed sizes at most: a shard, and the shards it reads together (`BOUNDS`)
+    pub const SHARD_RAW_MAX: u64 = 32 << 20;
+    pub const SUM_RAW_MAX: u64 = 64 << 20;
+    /// a sequence more than this past now is refused (`AHEAD_MAX`)
+    pub const AHEAD_MAX: i64 = 24 * 3600;
+}
+
+/// The app's door on what the signed manifest lists (`paths` in the app): the sequence not past the ceiling, each shard
+/// of SHARDS listed and within the app's sizes, the three within its sum – the refs to fetch, or the app's refusal.
+fn door_1_7(seq: u64, listed: &[released_1_7::reader::ShardRef], now: i64) -> Result<Vec<released_1_7::reader::ShardRef>, String> {
+    use app_1_7::*;
+    if i64::try_from(seq).map_or(true, |s| s > now.saturating_add(AHEAD_MAX)) {
+        return Err("the device data manifest's sequence lies too far ahead".into());
+    }
+    let mut out = Vec::with_capacity(SHARDS.len());
+    for name in SHARDS {
+        let Some(s) = listed.iter().find(|s| s.name == *name) else {
+            return Err(format!("the device data manifest lists no shard “{name}”"));
+        };
+        if s.size > SHARD_MAX || s.raw_size > SHARD_RAW_MAX {
+            return Err(format!("the device data shard “{name}” is too large"));
+        }
+        out.push(s.clone());
+    }
+    if out.iter().fold(0u64, |t, s| t.saturating_add(s.raw_size)) > SUM_RAW_MAX {
+        return Err("the device data set is too large".into());
+    }
+    Ok(out)
+}
+
+/// The 1.7 app's reader on the set in `site`: its own door and calls with its pinned keys – the manifest, the shards it
+/// reads within its sizes, ONE `open_all_within` with its bounds, the ceiling again –, then every file the manifest
+/// lists, read by the released reader's opener of its kind and written again by its types.
 fn check_1_7(site: &Path, now: i64) -> Result<String, String> {
     use released_1_7 as r;
     let envelope = read(&site.join(r::model::CURRENT))?;
+    let manifest = r::reader::manifest(&envelope, 0, now)?;
+    let listed = r::reader::shard_paths(&envelope, 0, now)?;
+    let mut files = BTreeMap::new();
+    for s in door_1_7(manifest.seq, &listed, now)? {
+        files.insert(s.name.clone(), read(&site.join(&s.path))?);
+    }
+    let bounds = r::reader::Bounds { shard_raw_max: app_1_7::SHARD_RAW_MAX, sum_raw_max: app_1_7::SUM_RAW_MAX };
+    let set = r::reader::open_all_within(&envelope, &files, 0, now, bounds)?;
+    door_1_7(set.seq, &listed, now)?;
     let mut shards = BTreeMap::new();
-    for s in r::reader::shard_paths(&envelope, 0, now)? {
+    for s in &listed {
         shards.insert(s.name.clone(), read(&site.join(&s.path))?);
     }
-    let set = r::reader::open_all(&envelope, &shards, 0, now)?;
     same_1_7(&(envelope, shards))?;
     Ok(format!(
         "seq {}, {} advisory shard(s), {} status shard(s), names {}, eos {}",
@@ -249,6 +296,36 @@ mod tests {
         let ((env, shards), _) = set_of(&[("nas", good(), 1), ("eos", ended, 1)]);
         let err = same_1_7(&(env, shards)).unwrap_err();
         assert!(err.contains("security_ended"), "ended without a date: {err}");
+    }
+
+    fn listed(name: &str, size: u64, raw_size: u64) -> r::reader::ShardRef {
+        r::reader::ShardRef { name: name.into(), path: format!("v1/shards/{name}-7.json.zst"), size, raw_size }
+    }
+
+    /// The 1.7 app's door (its open.rs): a set it would refuse is refused here, before anything else – a set without
+    /// one of its three shards, a shard over its sizes, the three over its sum, a sequence more than a day ahead.
+    #[test]
+    fn the_apps_own_door_refuses_what_every_1_7_app_refuses() {
+        let three = || vec![listed("nas", 1000, 4000), listed("names", 100, 400), listed("eos", 100, 400), listed("ubuntu-status-noble", 9 << 20, 40 << 20)];
+        let seq = NOW as u64;
+        assert_eq!(
+            door_1_7(seq, &three(), NOW).map(|r| r.into_iter().map(|s| s.name).collect::<Vec<_>>()),
+            Ok(vec!["nas".into(), "names".into(), "eos".into()]),
+            "only the three it reads, whatever else is listed"
+        );
+        let without_names: Vec<_> = three().into_iter().filter(|s| s.name != "names").collect();
+        assert_eq!(door_1_7(seq, &without_names, NOW), Err("the device data manifest lists no shard “names”".into()));
+        let mut big = three();
+        big[0].size = (8 << 20) + 1;
+        assert_eq!(door_1_7(seq, &big, NOW), Err("the device data shard “nas” is too large".into()), "over 8 MiB compressed");
+        let mut raw = three();
+        raw[2].raw_size = (32 << 20) + 1;
+        assert_eq!(door_1_7(seq, &raw, NOW), Err("the device data shard “eos” is too large".into()), "over 32 MiB raw");
+        let mut sum = three();
+        (sum[0].raw_size, sum[1].raw_size, sum[2].raw_size) = (30 << 20, 30 << 20, 5 << 20);
+        assert_eq!(door_1_7(seq, &sum, NOW), Err("the device data set is too large".into()), "over 64 MiB together");
+        assert_eq!(door_1_7(seq + 24 * 3600, &three(), NOW).map(|r| r.len()), Ok(3), "a day ahead: still in");
+        assert_eq!(door_1_7(seq + 2 * 24 * 3600, &three(), NOW), Err("the device data manifest's sequence lies too far ahead".into()), "two days ahead");
     }
 
     /// The app's own calls: a set signed by a key the release does not pin is refused, whatever its files say.
