@@ -53,6 +53,9 @@ pub struct Built {
     pub manifest: Manifest,
     /// why the Ubuntu tables were left out, if they were
     pub ubuntu_left_out: Option<String>,
+    /// the eos shard's months and ended rows for the released reader: "published", or what was left out; None without
+    /// tables
+    pub eos_months_and_ended: Option<String>,
 }
 
 /// A notice file's one paragraph; None where there is no file.
@@ -136,8 +139,10 @@ pub fn build(data: &Path, sources: Vec<SourceInfo>, previous: Option<&Manifest>,
     let mut files = vec![shard_file("nas", seq, &raw, count, now)?];
     let raw = serde_json::to_vec(&names).map_err(|e| format!("{NAMES}: {e}"))?;
     files.push(shard_file(NAMES, seq, &raw, names.products.len(), now)?);
+    let mut eos_months_and_ended = None;
     match eos::load(data)? {
-        Some(shard) => {
+        Some((shard, left_out)) => {
+            eos_months_and_ended = Some(left_out.line(eos::READER_READS_MONTHS_AND_ENDED));
             shrink_guard(EOS, shard.rows.len(), previous)?;
             let raw = serde_json::to_vec(&shard).map_err(|e| format!("{EOS}: {e}"))?;
             files.push(shard_file(EOS, seq, &raw, shard.rows.len(), now)?);
@@ -173,7 +178,7 @@ pub fn build(data: &Path, sources: Vec<SourceInfo>, previous: Option<&Manifest>,
         write(&out.join(&info.path), z)?;
     }
     write(&out.join("manifest.json"), text.as_bytes())?;
-    Ok(Built { manifest, ubuntu_left_out })
+    Ok(Built { manifest, ubuntu_left_out, eos_months_and_ended })
 }
 
 fn write(p: &Path, b: &[u8]) -> Result<(), String> {

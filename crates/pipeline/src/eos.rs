@@ -62,8 +62,61 @@ struct TableRow {
     state: Option<String>,
 }
 
+/// Whether the RELEASED app's reader – the guard's pin, tools/released-check – reads a month as a date and a side
+/// ended without one (the crate's revision (b)). An older reader refuses a shard with either, and the whole set with
+/// it: false leaves those rows out, counted, so that a set of the rows it reads still goes out. Set to the released
+/// pin's, in the same commit as the guard's pin – never one without the other.
+pub const READER_READS_MONTHS_AND_ENDED: bool = false;
+
+/// Rows a reader older than the crate's (b) does not read, left out of the shard for it: (dated by a month, ended
+/// without a date).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LeftOut {
+    pub months: usize,
+    pub ended: usize,
+}
+
+impl LeftOut {
+    /// The build's word on them, every run (SECURITY, 4 Dec 2026): "published", or what was left out.
+    pub fn line(&self, published: bool) -> String {
+        if published {
+            "published".into()
+        } else {
+            format!("left out: {} ({} with a month, {} ended without a date)", self.months + self.ended, self.months, self.ended)
+        }
+    }
+}
+
+/// The tables in `data/eos/` as one shard for the released reader ([`READER_READS_MONTHS_AND_ENDED`]), and what it
+/// leaves out for that reader; None when there is no such folder.
+pub fn load(data: &Path) -> Result<Option<(EosShard, LeftOut)>, String> {
+    let Some(shard) = load_all(data)? else { return Ok(None) };
+    Ok(Some(for_reader(shard, READER_READS_MONTHS_AND_ENDED)))
+}
+
+/// `shard` with only the rows a reader reads: all of them, or – `months_and_ended` false – the ones dated by full days.
+fn for_reader(mut shard: EosShard, months_and_ended: bool) -> (EosShard, LeftOut) {
+    let mut left = LeftOut { months: 0, ended: 0 };
+    if months_and_ended {
+        return (shard, left);
+    }
+    let month = |d: &Option<String>| d.as_ref().is_some_and(|d| d.len() == 7);
+    shard.rows.retain(|r| {
+        if r.security_ended || r.support_ended {
+            left.ended += 1;
+            false
+        } else if month(&r.security_until) || month(&r.support_until) {
+            left.months += 1;
+            false
+        } else {
+            true
+        }
+    });
+    (shard, left)
+}
+
 /// The tables in `data/eos/` as one shard, file by file in name order; None when there is no such folder.
-pub fn load(data: &Path) -> Result<Option<EosShard>, String> {
+fn load_all(data: &Path) -> Result<Option<EosShard>, String> {
     let dir = data.join(DIR);
     if !dir.exists() {
         return Ok(None);
@@ -164,7 +217,7 @@ pub(crate) mod tests {
     #[test]
     fn a_table_becomes_one_row_per_model_dated_on_both_sides() {
         let d = data_with(&[("qnap.json", &table(&[("TS-0001", "2023-12-31"), ("TS-0002X", "2027-12-31")]))]);
-        let s = load(&d).unwrap().unwrap();
+        let s = load_all(&d).unwrap().unwrap();
         let s = reopened(&s, NOW).unwrap();
         assert_eq!(s.rows.len(), 2);
         let old = s.row("qnap", " ts-0001 ").unwrap();
@@ -174,7 +227,7 @@ pub(crate) mod tests {
         let new = s.row("qnap", "TS-0002X").unwrap();
         assert_eq!((new.security(NOW), new.support(NOW)), (Said::Until, Said::Until));
         assert!(s.row("qnap", "TS-0003").is_none(), "a model the table does not name: not known");
-        assert_eq!(load(&std::env::temp_dir().join("ssc-device-data-eos-none")).unwrap(), None, "no folder: no shard");
+        assert_eq!(load_all(&std::env::temp_dir().join("ssc-device-data-eos-none")).unwrap(), None, "no folder: no shard");
         std::fs::remove_dir_all(&d).unwrap();
     }
 
@@ -184,7 +237,7 @@ pub(crate) mod tests {
         let good = table(&[("TS-0001", "2023-12-31")]);
         let refused = |files: &[(&str, &str)]| {
             let d = data_with(files);
-            let r = load(&d).and_then(|s| reopened(&s.unwrap(), NOW).map(|_| ()));
+            let r = load_all(&d).and_then(|s| reopened(&s.unwrap(), NOW).map(|_| ()));
             std::fs::remove_dir_all(&d).unwrap();
             r.unwrap_err()
         };
@@ -220,7 +273,7 @@ pub(crate) mod tests {
         );
         let syn = table_of("synology", "OS/Firmware Update", &[r#"{ "model": "DS-0001", "state": "End of Life" }"#]);
         let d = data_with(&[("qnap.json", &q), ("synology.json", &syn)]);
-        let s = reopened(&load(&d).unwrap().unwrap(), NOW).unwrap();
+        let s = reopened(&load_all(&d).unwrap().unwrap(), NOW).unwrap();
         std::fs::remove_dir_all(&d).unwrap();
         let eol = s.row("qnap", "TS-0001").unwrap();
         assert_eq!((eol.security(NOW), eol.support(NOW)), (Said::Ended, Said::Ended));
@@ -239,17 +292,53 @@ pub(crate) mod tests {
             ("synology", "OS/Firmware Update", r#"{ "model": "DS-0001", "state": "EOL" }"#),
         ] {
             let d = data_with(&[(&format!("{maker}.json"), &table_of(maker, column, &[row]))]);
-            let r = load(&d);
+            let r = load_all(&d);
             std::fs::remove_dir_all(&d).unwrap();
             assert!(r.unwrap_err().contains("not exactly one date"), "{row}");
         }
+    }
+
+    /// For a released reader that reads no month and no side ended without a date (one older than the crate's (b)):
+    /// those rows are left out and counted, the day rows stay – a set it reads still goes out.
+    #[test]
+    fn an_older_released_reader_gets_the_day_rows_only() {
+        let q = table_of(
+            "qnap",
+            "Technical Support and Security Updates",
+            &[r#"{ "model": "TS-0001", "state": "EOL" }"#, r#"{ "model": "TS-0002", "until": "2022-10" }"#, r#"{ "model": "TS-0003", "until": "2027-12-31" }"#],
+        );
+        let syn = table_of("synology", "OS/Firmware Update", &[r#"{ "model": "DS-0001", "state": "End of Life" }"#]);
+        let d = data_with(&[("qnap.json", &q), ("synology.json", &syn)]);
+        let all = load_all(&d).unwrap().unwrap();
+        std::fs::remove_dir_all(&d).unwrap();
+        let (kept, left_out) = for_reader(all.clone(), false);
+        assert_eq!((kept.rows.iter().map(|r| r.models[0].as_str()).collect::<Vec<_>>(), left_out), (vec!["TS-0003"], LeftOut { months: 1, ended: 2 }));
+        assert_eq!(left_out.line(false), "left out: 3 (1 with a month, 2 ended without a date)");
+        assert_eq!(for_reader(all.clone(), true), (all, LeftOut { months: 0, ended: 0 }), "a reader of (b): every row");
+        assert_eq!(left_out.line(true), "published");
+    }
+
+    /// The switch is what the guard's pin reads (tools/released-check/Cargo.toml, the released 1.7 app's pin): the two
+    /// change in one commit, never one without the other – a revision this test does not know fails it.
+    #[test]
+    fn the_switch_is_what_the_guards_pin_reads() {
+        let toml = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../tools/released-check/Cargo.toml")).unwrap();
+        let rev = toml.lines().find(|l| l.starts_with("released_1_7 ")).and_then(|l| l.split("rev = \"").nth(1)).and_then(|r| r.split('"').next());
+        let reads = match rev {
+            // the pin of 4 Dec 2026 and revision (A): no month, no side ended without a date
+            Some("45174e3d71a2922125095395ad167abba2c71e20" | "212ab625e0135caa3a7207efe93c7508c0d7659c") => false,
+            // revision (b)
+            Some("92634dd05490c35a9d010cd8ac7b70b09db95d7f") => true,
+            other => panic!("the guard pins {other:?}: say here what that revision reads"),
+        };
+        assert_eq!(READER_READS_MONTHS_AND_ENDED, reads);
     }
 
     /// The repository's own tables (data/eos/): each loads, and the whole keeps the readers' rules today.
     #[test]
     fn the_repositorys_tables_keep_the_readers_rules() {
         let data = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
-        let s = load(&data).unwrap().expect("data/eos/");
+        let s = load_all(&data).unwrap().expect("data/eos/");
         assert!(s.rows.len() >= 300, "{}", s.rows.len());
         assert!(s.rows.iter().any(|r| r.maker == "synology") && s.rows.iter().any(|r| r.maker == "qnap"));
         assert_eq!(reopened(&s, NOW).map(|s| s.rows.len()), Ok(s.rows.len()));

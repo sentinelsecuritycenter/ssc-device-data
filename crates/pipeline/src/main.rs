@@ -114,13 +114,17 @@ fn run() -> Result<(), String> {
             let bytes = std::fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
             let sources: Vec<SourceInfo> = serde_json::from_slice(&bytes).map_err(|e| format!("{}: {e}", path.display()))?;
             let b = publish::build(Path::new(DATA), sources, previous()?.as_ref(), now(), Path::new(OUT))?;
+            // key=value lines only: the publish job writes them to $GITHUB_OUTPUT, which refuses any other line
             println!("seq={}", b.manifest.seq);
             println!("advisories={}", b.manifest.shards[0].advisories);
             for s in &b.manifest.shards[1..] {
-                println!("{} rows={}", s.name, s.advisories);
+                println!("{}_rows={}", s.name, s.advisories);
+            }
+            if let Some(state) = &b.eos_months_and_ended {
+                println!("eos_months_and_ended={state}");
             }
             if let Some(why) = &b.ubuntu_left_out {
-                println!("ubuntu tables left out: {why}");
+                println!("ubuntu_tables_left_out={why}");
             }
             Ok(())
         }
