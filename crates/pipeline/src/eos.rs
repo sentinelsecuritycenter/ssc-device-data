@@ -74,6 +74,8 @@ pub fn load(data: &Path) -> Result<Option<EosShard>, String> {
                 family: None,
                 security_until: security.then(|| r.until.clone()),
                 support_until: support.then_some(r.until),
+                security_ended: false,
+                support_ended: false,
                 condition: None,
                 source_url: t.source_url.clone(),
                 stated_at: t.stated_at.clone(),
@@ -163,7 +165,7 @@ pub(crate) mod tests {
         assert!(refused(&[("qnap.json", &good.replace("Technical Support and Security Updates", "Hardware Repair"))]).contains("column"));
         assert!(refused(&[("qnap.json", &good.replace(r#""until""#, r#""note": "x", "until""#))]).contains("unknown field"));
         assert!(refused(&[("qnap.json", &table(&[]))]).contains("no rows"));
-        assert!(refused(&[("qnap.json", &table(&[("TS-0001", "2022-10")]))]).contains("date"), "a month is no day");
+        assert!(refused(&[("qnap.json", &table(&[("TS-0001", "2022-13")]))]).contains("date"), "no such month");
         assert!(refused(&[("qnap.json", &table(&[("TS-0001", "2023-12-31"), ("ts-0001", "2024-12-31")]))]).contains("named twice"));
         assert!(refused(&[("qnap.json", &good.replace("www.qnap.com", "www.qnap.example"))]).contains("address"));
         assert!(refused(&[("qnap.json", &good.replace("2026-12-04", "2026-12-05"))]).contains("statement date"), "read after the set");
