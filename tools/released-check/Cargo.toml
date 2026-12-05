@@ -11,7 +11,7 @@ description = "The publisher's guard: a built set opened, and written again, by 
 [dependencies]
 # The 1.7 app's pin (the app's src-tauri/Cargo.toml): the same repository and the same revision, changed together. A
 # released app that reads another revision gets a line of its own here and a check of its own in src/main.rs.
-released_1_7 = { package = "ssc-device-data", git = "https://github.com/smaramwbc/ssc-device-data", rev = "45174e3d71a2922125095395ad167abba2c71e20" }
+released_1_7 = { package = "ssc-device-data", git = "https://github.com/sentinelsecuritycenter/ssc-device-data", rev = "45174e3d71a2922125095395ad167abba2c71e20" }
 serde = "1"
 serde_json = "1"
 zstd = { version = "0.13", default-features = false }

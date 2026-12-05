@@ -398,7 +398,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 [[package]]
 name = "ssc-device-data"
 version = "0.1.0"
-source = "git+https://github.com/smaramwbc/ssc-device-data?rev=45174e3d71a2922125095395ad167abba2c71e20#45174e3d71a2922125095395ad167abba2c71e20"
+source = "git+https://github.com/sentinelsecuritycenter/ssc-device-data?rev=45174e3d71a2922125095395ad167abba2c71e20#45174e3d71a2922125095395ad167abba2c71e20"
 dependencies = [
  "minisign-verify",
  "serde",

@@ -11,11 +11,26 @@ dir="$1"; out="$2"
 rm -rf "$dir"; mkdir -p "$dir/v1/shards"; : >"$out"
 get() { # url file max-bytes
   curl -sS --http1.1 --proto '=https' --max-redirs 0 --fail --max-time 60 --max-filesize "$3" \
-    -H "User-Agent: $APP_UA" -H 'Accept: */*' -H 'Accept-Encoding: identity' -o "$2" "$1"
+    -H "User-Agent: $APP_UA" -H 'Accept: */*' -H 'Accept-Encoding: identity' -o "$2" "$1" 2>/dev/null
+}
+# curl's exit code in fixed words (REVIEWER B): the issue line never carries curl's own text, which can name addresses
+words() {
+  case "$1" in
+    6) printf 'the host name does not resolve';;
+    7) printf 'no connection to the host';;
+    22) printf 'the server answered an HTTP error';;
+    28) printf 'no answer within 60 s';;
+    35|60) printf 'the TLS connection failed';;
+    47) printf 'the server answered a redirect';;
+    52|56) printf 'the connection broke off';;
+    63) printf 'larger than a reader takes';;
+    *) printf 'curl exit %s' "$1";;
+  esac
 }
 rc=0; why=""; made=""
-if ! err="$(get "$HOST/v1/current.json" "$dir/v1/current.json" 1048576 2>&1)"; then
-  rc=1; why="v1/current.json: ${err:-no answer}"
+get "$HOST/v1/current.json" "$dir/v1/current.json" 1048576; c=$?
+if [ "$c" != 0 ]; then
+  rc=1; why="v1/current.json: $(words "$c")"
 else
   made="$(jq -r '.manifest | fromjson | .generated_at' "$dir/v1/current.json" 2>/dev/null)" || made=""
   [[ "$made" =~ ^[0-9]+$ ]] || made=""
@@ -23,7 +38,8 @@ else
   [ -n "$paths" ] || { rc=1; why="v1/current.json: not a readable set"; }
   while [ "$rc" = 0 ] && IFS= read -r p; do
     [[ "$p" =~ ^v1/shards/[a-z0-9-]+\.json\.zst$ ]] || { rc=1; why="the manifest names an unexpected path"; break; }
-    err="$(get "$HOST/$p" "$dir/$p" 8388608 2>&1)" || { rc=1; why="$p: ${err:-no answer}"; break; }
+    get "$HOST/$p" "$dir/$p" 8388608; c=$?
+    [ "$c" = 0 ] || { rc=1; why="$p: $(words "$c")"; break; }
   done <<<"$paths"
 fi
 if [ "$rc" = 0 ]; then

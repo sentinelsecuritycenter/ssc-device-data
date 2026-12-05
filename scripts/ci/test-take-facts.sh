@@ -29,8 +29,11 @@ before="$(shasum -a 256 "$t/c1/data/eos/qnap.json" | cut -d' ' -f1)"
 echo "ok: the facts taken over, data/eos kept"
 # 2 a hand-over that carries data/eos: refused, the checkout untouched
 checkout "$t/c2"; handover "$t/a2"; mkdir -p "$t/a2/data/eos"; printf '{"from":"the fetch job"}\n' >"$t/a2/data/eos/qnap.json"
+before2="$(shasum -a 256 "$t/c2/data/eos/qnap.json" | cut -d' ' -f1)"
 if (cd "$t/c2" && bash "$script" "$t/a2" >/dev/null 2>&1); then fail "a hand-over with data/eos was taken"; fi
 [ -f "$t/c2/data/synology/Old.json" ] || fail "a refused hand-over changed the checkout"
+# the checkout's own tables after the refusal: byte for byte (REVIEWER B)
+[ "$(shasum -a 256 "$t/c2/data/eos/qnap.json" 2>/dev/null | cut -d' ' -f1)" = "$before2" ] || fail "a refused hand-over changed the checkout's data/eos"
 echo "ok: a hand-over with data/eos refused"
 # 3 a checkout without data/eos: refused
 checkout "$t/c3"; rm -r "$t/c3/data/eos"; handover "$t/a3"
