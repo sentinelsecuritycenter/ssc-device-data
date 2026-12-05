@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Fetches the vendors' public security advisories, keeps their facts and builds the signed device data set."
 edition.workspace = true
 publish.workspace = true
+license.workspace = true
 
 [[bin]]
 name = "mirror"

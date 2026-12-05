@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "The device data set of Server Security Center: its model, version orders, signature check and matching."
 edition.workspace = true
 publish.workspace = true
+license.workspace = true
 
 # The same versions as the app's, so that building this crate in adds no second copy.
 [dependencies]

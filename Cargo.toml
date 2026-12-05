@@ -5,3 +5,5 @@ members = ["crates/data", "crates/pipeline"]
 [workspace.package]
 edition = "2021"
 publish = false
+# all rights reserved (LICENSE): no open licence
+license = "LicenseRef-Proprietary"
