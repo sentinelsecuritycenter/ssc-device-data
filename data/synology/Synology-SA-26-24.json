@@ -1,0 +1,88 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:24",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_24",
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "severity": "important",
+    "cves": [
+      "CVE-2026-18919",
+      "CVE-2026-19214",
+      "CVE-2026-19215",
+      "CVE-2026-19216",
+      "CVE-2026-13660",
+      "CVE-2026-16549",
+      "CVE-2026-19690",
+      "CVE-2026-19689"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/central-management-system",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.2.1-1259",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.4"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/central-management-system",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.2.1-1259",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.3"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/central-management-system",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.2.1-1259",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/central-management-system",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "3.1.2-1025",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.1"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/central-management-system",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "2.1.5-0744",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "6.2"
+          }
+        }
+      }
+    ]
+  }
+}

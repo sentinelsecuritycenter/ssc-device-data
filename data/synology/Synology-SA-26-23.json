@@ -1,0 +1,57 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:23",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_23",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "severity": "moderate",
+    "cves": [
+      "CVE-2026-13637",
+      "CVE-2026-141947",
+      "CVE-2026-13615"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/secure-signin-service",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.1.7-0455",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.4"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/secure-signin-service",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.1.7-0455",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.3"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/secure-signin-service",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "1.1.7-0455",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "line": "7.2"
+          }
+        }
+      }
+    ]
+  }
+}
