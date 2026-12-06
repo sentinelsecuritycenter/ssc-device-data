@@ -5,7 +5,7 @@
     "vendor": "synology",
     "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_11",
     "published": "2026-06-26",
-    "updated": "2026-06-26",
+    "updated": "2026-12-03",
     "severity": "critical",
     "cves": [
       "CVE-2026-13136",
