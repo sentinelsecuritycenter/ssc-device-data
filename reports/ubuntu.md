@@ -1,16 +1,16 @@
 # ubuntu
 
-CVE documents read: 78705.
+CVE documents read: 78809.
 
 | Release | Rows |
 |---|---|
-| bionic | 361410 |
-| focal | 634741 |
-| jammy | 1132021 |
-| noble | 933935 |
-| resolute | 234215 |
-| stonking | 192994 |
-| xenial | 300135 |
+| bionic | 371394 |
+| focal | 652837 |
+| jammy | 1131946 |
+| noble | 933698 |
+| resolute | 233916 |
+| stonking | 193102 |
+| xenial | 307623 |
 
 Packages whose other statuses a fix dropped: 0.
 
