@@ -2,7 +2,7 @@
   "schema": 1,
   "distro": "ubuntu",
   "release": "focal",
-  "source_modified": "2026-12-07T18:58:31Z",
+  "source_modified": "2026-12-08T18:45:35Z",
   "packages": {
     "0ad": {"ignored":["CVE-2022-40281"]},
     "9base": {"ignored":["CVE-2014-1935"]},
