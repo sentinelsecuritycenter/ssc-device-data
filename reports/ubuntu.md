@@ -7,8 +7,8 @@ CVE documents read: 78809.
 | bionic | 371394 |
 | focal | 652837 |
 | jammy | 1131946 |
-| noble | 933698 |
-| resolute | 233916 |
+| noble | 933690 |
+| resolute | 233881 |
 | stonking | 193102 |
 | xenial | 307623 |
 
