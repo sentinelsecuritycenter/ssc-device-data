@@ -1,10 +1,11 @@
 # synology
 
-Advisories kept: 279. Rows left out: 1. Advisories without a product read: 71.
+Advisories kept: 279. Rows left out: 2. Advisories without a product read: 71.
 
 ## Rows left out
 
 - Synology-SA-18:20: the fix “Upgrade to DSM 6.0 or above and install PHP5.6.” of “DSM 5.2”
+- Synology-SA-26:20: the fix “Upgrade to 1.0.1-101205-1 or 1.0.1-101795-1 or above.” of “DSM Enterprise 1.0”
 
 ## Advisories without a product read
 

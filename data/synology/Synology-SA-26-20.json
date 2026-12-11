@@ -1,11 +1,11 @@
 {
-  "open": true,
+  "open": false,
   "advisory": {
     "id": "Synology-SA-26:20",
     "vendor": "synology",
     "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_20",
     "published": "2026-11-19",
-    "updated": "2026-12-09",
+    "updated": "2026-12-11",
     "severity": "critical",
     "cves": [
       "CVE-2026-123007"
@@ -111,14 +111,6 @@
         "fixed": "6.2.4-25556-9"
       },
       {
-        "product": "synology/dsm-enterprise",
-        "scheme": "synology",
-        "versions": {
-          "line": "1.0"
-        },
-        "status": "no_fix"
-      },
-      {
         "product": "synology/srm",
         "scheme": "synology",
         "versions": {
@@ -135,5 +127,8 @@
         "status": "not_affected"
       }
     ]
-  }
+  },
+  "problems": [
+    "Synology-SA-26:20: the fix “Upgrade to 1.0.1-101205-1 or 1.0.1-101795-1 or above.” of “DSM Enterprise 1.0”"
+  ]
 }

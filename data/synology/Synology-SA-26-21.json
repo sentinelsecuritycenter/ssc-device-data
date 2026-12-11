@@ -5,7 +5,7 @@
     "vendor": "synology",
     "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_21",
     "published": "2026-11-19",
-    "updated": "2026-11-26",
+    "updated": "2026-12-09",
     "severity": "critical",
     "cves": [
       "CVE-2026-120382"
@@ -24,6 +24,22 @@
         "scheme": "synology",
         "versions": {
           "line": "1.2"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/apm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.1"
+        },
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/apm",
+        "scheme": "synology",
+        "versions": {
+          "line": "1.0"
         },
         "status": "not_affected"
       },
@@ -80,6 +96,15 @@
         },
         "status": "fixed",
         "fixed": "7.1.1-42962-10"
+      },
+      {
+        "product": "synology/dsm",
+        "scheme": "synology",
+        "versions": {
+          "line": "6.2"
+        },
+        "status": "fixed",
+        "fixed": "6.2.4-25556-9"
       },
       {
         "product": "synology/dsm-enterprise",
