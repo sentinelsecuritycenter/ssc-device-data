@@ -2,7 +2,7 @@
   "schema": 1,
   "distro": "ubuntu",
   "release": "xenial",
-  "source_modified": "2026-12-11T18:48:30Z",
+  "source_modified": "2026-12-14T06:37:28Z",
   "packages": {
     "0ad": {"ignored":["CVE-2022-40281"]},
     "389-admin": {"not_affected":["CVE-2015-0233"]},
