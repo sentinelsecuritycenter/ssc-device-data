@@ -2,7 +2,7 @@
   "schema": 1,
   "distro": "ubuntu",
   "release": "bionic",
-  "source_modified": "2026-12-15T06:27:05Z",
+  "source_modified": "2026-12-16T06:33:16Z",
   "packages": {
     "0ad": {"ignored":["CVE-2022-40281"]},
     "389-admin": {"not_affected":["CVE-2015-0233"]},
@@ -212,7 +212,6 @@
     "doxygen": {"not_affected":["CVE-2016-10245","CVE-2018-14553"]},
     "dpdk": {"not_affected":["CVE-2020-10724","CVE-2020-10725","CVE-2020-10726","CVE-2020-14374","CVE-2020-14375","CVE-2020-14376","CVE-2020-14377","CVE-2020-14378","CVE-2021-3839","CVE-2022-0669","CVE-2022-28199"]},
     "dpic": {"ignored":["CVE-2019-13989","CVE-2021-32420","CVE-2021-32421","CVE-2021-32422","CVE-2021-33388","CVE-2021-33390"]},
-    "dpkg": {"not_affected":["CVE-2014-8625","CVE-2017-8283"]},
     "duck": {"not_affected":["CVE-2016-1239"]},
     "dulwich": {"not_affected":["CVE-2014-9706","CVE-2015-0838","CVE-2017-16228"]},
     "duo-unix": {"ignored":["CVE-2019-11484","CVE-2020-12135"]},
