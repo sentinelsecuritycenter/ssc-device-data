@@ -1,6 +1,6 @@
 # synology
 
-Advisories kept: 279. Rows left out: 2. Advisories without a product read: 71.
+Advisories kept: 280. Rows left out: 2. Advisories without a product read: 71.
 
 ## Rows left out
 

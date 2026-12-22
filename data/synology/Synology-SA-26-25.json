@@ -1,0 +1,78 @@
+{
+  "open": false,
+  "advisory": {
+    "id": "Synology-SA-26:25",
+    "vendor": "synology",
+    "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_25",
+    "published": "2026-12-22",
+    "updated": "2026-12-22",
+    "severity": "important",
+    "cves": [
+      "CVE-2026-151070",
+      "CVE-2026-128988",
+      "CVE-2026-150630",
+      "CVE-2026-150691",
+      "CVE-2026-151113"
+    ],
+    "rows": [
+      {
+        "product": "synology/pkg/glacier-backup",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/hyper-backup",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/mail-station",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "not_affected"
+      },
+      {
+        "product": "synology/pkg/php-8-2",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.2.37-0173",
+        "host": {
+          "product": "synology/dsm",
+          "versions": {
+            "from": "7.2"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/php-8-2",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.2.37-0136",
+        "host": {
+          "product": "synology/dsm-enterprise",
+          "versions": {
+            "from": "1.0"
+          }
+        }
+      },
+      {
+        "product": "synology/pkg/php-8-3",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.3.38-0053"
+      },
+      {
+        "product": "synology/pkg/php-8-4",
+        "scheme": "synology",
+        "versions": "all",
+        "status": "fixed",
+        "fixed": "8.4.29-0053"
+      }
+    ]
+  }
+}
