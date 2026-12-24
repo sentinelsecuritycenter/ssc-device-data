@@ -6,10 +6,10 @@ CVE documents read: 81986.
 |---|---|
 | bionic | 382182 |
 | focal | 673220 |
-| jammy | 1176258 |
-| noble | 968859 |
-| resolute | 272790 |
-| stonking | 195730 |
+| jammy | 1176259 |
+| noble | 968860 |
+| resolute | 272791 |
+| stonking | 195731 |
 | xenial | 316307 |
 
 Packages whose other statuses a fix dropped: 0.
