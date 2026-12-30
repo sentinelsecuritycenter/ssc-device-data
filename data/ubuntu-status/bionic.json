@@ -2,7 +2,7 @@
   "schema": 1,
   "distro": "ubuntu",
   "release": "bionic",
-  "source_modified": "2026-12-29T18:39:45Z",
+  "source_modified": "2026-12-30T18:39:38Z",
   "packages": {
     "0ad": {"ignored":["CVE-2022-40281"]},
     "389-admin": {"not_affected":["CVE-2015-0233"]},
@@ -175,7 +175,6 @@
     "crasm": {"ignored":["CVE-2023-23108","CVE-2023-23109"]},
     "criu": {"not_affected":["CVE-2015-5228","CVE-2015-5231"]},
     "crossroads": {"end_of_life":["CVE-2018-18654"]},
-    "cryptsetup": {"not_affected":["CVE-2016-4484","CVE-2020-14382","CVE-2021-4122"]},
     "csound": {"not_affected":["CVE-2012-2106","CVE-2012-2107","CVE-2012-2108"]},
     "ctn": {"ignored":["CVE-2008-5146"]},
     "cufflinks": {"ignored":["CVE-2021-42006"]},

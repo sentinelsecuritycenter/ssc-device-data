@@ -2,7 +2,7 @@
   "schema": 1,
   "distro": "ubuntu",
   "release": "focal",
-  "source_modified": "2026-12-29T18:39:45Z",
+  "source_modified": "2026-12-30T18:39:38Z",
   "packages": {
     "0ad": {"ignored":["CVE-2022-40281"]},
     "9base": {"ignored":["CVE-2014-1935"]},
@@ -175,7 +175,6 @@
     "cron": {"not_affected":["CVE-2017-9525","CVE-2019-9704","CVE-2019-9705","CVE-2019-9706","CVE-2024-43688"]},
     "crun": {"ignored":["CVE-2022-27650","CVE-2025-24965"]},
     "cryptojs": {"not_affected":["CVE-2020-36732"]},
-    "cryptsetup": {"not_affected":["CVE-2016-4484"]},
     "ctn": {"ignored":["CVE-2008-5146"]},
     "cufflinks": {"ignored":["CVE-2021-42006"]},
     "cura": {"ignored":["CVE-2024-8374"]},
