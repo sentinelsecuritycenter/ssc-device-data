@@ -4,13 +4,13 @@ CVE documents read: 83632.
 
 | Release | Rows |
 |---|---|
-| bionic | 391043 |
-| focal | 689285 |
-| jammy | 1204051 |
-| noble | 988352 |
-| resolute | 278732 |
+| bionic | 395971 |
+| focal | 698217 |
+| jammy | 1204056 |
+| noble | 988376 |
+| resolute | 278727 |
 | stonking | 192664 |
-| xenial | 322955 |
+| xenial | 326651 |
 
 Packages whose other statuses a fix dropped: 0.
 
